@@ -1,0 +1,261 @@
+{
+  "capture_date": "2026-12-06",
+  "host": "NSG 4.8.15 (4081530)",
+  "theme": "2.0.0-beta.1 (50)",
+  "device": "Pixel 9 Pro Fold, outer display",
+  "original_resolution": [
+    1080,
+    2424
+  ],
+  "dpi": 390,
+  "fontScale": 1.1,
+  "modules_unchanged": [
+    "NSG Tweaks 12.0 (70)",
+    "CC Repair 1.1.18 (29)"
+  ],
+  "images": [
+    {
+      "file": "docs/screenshots/sa-table.png",
+      "sha256": "2d4c64063fa3ecd8fa054919ca9b2727ca096e03136f06fa181d8f698d28dd97",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 7
+    },
+    {
+      "file": "docs/screenshots/sa-table-before.png",
+      "sha256": "a1afee2214509991c551e39effdfdc8c0ca91ccad1547441de07d836b4b58d4a",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 7
+    },
+    {
+      "file": "docs/screenshots/endc-metrics.png",
+      "sha256": "a63d23890e66086933238d82f0d3403497c002abfde813cf8dcfe4553f70e34a",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 10
+    },
+    {
+      "file": "docs/screenshots/nrdc-metrics.png",
+      "sha256": "34eb6564f7e18d8e19a3edf33684008d773c985b4d7bb146720c210046cabcb5",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 10
+    },
+    {
+      "file": "docs/screenshots/sa-config.png",
+      "sha256": "26423e65f87f8ea913b55e224efbe897ed49d0ecdd74a277a181fa4a03a380eb",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 12
+    },
+    {
+      "file": "docs/screenshots/settings.png",
+      "sha256": "b333d7c2ad5ddb3b3a8b787d8e5a487c31922bc90ada561623c9b41699b959d3",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 1
+    },
+    {
+      "file": "docs/screenshots/settings-before.png",
+      "sha256": "87391cec7137956a846bab53db08728cdbe225d28197897cdc9e67ba9cc00fcd",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 1
+    },
+    {
+      "file": "docs/screenshots/display.png",
+      "sha256": "6d8d44bce8367efe5f47b1cd8ac6d04f22f267014bab4c82e0ce63aad9770e82",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/display-before.png",
+      "sha256": "74723d5388308bed785726363539e4f658eaf83f53bd068faafbd50b9bb28c65",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/mapping.png",
+      "sha256": "3d84e77f3a43300c55f865322a7348e77d1e8551c9881a7dbae862576774a06b",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/mapping-before.png",
+      "sha256": "892db566af4d189df9453cde1f934061f6484edb97912f9ca437da19960c2f31",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/ranges.png",
+      "sha256": "28c457eb3d4bc285f0cc5179d94f7b8d131e5e2ca04b34e11d24ba8eb30b1706",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/ranges-before.png",
+      "sha256": "431dc5a981021c2142166124789eee7be1d761ecd0cd03dd065fd0d86c38a59f",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/storage.png",
+      "sha256": "492bf0f087a9307645770be6de25c4ed6bd372ff7e9e67bb23f33e29b56729d7",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/account.png",
+      "sha256": "a48f58605c26a6a84b0917fe0844811a9593466c373ddf9749b5b8e3ece3f3ed",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 0
+    },
+    {
+      "file": "docs/screenshots/account-before.png",
+      "sha256": "c6389415027ed33dc3f8658c181976b7631a3450700b6a1d9af1c2864e5a83f0",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 1
+    },
+    {
+      "file": "docs/screenshots/drawer.png",
+      "sha256": "173c1aec1ae96cccd1632a4a13fe0d04a090877559ff2aebfc38fa5511bd927c",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 2
+    },
+    {
+      "file": "docs/screenshots/overflow.png",
+      "sha256": "d98ad0059076784d807eedca0c864e3a6609301d1f81a10d83464e3169615217",
+      "size": [
+        720,
+        1480
+      ],
+      "kind": "real ADB screenshot; cropped, resized; opaque privacy redactions where required",
+      "redacted_regions": 10
+    },
+    {
+      "file": "docs/screenshots/showcase.png",
+      "sha256": "a328e3378f34d6abfe4f524bc6511c640481d543adcdb8d44ebfc2d3236ca7ec",
+      "size": [
+        1440,
+        792
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    },
+    {
+      "file": "docs/screenshots/compare-sa-table.png",
+      "sha256": "acd83d74f2d7d63ad39671ded1511d8e08a2dca05a6c246bd7d87d40143f2c4e",
+      "size": [
+        960,
+        1039
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    },
+    {
+      "file": "docs/screenshots/compare-settings.png",
+      "sha256": "b4537372c166fb8dd13be2e30c5d8b7fd59590562d7cf47974ca3bae65eb033a",
+      "size": [
+        960,
+        1039
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    },
+    {
+      "file": "docs/screenshots/compare-display.png",
+      "sha256": "b1033efd09471e526153c9679c6e8875d0925438a29b427e51369999793bfa64",
+      "size": [
+        960,
+        1039
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    },
+    {
+      "file": "docs/screenshots/compare-mapping.png",
+      "sha256": "4106206cdf25a40b3d40ea93791188111264835332d1fb323f1eced96bce6e9d",
+      "size": [
+        960,
+        1039
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    },
+    {
+      "file": "docs/screenshots/compare-ranges.png",
+      "sha256": "95476955fb8bdacf4bb5a6545f069bd493fc6052a250d9e27aa97839d84bbcd3",
+      "size": [
+        960,
+        1039
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    },
+    {
+      "file": "docs/screenshots/compare-account.png",
+      "sha256": "7e2092e4822fc6e3a8e4a22e5c02ef4b059ccb350d5dcf532358fec17357b745",
+      "size": [
+        960,
+        1039
+      ],
+      "kind": "labelled composition of reviewed real screenshots"
+    }
+  ]
+}

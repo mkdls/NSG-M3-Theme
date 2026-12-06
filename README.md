@@ -6,19 +6,15 @@ An unofficial Material 3 Expressive dark theme for Network Signal Guru, powered 
 
 [繁體中文](README.zh-TW.md) · [Gallery](GALLERY.md) · [Release notes](BETA-RELEASE-NOTES.md)
 
-**2.0.0-beta.1 / build50 — publication preparation.** The owner approved public Beta publication after the final risk assessment. Required build50 device checks and private capture review are still pending; this is not a new device PASS.
+**2.0.0-beta.1 / build50 — private showcase preview.** Build50 upgrade, startup, Main and Settings received limited device checks. The selected screenshots await owner review before publication.
 
 ## Preview
 
-Original illustrations based on build50 source styles; **not NSG screenshots or device-test evidence**. Dashes are placeholders, not carrier or speed-test data. All artwork has the same dimensions and dark background.
+![build50 real device showcase: NR-SA, EN-DC, Settings and Customize Ranges](docs/screenshots/showcase.png)
 
-| Telemetry illustration | Preferences illustration |
-|---|---|
-| ![Telemetry](docs/illustrations/telemetry.svg) | ![Preferences](docs/illustrations/preferences.svg) |
+Real ADB captures from a Pixel 9 Pro Fold outer display, NSG 4.8.15 and Theme build50. Left to right: NR-SA Cell Table (Replay), NSA EN-DC mmWave Data Metrics (Replay), Settings and Customize Ranges. Only cropping, resizing and visible grey privacy redactions were applied; UI and measurements were not redrawn.
 
-| Controls illustration | Dialog illustration |
-|---|---|
-| ![Controls](docs/illustrations/controls.svg) | ![Dialogs](docs/illustrations/dialogs.svg) |
+**NSG Tweaks 12.0 and CC Repair 1.1.18** were also enabled. Carrier repair and other modules' features are not Theme features. Missing values, asterisks and native signal colours are retained. **[More real screenshots and six Before/After comparisons](GALLERY.md)** · [Screenshot purpose and remaining rights uncertainty](SCREENSHOT-AUDIT.md). Network Signal Guru belongs to its respective rights holders; host UI in screenshots is not relicensed under MIT.
 
 ## Features
 
@@ -48,7 +44,7 @@ Disable Theme and reopen NSG to restore native presentation; do not clear host d
 
 ## Compatibility
 
-The existing build49 visual baseline was exercised on **NSG 4.8.15 (4081530), Pixel 9 Pro Fold outer display, fontScale 1.1**. Build50 changes release packaging, notices, original module artwork and metadata only. Its installation/startup checks are pending, and earlier results are not relabelled as build50 tests.
+**Build50 / 2.0.0-beta.1** was installed and loaded on **NSG 4.8.15 (4081530), Pixel 9 Pro Fold outer display, 1080 × 2424, 390 dpi, fontScale 1.1**. Limited checks covered startup, Main, Settings and selected controls; SA, NRDC and EN-DC Replay screens were captured. This is rendering evidence, not a complete Replay or carrier-correctness regression. Comparisons toggle only Theme; other modules remain unchanged.
 
 NSG 4.8.14 is recognized by code but is not device-validated for this Beta. Other NSG versions, devices and module combinations are unverified unless explicitly documented. Independent projects' version claims are not Theme test results.
 

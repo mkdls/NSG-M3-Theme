@@ -6,4 +6,4 @@ After a public repository is created, its Issues tab will be the contact channel
 
 Do not post credentials, personal identifiers, raw logs or confidential legal documents publicly. For confidential evidence, ask the maintainer to establish a private channel first; no mailbox or private-reporting feature is claimed to be configured. See SECURITY.md for security reports. GitHub's own reporting procedures remain available independently of this project.
 
-The current snapshot is local and not published. Host screenshots are excluded; the illustration is original conceptual artwork. Residual contractual uncertainty is disclosed in RELEASE-AUDIT.md. A prerelease label is not a legal exemption.
+The candidate remains private pending owner review of the real screenshot showcase. Host UI in contextual screenshots is not relicensed under MIT; see [SCREENSHOT-AUDIT.md](SCREENSHOT-AUDIT.md) for the selected-image assessment and unresolved display rights.

@@ -1,17 +1,87 @@
-# Theme gallery / 主題展示
+# Gallery — build50 real device captures / 實機展示
 
-These original, uniformly sized illustrations refer to the build50 source style definitions. They are **not screenshots**, not pixel-exact reproductions, and not evidence that build50 has passed device testing. No measured or invented telemetry values, imported host artwork, logos, account data or location data are included. Build50 device capture/review is pending until a handset is connected.
+[English README](README.md) · [繁體中文 README](README.zh-TW.md) · [Screenshot audit / 截圖審查](SCREENSHOT-AUDIT.md)
 
-以下均為原創示意圖，並非實機截圖或 build50 實機驗收證據；數值以破折號表示，沒有捏造載波或測量資料。手機連線後仍須以私人實機畫面核對。
+**Private review preview / 私人審閱預覽 — 2026-12-06.** These are genuine ADB screenshots of Theme **2.0.0-beta.1 (50)** on **NSG 4.8.15 (4081530)**, Pixel 9 Pro Fold outer screen, 1080 × 2424, 390 dpi, fontScale 1.1. Fresh captures replaced the withdrawn conceptual illustrations. Crops share a 1080 × 2220 region, resized to 720 × 1480; comparison sheets add simple labels. Grey rectangles are explicit privacy redactions.
 
-| Compact telemetry | Expressive preferences |
-|---|---|
-| ![Telemetry illustration](docs/illustrations/telemetry.svg) | ![Preferences illustration](docs/illustrations/preferences.svg) |
+全部為 build50 真實截圖，沒有 HTML／SVG／AI 模擬 UI，沒有改動載波、頻點、頻寬、訊號值、色塊或吞吐量。狀態列與底部系統導航區已裁切；識別碼、私人 Log 名稱及可識別網絡欄位已遮蔽。原圖與對應關係只留私人驗證目錄。
 
-| Shared controls | Dialog surfaces |
-|---|---|
-| ![Controls illustration](docs/illustrations/controls.svg) | ![Dialog illustration](docs/illustrations/dialogs.svg) |
+**NSG Tweaks 12.0 (70) and CC Repair 1.1.18 (29) stayed enabled.** Other enabled modules were also left unchanged. This is not a pure-stock NSG comparison. Theme supplies presentation; carrier repair belongs to the separate module. No feature from another module is claimed as Theme's own.
 
-## Pending private capture coverage
+**前後對照僅停用／啟用 Theme，其餘模組不變。** SA Cell Table 使用相同 Log、終點回放時刻 **18:43:40.649**、解析度、DPI 及字體縮放。設定頁面保留原有設定與 Ranges 值；不是登入、購買、改網絡或清除資料測試。SA、NRDC、EN-DC 圖片均為 Replay，並非本輪實網驗收。
 
-Cell Configurations, Data Metrics, Cell Table, Dual Connectivity, Testing or Replay, home background, Settings, Display, Mapping, Customize Ranges, Drawer, Overflow Menu and Account controls. No older captures are represented as build50. Additional display-specific artwork will follow review of the actual build50 captures; unreviewed or legacy assets are excluded.
+## Featured / 首頁精選
+
+![NR-SA Cell Table; EN-DC Data Metrics; Settings; Customize Ranges](docs/screenshots/showcase.png)
+
+The NSA and NRDC metrics retain actual dashes, asterisks and CC placeholder labels. Visible rows are not a certification that every listed carrier is simultaneously active or fully decoded. Graph values are recorded Replay data, not a new speed test.
+
+NSA／NRDC 保留原始缺值、星號及 CC 佔位名稱，不代表每列都是同時有效載波，也不代表本輪已驗證所有補全邏輯。曲線來自既有錄製資料，並非本輪測速。
+
+## Before / After — Theme only / 僅切換 Theme
+
+### NR-SA Cell Table — matched Replay point / 相同回放時刻
+
+![NR-SA Cell Table — matched Replay point / 相同回放時刻: Theme disabled versus build50 enabled](docs/screenshots/compare-sa-table.png)
+
+### Settings
+
+![Settings: Theme disabled versus build50 enabled](docs/screenshots/compare-settings.png)
+
+### Display
+
+![Display: Theme disabled versus build50 enabled](docs/screenshots/compare-display.png)
+
+### Mapping
+
+![Mapping: Theme disabled versus build50 enabled](docs/screenshots/compare-mapping.png)
+
+### Customize Ranges
+
+![Customize Ranges: Theme disabled versus build50 enabled](docs/screenshots/compare-ranges.png)
+
+### Account Dialog — blank fields / 空白輸入欄位
+
+![Account Dialog — blank fields / 空白輸入欄位: Theme disabled versus build50 enabled](docs/screenshots/compare-account.png)
+
+## More screens / 其他畫面
+
+### SA Cell Configurations / NR-SA 配置
+
+![SA Cell Configurations / NR-SA 配置](docs/screenshots/sa-config.png)
+
+### NRDC log — SA Data Metrics / NRDC Log 的 SA 資料頁
+
+![NRDC log — SA Data Metrics / NRDC Log 的 SA 資料頁](docs/screenshots/nrdc-metrics.png)
+
+### Display
+
+![Display](docs/screenshots/display.png)
+
+### Mapping — MD3 Switch
+
+![Mapping — MD3 Switch](docs/screenshots/mapping.png)
+
+### Storage
+
+![Storage](docs/screenshots/storage.png)
+
+### Navigation Drawer
+
+![Navigation Drawer](docs/screenshots/drawer.png)
+
+### Overflow Menu
+
+![Overflow Menu](docs/screenshots/overflow.png)
+
+### Account — Outlined Text Fields / 輸入框
+
+![Account — Outlined Text Fields / 輸入框](docs/screenshots/account.png)
+
+## Coverage limits / 尚未完成的展示
+
+- No selected **LTE Cell Configurations** or standalone **Dual Connectivity** capture is included. The NRDC image above is honestly labelled **SA Data Metrics**, not renamed Dual Connectivity. LTE Cell Table is visible behind the overflow menu.
+- 未收錄已核對的 LTE Cell Configurations／獨立 Dual Connectivity 畫面；不以錯誤頁面代替。實體內屏、完整回歸、所有錯誤與無障礙狀態仍待驗證。
+- No full animation or carrier correctness PASS is inferred from still images. All screenshot public-display rights remain subject to [the selected-image assessment](SCREENSHOT-AUDIT.md) and owner review.
+
+Network Signal Guru and its UI belong to their respective rights holders. This unofficial Theme is not endorsed by QTRUN or Google. MIT applies to independently authored code, not third-party UI visible in these screenshots. No standalone host images, logos or logs are distributed.

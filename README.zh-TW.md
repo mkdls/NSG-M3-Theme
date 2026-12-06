@@ -6,19 +6,15 @@
 
 [English](README.md) · [Gallery／展示](GALLERY.md) · [Release Notes](BETA-RELEASE-NOTES.md)
 
-**2.0.0-beta.1／build50：發佈準備中。** 使用者已接受風險評估並批准公開 Beta；必要的 build50 實機啟動驗證與私人截圖核對仍待手機連線完成，未標記為新版本實機 PASS。
+**2.0.0-beta.1／build50：展示預覽，尚未公開。** 已完成 build50 安裝升級、啟動、主介面與 Settings 的有限實機核對；以下素材等待使用者確認。
 
 ## 展示
 
-以下為依 build50 原始碼樣式製作的原創示意圖，**不是 NSG 實機截圖或驗收證據**。破折號是空值佔位，沒有捏造載波或測速資料。所有圖片尺寸、比例及深色背景一致。
+![build50 實機展示：NR-SA、EN-DC、Settings、Customize Ranges](docs/screenshots/showcase.png)
 
-| Telemetry illustration | Preferences illustration |
-|---|---|
-| ![Telemetry](docs/illustrations/telemetry.svg) | ![Preferences](docs/illustrations/preferences.svg) |
+真實 ADB 截圖：Pixel 9 Pro Fold 外屏、NSG 4.8.15、Theme build50。首頁依序為 NR-SA Cell Table（Replay）、NSA EN-DC mmWave Data Metrics（Replay）、Settings、Customize Ranges。圖片只經裁切、縮放及明顯的灰色敏感資訊遮蔽，沒有重繪 UI 或修改量測值。
 
-| Controls illustration | Dialog illustration |
-|---|---|
-| ![Controls](docs/illustrations/controls.svg) | ![Dialogs](docs/illustrations/dialogs.svg) |
+擷取期間另有 **NSG Tweaks 12.0、CC Repair 1.1.18** 啟用；載波補全與其他模組功能不屬於 Theme。缺值、星號及原生訊號色彩如實保留。**[更多實機畫面與六組 Before／After](GALLERY.md)** · [截圖用途及剩餘權利風險](SCREENSHOT-AUDIT.md)。Network Signal Guru 的權利屬於其原權利人；截圖不因本專案採 MIT 而取得 MIT 授權。
 
 ## Features／功能
 
@@ -48,7 +44,7 @@
 
 ## Compatibility／相容性
 
-既有 build49 視覺基線實測為 **NSG 4.8.15（4081530）、Pixel 9 Pro Fold 外屏、fontScale 1.1**。build50 只改發佈包裝、聲明、原創模組圖示與版本資訊；安裝與啟動驗證仍待完成，不將舊結果改標為 build50。
+本次已安裝並載入 **build50／2.0.0-beta.1**，在 **NSG 4.8.15（4081530）、Pixel 9 Pro Fold 外屏、1080 × 2424、390 dpi、fontScale 1.1** 核對啟動、主介面、Settings 及選定控制元件，並擷取 SA、NRDC、EN-DC Replay 畫面。這是有限呈現核對，不代表完整 Replay 或多載波功能回歸通過。前後對照只切換 Theme，其餘模組保持不變。
 
 4.8.14 雖有程式版本辨識，本 Beta 未完成該版本實機驗證。其他 NSG 版本、裝置及模組組合，除非明確記錄，均視為待驗證；不拿相關專案的支援宣稱代替 Theme 驗收。
 

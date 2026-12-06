@@ -1,15 +1,17 @@
+> **2026-12-06 最新選圖審查：** build50 已安裝及載入，實機截圖與六組對照已完成，詳見 [SCREENSHOT-AUDIT.md](SCREENSHOT-AUDIT.md) 與 [Gallery](GALLERY.md)。本次展示方案取代下文舊示意圖／不含宿主截圖方案。程式碼與 APK 既有審查不重做；實機測試僅限列明範圍。新素材已逐圖遮蔽及核對，展示權仍為 UNKNOWN，並非已確認侵權或取得許可。使用者已批准一般 Beta 發佈，但最新要求先確認實機展示；Repository 保持私人，Release 保持草稿。
+
 # RELEASE-AUDIT — NSG-M3-Theme 2.0.0 Beta
 
 審查日期：**2026-12-06，Asia/Hong_Kong**。這是可追溯的技術、來源與條款風險審查，不是法律意見、法院結論或權利人許可。
 
-**最終風險建議：可有條件進行公開 Beta，待使用者確認（CONDITIONAL BETA RECOMMENDATION / NOT YET AUTHORIZED）。** 未發現足以確認本專案侵權或違約的證據；不把缺少明示許可等同侵權。仍有具體但適用性未定的契約風險，不宣稱法律安全或零風險。採獨立乾淨快照、完整聲明、原創示意圖及 Pre-release 等措施後，可供使用者決定是否接受剩餘風險。這項建議取代前版全面 NOT CLEARED 判斷；本輪仍不公開 Repository 或 APK。原私人 Repository 保留，沒有改可見性、重寫歷史、刪除附件、建立公開遠端或發佈 Release。
+**最終風險建議：可有條件進行公開 Beta，待使用者確認（CONDITIONAL BETA RECOMMENDATION / GENERAL BETA AUTHORIZED; SCREENSHOT PREVIEW REVIEW PENDING）。** 未發現足以確認本專案侵權或違約的證據；不把缺少明示許可等同侵權。仍有具體但適用性未定的契約風險，不宣稱法律安全或零風險。採獨立乾淨快照、完整聲明、原創示意圖及 Pre-release 等措施後，可供使用者決定是否接受剩餘風險。這項建議取代前版全面 NOT CLEARED 判斷；本輪仍不公開 Repository 或 APK。原私人 Repository 保留，沒有改可見性、重寫歷史、刪除附件、建立公開遠端或發佈 Release。
 
 ## 1. 基線、範圍及狀態定義
 
 - build49 APK SHA-256：`c5ef6095de6b3afe6e422118da2ffddbaef62ef3728d2ec625a25d0a3dd9add0`。
 - build49 source ZIP SHA-256：`acea1843bee896b6bb2042f4ec0825eea01af19054dba5263f47562167462bbd`。
 - 已另存 build49 APK、source ZIP、驗證摘要及原始 build49 報告；新快照沒有覆寫這些基線。
-- 本次準備版為 **2.0.0-beta.1 / build50**，只變更資源、授權、版本及發佈文件；UI Java 邏輯未改。build49 留在手機，未安裝本次 Beta。
+- 本次準備版為 **2.0.0-beta.1 / build50**，只變更資源、授權、版本及發佈文件；UI Java 邏輯未改。本次已安裝 build50 並完成有限啟動與畫面核對；詳見新選圖審查。
 - PASS：限該列已列出的可觀察證據，不代表全面法律或功能認證。
 - NEEDS ACTION：已發現問題或必須執行的處理；註明已修正／仍待處理。
 - UNKNOWN：資料不足，不能當作通過。Beta 功能限制另列，不改寫為 PASS。
@@ -21,7 +23,7 @@
 | T1 | UNKNOWN（適用 EULA／單純未取得明示許可須分開） | NSG 4.8.15 Notes & Terms；S1、S2 | 已讀內容未見直接禁止獨立 Theme Hook 的條款，也未見 QTRUN 明示許可；前者不是完整條款已確認，後者本身不是侵權證據。不再僅以沒有許可作絕對公開阻擋；保留條款不完整風險。 |
 | T2 | UNKNOWN（有具體條文依據的剩餘契約風險） | Google Play ToS §4，S4 | 修改 Content／協助規避安全功能的限制確實存在；本機測試為 qtrun 版，不能直接推論 Play 條款適用或不適用。需先建立渠道、合約及 runtime 外觀 Hook 的涵蓋範圍，尚不能確認違約。不提供修改宿主、繞過保護或渠道迴避指引。 |
 | T3 | PASS（範圍辨識） | Google Play DDA，來源 S5 | DDA 是 Google Play 開發者的分發合約，不能當成 QTRUN 授權，也不能直接套作 GitHub Theme 的授權。本輪無 Play 上架。 |
-| T4 | NEEDS ACTION（已採避險措施） | docs/illustrations/theme-concept.svg | 公開候選已排除全部宿主實機截圖，改用原創、明確標註非實機的元件示意圖；無須在本次發佈解決未使用截圖的展示權問題。舊圖私人保存。 |
+| T4 | NEEDS ACTION（已採避險措施） | SCREENSHOT-AUDIT.md | 舊示意圖方案已撤回，改用新審閱實機截圖；逐圖敏感資訊核對與展示權評估見 SCREENSHOT-AUDIT.md，公開前等候使用者確認。 |
 | H1 | NEEDS ACTION（公開快照已處理；舊歷史仍保留私人） | 舊 docs/MD3-BATCH22.md，歷史 blob e4ed46287163ac7938e10a29e22a8882395fd5ca | 發現實機 ADB 序號。現行開發文件已遮蔽；Beta 白名單完全排除此文件及所有歷史。不得直接把舊私人 Repository 改 Public。回退 archive 原件保留私人。 |
 | H2 | NEEDS ACTION（公開快照已處理） | 舊 docs/screenshots/candidate-home.png、build37-drawer.png、build40-drawer.png、md3-drawer.png | 部分舊圖仍有無線小區／場測背景數值，可揭露場測環境。全部舊媒體排除，本次候選連兩張空白 Account crop 亦排除，只保留原創示意圖。 |
 | H3 | PASS（限定可達 refs） | 私人 mkdls/NSG-M3-Theme mirror、API 分支／Tag／Release 清單 | 帳號 mkdls，private=true；1 個 main 分支、0 tags、5 commits、150 個唯一 blob。所有可達 blob 已掃描；git fsck 通過；未發現金鑰標記或常見 Token 模式。不能由此保證任何內容皆無敏感資料。 |
@@ -40,7 +42,7 @@
 | B2 | PASS | README.md、README.zh-TW.md、BETA-RELEASE-NOTES.md | 清楚標示非官方、不提供宿主、不解鎖付費功能、實測僅 4.8.15 外屏及其他限制；免責聲明不是法律許可。 |
 | Q1 | PASS（本機） | BUILD-RECORD.md、Gradle Wrapper／checksum／Actions SHA pins | 乾淨 source 以離線快取獨立編譯、Lint 及簽署通過；不需要私人模組／宿主建置輸入。無 byte-identical 宣稱。 |
 | Q2 | UNKNOWN（Beta 技術限制） | .github/workflows/build.yml | 工作流程已完成但未推送／未在 GitHub 執行；乾淨網絡下載、另一 OS 建置尚未驗證。沒有標記 CI PASS。 |
-| Q3 | UNKNOWN（Beta 功能限制） | README、build49 既有結果 | 實體內屏、完整 Replay／多載波、剩餘 Search／Lock／錯誤／無障礙狀態未完整測；build50 未安裝，不能將舊結果當新實機驗收。 |
+| Q3 | UNKNOWN（Beta 功能限制） | README、build49 既有結果 | 實體內屏、完整 Replay／多載波、剩餘 Search／Lock／錯誤／無障礙狀態未完整測；build50 已完成有限安裝、啟動及選定畫面核對，不能外推成完整回歸通過。 |
 | R1 | NEEDS ACTION（公開前） | BETA-RELEASE-NOTES.md；本機 artifacts | T1/T2/T4 處理並由使用者確認後，才可另建公開 Repository、推送乾淨快照／建立 tag／上傳 Release。原私人 repo 不轉 Public。 |
 
 ## 3. NSG 條款現場核對
@@ -106,7 +108,7 @@ Material Symbols 使用固定 commit 的 23 個 SVG 與 path data。Google Sans 
 
 Release Notes 是**本機草稿**，不是已建立的新 GitHub Release；舊 GitHub 草稿與私人 Repository 維持原狀。本輪無 push、tag、release publish 或 visibility change。
 
-公開前必須：確認排除實機截圖及舊歷史 → 核對最終 bytes、聲明及回報渠道 → 向使用者揭露 T1/T2 剩餘風險與 Beta 未驗證範圍 → 取得明確確認 → 另建乾淨公開 repo 並以 Pre-release 發佈。若出現具體適用禁令、有效權利主張或敏感資料，暫停發佈並處理。缺少明示許可本身不再是絕對阻擋；未知適用性仍保持 UNKNOWN。
+公開前必須：確認舊歷史不公開，並完成本次具體實機選圖審閱 → 核對最終 bytes、聲明及回報渠道 → 向使用者揭露 T1/T2 剩餘風險與 Beta 未驗證範圍 → 取得明確確認 → 另建乾淨公開 repo 並以 Pre-release 發佈。若出現具體適用禁令、有效權利主張或敏感資料，暫停發佈並處理。缺少明示許可本身不再是絕對阻擋；未知適用性仍保持 UNKNOWN。
 
 ## 9. 最終風險分級及社群先例（2026-12-06 補充）
 
@@ -130,7 +132,7 @@ S13 原始來源：https://github.com/h3nnes/nsg-tweaks 、https://github.com/h3
 
 ### 確實存在的條款及適用理由
 
-S4 §4 Restrictions 有原文片段：**“attempt to modify any Content obtained through Google Play”**。這是具體的修改限制，不能因 Theme 不重新分發宿主便忽略；也不能跳過渠道、同意及行為涵蓋範圍的判斷，直接定性本專案違約。該節另涉及再分發、公開展示與規避保護，公開展示限制本身有不侵害著作權／其他權利的例外，前版未充分說明此點，現予補正。本輪排除宿主截圖，而既有 Theme 實作未發現授權／付費保護繞過。未找到已確認適用本專案、明確禁止所有獨立外觀 Hook 的 QTRUN 專項條款；此處是證據範圍限制，不是宣稱任何條款都不存在。
+S4 §4 Restrictions 有原文片段：**“attempt to modify any Content obtained through Google Play”**。這是具體的修改限制，不能因 Theme 不重新分發宿主便忽略；也不能跳過渠道、同意及行為涵蓋範圍的判斷，直接定性本專案違約。該節另涉及再分發、公開展示與規避保護，公開展示限制本身有不侵害著作權／其他權利的例外，前版未充分說明此點，現予補正。本次改用必要範圍的實機截圖，剩餘展示權風險見 SCREENSHOT-AUDIT.md；既有 Theme 實作未發現授權／付費保護繞過。未找到已確認適用本專案、明確禁止所有獨立外觀 Hook 的 QTRUN 專項條款；此處是證據範圍限制，不是宣稱任何條款都不存在。
 
 ### 十項方案評估
 
@@ -139,10 +141,10 @@ S4 §4 Restrictions 有原文片段：**“attempt to modify any Content obtaine
 3. 原創程式 MIT：採用；第三方權利分開。
 4. 第三方聲明：保留，隨 source／APK 發佈。
 5. 原創圖示／非官方聲明：保留；不用宿主／Google Logo 暗示合作。
-6. 原創示意圖：本輪已替換實機展示；明確不是實機證據。
+6. 展示素材：抽象示意圖已撤回，改用新 build50 實機截圖；見獨立選圖審查，等待展示確認。
 7. 無宿主 APK／專有資源／私人模組／繞過內容：沿用已完成審查。
 8. GitHub Pre-release 2.0.0-beta.1：建議採用；只標示成熟度，不產生法律豁免。
-9. 相容性及已知限制：保留 4.8.15 外屏基線，不宣稱新 build50／其他未測項目 PASS。
+9. 相容性及已知限制：補充 build50 的有限實機核對，不宣稱未測項目 PASS。
 10. 權利回報：已補 RIGHTS-AND-CONTACT.md，非敏感事項走公開 Issues；未配置私人渠道不假稱已啟用。
 
 **建議：在上述措施維持、使用者理解 T1/T2 不確定性並明確確認後，可合理採用較低暴露的公開 Beta 方案。** 這是有條件的發佈風險建議，不是「已取得合法許可」證明，亦不應稱為零風險。若使用者不接受契約不確定性，則繼續私人測試並取得澄清。此輪等待確認，不執行公開動作。
@@ -153,10 +155,10 @@ The owner explicitly accepted the disclosed uncertainty and authorized a fresh p
 
 NSG CC Repair is public at https://github.com/mkdls/NSG-CC-Repair and declares GPL-3.0-only. It is an independent project, not a private module or a Theme dependency. Related-project links do not integrate GPL source into this MIT project; no CC Repair code, repository or APK is modified. Other separate modules remain outside the distributed Theme.
 
-Original gallery art uses the existing build50 source style definitions and placeholder dashes; no host screenshots, proprietary logos or telemetry samples are included. It remains marked as illustrative and awaiting device review. The previous simpler concept graphic was removed from the candidate and privately preserved.
+The abstract gallery art has been withdrawn and privately preserved. Fresh build50 real screenshots, opaque privacy redactions and six Theme-only comparisons are now in the candidate. Host UI display rights remain unresolved; see SCREENSHOT-AUDIT.md. No raw capture, log or standalone host resource is included.
 
 ## Repository preservation during authorized publication preparation
 
 The original repository was renamed to `mkdls/NSG-M3-Theme-Development` and verified private with the same repository identity. Its five-commit history and existing draft release/assets are preserved, with a complete Git bundle backed up privately before rename. Known local development/mirror remotes were updated to the Development URL so they do not target the newly created clean repository. Other external clones, if any, must use the Development URL explicitly.
 
-A new `mkdls/NSG-M3-Theme` repository with a different identity was created **private for CI preparation**, using fresh history only. Public visibility and the prerelease remain pending the required device checks, not another publication-authorization request.
+A new `mkdls/NSG-M3-Theme` repository with a different identity was created **private for CI preparation**, using fresh history only. Required limited build50 device checks are complete. Public visibility and the prerelease await the latest owner-requested review of this concrete real screenshot showcase; no new general publication authorization is required.

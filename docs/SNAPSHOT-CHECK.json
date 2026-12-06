@@ -1,16 +1,237 @@
 {
   "review_date": "2026-12-06",
-  "source_files_before_manifest": 116,
+  "source_files_before_manifest": 139,
   "secret_pattern_hits": [],
   "forbidden_files": [],
   "broken_local_markdown_links": [],
-  "included_media": [],
-  "original_illustrations": [
-    "docs/illustrations/controls.svg",
-    "docs/illustrations/dialogs.svg",
-    "docs/illustrations/preferences.svg",
-    "docs/illustrations/telemetry.svg"
+  "included_media": [
+    {
+      "path": "docs/screenshots/account-before.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/account.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/compare-account.png",
+      "size": [
+        960,
+        1039
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/compare-display.png",
+      "size": [
+        960,
+        1039
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/compare-mapping.png",
+      "size": [
+        960,
+        1039
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/compare-ranges.png",
+      "size": [
+        960,
+        1039
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/compare-sa-table.png",
+      "size": [
+        960,
+        1039
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/compare-settings.png",
+      "size": [
+        960,
+        1039
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/display-before.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/display.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/drawer.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/endc-metrics.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/mapping-before.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/mapping.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/nrdc-metrics.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/overflow.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/ranges-before.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/ranges.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/sa-config.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/sa-table-before.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/sa-table.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/settings-before.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/settings.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/showcase.png",
+      "size": [
+        1440,
+        792
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    },
+    {
+      "path": "docs/screenshots/storage.png",
+      "size": [
+        720,
+        1480
+      ],
+      "exif_fields": 0,
+      "metadata_keys": []
+    }
   ],
+  "original_illustrations": [],
   "git_history_included": false,
-  "scope": "Pattern scan; no host screenshots or videos; original conceptual SVG only. No blanket proof of rights or zero secrets."
+  "scope": "Pattern scan plus exact reviewed screenshot allowlist/hash and metadata verification; selected real host screenshots included for private preview. Display rights remain unresolved; see SCREENSHOT-AUDIT.md. No blanket proof of rights or zero secrets."
 }

@@ -1,0 +1,43 @@
+package com.nsgm3;
+import android.app.AlertDialog;
+import android.content.Context;
+import java.lang.reflect.*;
+final class ThemeSettings {
+ static void inject(Object fragment,ClassLoader loader)throws ReflectiveOperationException{
+  Object manager=loader.loadClass("if0").getField("X").get(fragment);Object screen=null;
+  Class<?> screenType=loader.loadClass("androidx.preference.PreferenceScreen"),pref=loader.loadClass("androidx.preference.Preference");
+  for(Class<?> type=manager.getClass();type!=null;type=type.getSuperclass())for(Field f:type.getDeclaredFields())if(f.getType()==screenType){f.setAccessible(true);screen=f.get(manager);}
+  if(screen==null)return;
+  String key="nsg_m3_metrics_colors";
+  Object existing=fragment.getClass().getMethod("e0",String.class).invoke(fragment,key);
+  if(existing!=null)return;
+  Context context=(Context)fragment.getClass().getMethod("o").invoke(fragment);
+  Constructor<?> constructor=pref.getConstructor(Context.class,android.util.AttributeSet.class);
+  Object item=constructor.newInstance(context,null);
+  // Inherit native row layout and icon-space policy rather than imposing an offset.
+  Field nativeRows=loader.loadClass("androidx.preference.PreferenceGroup").getDeclaredField("P");nativeRows.setAccessible(true);
+  for(Object sibling:(java.util.List)nativeRows.get(screen))if(sibling.getClass()==pref){
+   pref.getField("E").setInt(item,pref.getField("E").getInt(sibling));
+   Field reserved=pref.getDeclaredField("B");reserved.setAccessible(true);reserved.setBoolean(item,reserved.getBoolean(sibling));break;
+  }
+  Field field=pref.getDeclaredField("l");field.setAccessible(true);field.set(item,key);
+  String language=context.getResources().getConfiguration().getLocales().get(0).getLanguage();
+  String title=language.equals("zh")?"Data Metrics 配色":language.equals("ja")?"Data Metrics の配色":"Data Metrics colors";
+  pref.getField("h").set(item,title);
+  pref.getField("i").set(item,"Default / Match Cell Colors · NSG M3 Theme");
+  Class<?> click=loader.loadClass("bf0");
+  pref.getField("f").set(item,Proxy.newProxyInstance(loader,new Class<?>[]{click},(proxy,m,args)->{
+   if(m.getName().equals("d")){
+    boolean enabled=MetricsColors.preferences(context).getBoolean(MetricsColors.KEY,false);
+    new AlertDialog.Builder(context).setTitle(title).setSingleChoiceItems(new String[]{"Default","Match Cell Colors"},enabled?1:0,(dialog,which)->{MetricsColors.preferences(context).edit().putBoolean(MetricsColors.KEY,which==1).apply();dialog.dismiss();}).setNegativeButton(android.R.string.cancel,null).show();return null;
+   }
+   if(m.getName().equals("hashCode"))return System.identityHashCode(proxy);
+   if(m.getName().equals("equals"))return proxy==args[0];return "M3 metrics color preference";
+  }));
+  Class<?> group=loader.loadClass("androidx.preference.PreferenceGroup");
+  Field children=group.getDeclaredField("P"); children.setAccessible(true);
+  pref.getMethod("l",manager.getClass()).invoke(item,manager);
+  Field parent=pref.getDeclaredField("I");parent.setAccessible(true);parent.set(item,screen);
+  ((java.util.List)children.get(screen)).add(item);
+ }
+}

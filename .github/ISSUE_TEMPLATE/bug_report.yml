@@ -1,0 +1,54 @@
+name: Visual or compatibility issue
+description: Report a reproducible Beta issue without private data.
+body:
+  - type: input
+    id: nsg
+    attributes:
+      label: NSG version and flavor
+      placeholder: 4.8.15 qtrun
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme version
+      placeholder: 2.0.0-beta.1 (50)
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: LSPosed / framework version and API
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model and display
+      description: Model only; no serial, IMEI, IMSI, ICCID or Service ID. Include inner/outer screen and font scale if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Problem, reproduction steps, expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and optional modules
+      description: Remove account/email details, identifiers, sensitive locations and local paths. Do not attach host APKs or complete field/signaling logs. Only share images you may lawfully publish; an image is optional.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I excluded sensitive identifiers, credentials and raw field logs.
+          required: true

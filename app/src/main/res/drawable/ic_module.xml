@@ -1,0 +1,6 @@
+<!-- Original geometric module artwork, NSG M3 Theme contributors, MIT. No host or Google logo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+ <path android:fillColor="#211C2B" android:pathData="M28,4 L80,4 Q104,4 104,28 L104,80 Q104,104 80,104 L28,104 Q4,104 4,80 L4,28 Q4,4 28,4 Z"/>
+ <path android:fillColor="#D0BCFF" android:pathData="M28,27 L72,27 Q81,27 81,36 L81,42 L28,42 Z M28,47 L81,47 L81,62 L28,62 Z M28,67 L81,67 L81,72 Q81,81 72,81 L37,81 Q28,81 28,72 Z"/>
+ <path android:fillColor="#67508B" android:pathData="M61,47 L81,47 L81,62 L61,62 Z"/>
+</vector>

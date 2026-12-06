@@ -1,0 +1,16 @@
+{
+  "review_date": "2026-12-06",
+  "source_files_before_manifest": 116,
+  "secret_pattern_hits": [],
+  "forbidden_files": [],
+  "broken_local_markdown_links": [],
+  "included_media": [],
+  "original_illustrations": [
+    "docs/illustrations/controls.svg",
+    "docs/illustrations/dialogs.svg",
+    "docs/illustrations/preferences.svg",
+    "docs/illustrations/telemetry.svg"
+  ],
+  "git_history_included": false,
+  "scope": "Pattern scan; no host screenshots or videos; original conceptual SVG only. No blanket proof of rights or zero secrets."
+}

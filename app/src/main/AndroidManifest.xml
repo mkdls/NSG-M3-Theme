@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <application android:label="NSG M3 Theme" android:allowBackup="false" android:icon="@drawable/ic_module" android:roundIcon="@drawable/ic_module" />
+</manifest>

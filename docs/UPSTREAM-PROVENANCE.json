@@ -1,0 +1,169 @@
+{
+  "symbols": [
+    {
+      "asset": "add_circle.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "bar_chart.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "battery_saver.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "bug_report.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "cell_tower.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "chevron_right.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "code.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "database.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "data_object.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "delete.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "description.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "desktop_windows.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "expand_more.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "folder.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "info.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "key.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "layers.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "map.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "palette.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "person.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "science.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "settings.svg",
+      "byte_match": true,
+      "path_match": true
+    },
+    {
+      "asset": "wifi_tethering.svg",
+      "byte_match": true,
+      "path_match": true
+    }
+  ],
+  "files": {
+    "gradle\\wrapper\\gradle-wrapper.jar": {
+      "local": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+      "official": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+      "match": true
+    },
+    "gradlew": {
+      "local": "c76f16038b4e70b84ed0b3b9e08e82a8ecaf66ec0efdfdecdece92520fa3cecb",
+      "official": "c76f16038b4e70b84ed0b3b9e08e82a8ecaf66ec0efdfdecdece92520fa3cecb",
+      "match": true
+    },
+    "gradlew.bat": {
+      "local": "0f3ed8f03b50934cb8c48b15a470d5c20a30a5385825e48b55bcc8ea3d8f8e18",
+      "official": "0f3ed8f03b50934cb8c48b15a470d5c20a30a5385825e48b55bcc8ea3d8f8e18",
+      "match": true
+    },
+    "docs\\LICENSE-libxposed": {
+      "local": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "official": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "match": true
+    },
+    "docs\\LICENSE-nsg-tweaks": {
+      "local": "88e2024451a2bd3beee6ecdd1b3f9865267e37a606e7cc78bdb5ebf576429f70",
+      "official": "817ad5b656dc97939ce742304c3158ea564bebdb0502f828ccd06388b7bddffa",
+      "match": true
+    },
+    "docs\\material-symbols\\LICENSE": {
+      "local": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "official": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "match": true
+    },
+    "gradle\\LICENSE": {
+      "local": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703",
+      "official": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703",
+      "match": true
+    }
+  },
+  "upstream_commits": {
+    "symbols": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "fonts": "4662aa00aa3cbe69de11428b65ead922c2ab9683",
+    "libxposed": "45e7c5cfe54725b6d828d8b7be65e22ce60c67e4",
+    "tweaks": "ec871bce7098b18c2bc7c1826014c19bf5ae62fb",
+    "gradle": "073314332697ba45c16c0a0ce1891fa6794179ff",
+    "checkout": "11d5960a326750d5838078e36cf38b85af677262",
+    "setup-java": "cf277c60eb25467037889841efdb72551f06f6c3",
+    "setup-android": "9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407",
+    "upload-artifact": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "review_date": "2026-12-06",
+  "font_payloads": []
+}

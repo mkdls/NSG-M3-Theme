@@ -1,0 +1,10 @@
+name: Compatibility coverage
+description: Request coverage for an unverified host or screen.
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Host version, screen and minimal reproduction
+      description: No raw logs, licensing information or device/subscriber identifiers.
+    validations:
+      required: true

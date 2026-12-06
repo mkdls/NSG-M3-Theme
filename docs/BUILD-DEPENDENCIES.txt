@@ -1,0 +1,4 @@
+Resolved external build tooling, 2026-12-06. Not APK runtime payload.
+
+
+Runtime classpath: no dependencies. Compile-only API: io.github.libxposed:api:102.0.0

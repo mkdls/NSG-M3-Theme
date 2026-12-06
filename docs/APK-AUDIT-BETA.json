@@ -1,0 +1,33 @@
+{
+  "review_date": "2026-12-06",
+  "apk": "NSG-M3-Theme-2.0.0-beta.1-build50.apk",
+  "apk_sha256": "d4d974ef846895b57601f07329c6aef73278fa787be97bceabae59d3bf51f894",
+  "version": "2.0.0-beta.1",
+  "versionCode": 50,
+  "defined_classes": 95,
+  "foreign_defined_classes": [],
+  "forbidden_payloads": [],
+  "bundled_notices": {
+    "assets/licenses/Apache-2.0-Material-Symbols.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "assets/licenses/Apache-2.0-libxposed.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "assets/licenses/Gradle-8.13-LICENSE.txt": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703",
+    "assets/licenses/LICENSE-theme.txt": "43436886b184d3fa2d0348466fd535eea7e3cc7f97ad0a8f86e1478bf0a9447d",
+    "assets/licenses/MIT-NSG-Tweaks.txt": "817ad5b656dc97939ce742304c3158ea564bebdb0502f828ccd06388b7bddffa",
+    "assets/licenses/OFL-1.1-Google-Sans-Flex-reference.txt": "fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137",
+    "assets/licenses/OFL-1.1-Google-Sans-reference.txt": "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958",
+    "assets/licenses/THIRD_PARTY_NOTICES.md": "46dc6e8107326bfc185d373d75f9389458b563211d41bcebb5714c57006a78d3"
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 5
+  },
+  "java_changed_files": [
+    "app/src/main/java/com/nsgm3/MaterialSymbols.java"
+  ],
+  "java_semantic_changes_ignoring_comments_whitespace": [],
+  "installed_this_round": false,
+  "host_testing_baseline": "4.8.15 (4081530), build49 visual tests; not rerun as Beta build50",
+  "signer_sha256": "1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429",
+  "runtime_dependencies": []
+}

@@ -1,78 +1,108 @@
-# NSG-M3-Theme
+<h1 align="center">NSG-M3-Theme</h1>
 
-An unofficial Material 3 Expressive dark theme for Network Signal Guru, powered by LSPosed.
+<p align="center">Bring a modern Material 3 Expressive look to Network Signal Guru.</p>
 
-[![Release](https://img.shields.io/github/v/release/mkdls/NSG-M3-Theme?include_prereleases)](https://github.com/mkdls/NSG-M3-Theme/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Build](https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml/badge.svg)](https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml)
+<p align="center">
+  <a href="https://github.com/mkdls/NSG-M3-Theme/releases"><img src="https://img.shields.io/github/v/release/mkdls/NSG-M3-Theme?include_prereleases" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml"><img src="https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+</p>
 
-[繁體中文](README.zh-TW.md) · [Gallery](GALLERY.md) · [Release notes](BETA-RELEASE-NOTES.md)
+<p align="center">
+  <a href="https://github.com/mkdls/NSG-M3-Theme/releases"><strong>Download</strong></a> ·
+  <a href="GALLERY.md">Gallery</a> ·
+  <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
-**2.0.0-beta.1 / build50 — Public Beta.** Limited device checks cover upgrade, module loading, startup, Main and Settings. This is a prerelease, not a fully validated stable release.
+NSG-M3-Theme is an unofficial LSPosed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
-## Preview
+**Current release: 2.0.0-beta.1 · build50.** Available for public Beta testing.
 
-![build50 real device showcase: NR-SA, EN-DC, Settings and Customize Ranges](docs/screenshots/showcase.png)
+## Screenshots
 
-Real ADB captures from a Pixel 9 Pro Fold outer display, NSG 4.8.15 and Theme build50. Left to right: NR-SA Cell Table (Replay), NSA EN-DC mmWave Data Metrics (Replay), Settings and Customize Ranges. Only cropping, resizing and visible grey privacy redactions were applied; UI and measurements were not redrawn.
+![NSG-M3-Theme build50: NR-SA Cell Table, EN-DC Data Metrics, Settings and Customize Ranges](docs/screenshots/showcase.png)
 
-**NSG Tweaks 12.0 and CC Repair 1.1.18** were also enabled. Carrier repair and other modules' features are not Theme features. Missing values, asterisks and native signal colours are retained. **[More real screenshots and six Before/After comparisons](GALLERY.md)** · [Screenshot purpose and remaining rights uncertainty](SCREENSHOT-AUDIT.md). Network Signal Guru belongs to its respective rights holders; host UI in screenshots is not relicensed under MIT.
+Pixel 9 Pro Fold outer display · NSG 4.8.15 · Theme build50. From left: NR-SA Cell Table and NSA EN-DC mmWave Data Metrics in Replay, Settings, and Customize Ranges.
+
+NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device captures with sensitive information redacted; carrier repair and other modules’ features are separate from Theme.
+
+**[More screenshots and Before/After comparisons →](GALLERY.md)**
 
 ## Features
 
-- Dark-only Material 3 Expressive surfaces, segmented preferences and tonal icons.
-- Compact telemetry presentation, native signal colours and Customize Ranges semantics.
-- Shared switch, outlined native text field, button, dialog and popup styling.
-- Opaque horizontal Settings navigation and system-animation-aware motion.
-- Data Metrics **Default / Match Cell Colors** modes.
-- Presentation compatibility for dynamic views; carrier detection and repair remain the responsibility of NSG and optional separate modules.
+- **Expressive dark design** — layered surfaces, segmented settings lists and tonal icons.
+- **Compact network data layouts** — preserve native signal colours and Customize Ranges behaviour.
+- **Refined controls** — switches, outlined text fields, buttons, dialogs and popup menus.
+- **Consistent motion** — horizontal Settings navigation and transitions that respect system animation settings.
+- **Data Metrics colour options** — choose **Default** or **Match Cell Colors** under Settings → Display.
 
 ## Requirements
 
-- A separately, lawfully obtained **NSG qtrun 4.8.15**, package `com.qtrun.QuickTest`, for the tested baseline.
-- Android 10+ and a framework implementing **libxposed API 102**; a legacy-only framework is insufficient.
-- Neither CC Repair nor NSG Tweaks is required to use Theme.
+- Android 10 or later.
+- LSPosed or a compatible framework supporting **libxposed API 102**. Legacy API support alone is insufficient.
+- A legally obtained copy of Network Signal Guru; **NSG 4.8.15** is the tested version (`com.qtrun.QuickTest`).
 
-No NSG APK is provided. No paid features are unlocked. Account, payment, licence checks, native actions and radio configuration remain controlled by the host.
+CC Repair and NSG Tweaks are optional; neither is required to use Theme.
 
 ## Installation
 
-1. Obtain NSG from its publisher's authorized channel and install a compatible framework separately.
-2. Install the signed Theme APK from this project's Beta release.
-3. Enable Theme and select only NSG (`com.qtrun.QuickTest`) as its host scope.
-4. Force-stop NSG and reopen it. Data Metrics colours are under Settings → Display.
+1. Install NSG and a compatible framework.
+2. Download and install the signed Theme APK from [GitHub Releases](https://github.com/mkdls/NSG-M3-Theme/releases).
+3. Enable Theme in your framework and select **NSG only** (`com.qtrun.QuickTest`) as its scope.
+4. Force-stop NSG, then reopen it.
 
-Disable Theme and reopen NSG to restore native presentation; do not clear host data. CI artifacts are unsigned and are not release updates.
+To restore NSG’s original appearance, disable Theme and reopen NSG. No data clearing is needed. Use the signed release APK for updates; CI artifacts are unsigned.
 
 ## Compatibility
 
-**Build50 / 2.0.0-beta.1** was installed and loaded on **NSG 4.8.15 (4081530), Pixel 9 Pro Fold outer display, 1080 × 2424, 390 dpi, fontScale 1.1**. Limited checks covered startup, Main, Settings and selected controls; SA, NRDC and EN-DC Replay screens were captured. This is rendering evidence, not a complete Replay or carrier-correctness regression. Comparisons toggle only Theme; other modules remain unchanged.
+| Status | Environment or coverage |
+| --- | --- |
+| Device-tested | NSG 4.8.15 (4081530), Pixel 9 Pro Fold outer display, Theme build50: upgrade, module loading, startup, main screen and Settings. |
+| Limited validation | Selected controls and SA, NRDC and EN-DC Replay screens; full Replay and multicarrier behaviour remain unverified. |
+| Not device-tested | NSG 4.8.14 is recognized by the module but has not been tested for this Beta. |
+| Not yet verified | Other NSG versions, devices, physical inner-screen and fold transitions, and module combinations beyond those documented. |
 
-NSG 4.8.14 is recognized by code but is not device-validated for this Beta. Other NSG versions, devices and module combinations are unverified unless explicitly documented. Independent projects' version claims are not Theme test results.
+See the [release audit](RELEASE-AUDIT.md) for the detailed test scope.
 
-## Known issues and test scope
+## Known limitations
 
-Physical inner-screen/fold transitions, full Replay/multicarrier regression, remaining custom inputs and all error/disabled/accessibility states are not fully verified. External system pickers keep their system theme. Font availability varies by device; system fallback is used and no font binary is bundled. See [RELEASE-AUDIT.md](RELEASE-AUDIT.md) for residual rights/terms uncertainty.
+- Some custom inputs, error and disabled states, and accessibility behaviour still need wider testing.
+- External system pickers keep their system theme.
+- Fonts depend on the device, with a system fallback; no font files are bundled.
 
-Report minimal reproduction steps with NSG, Theme, Android and framework versions plus device model. Do not post IMEI, IMSI, ICCID, Service ID, credentials, location-sensitive captures or full field logs. See [SECURITY.md](SECURITY.md).
+This is a Beta release. Compatibility reports from other devices and NSG versions are welcome.
 
 ## Related projects
 
-- [NSG CC Repair](https://github.com/mkdls/NSG-CC-Repair): an independent carrier-display repair module, licensed **GPL-3.0-only**. Public and separately maintained; its source is not included in this MIT Theme.
-- [NSG Tweaks](https://github.com/h3nnes/nsg-tweaks): an independent NSG feature and interface extension module. See its own requirements and licence.
+- [NSG CC Repair](https://github.com/mkdls/NSG-CC-Repair) — an independent carrier-display repair module, licensed under **GPL-3.0-only**.
+- [NSG Tweaks](https://github.com/h3nnes/nsg-tweaks) — an independent module extending NSG’s features and interface.
 
-All three are independent modules and can be selected separately. Optional combinations depend on actually verified versions; no blanket interoperability promise is made. Theme does not implement the other projects' repair or extension features. Signaling Export, Idle SCC and other functional modules are also not bundled.
+The three modules are independent and can be used separately or together as needed. Compatibility is based on tested versions. Theme does not include their code or provide their repair and extension features; CC Repair’s GPL code remains separate from this MIT project.
 
 ## Building from source
 
-**JDK 17 recommended** (JDK 21 also tested; JDK 25 is incompatible with the pinned Gradle toolchain). Android SDK platform **36.1**, Build Tools **36.0.0**. Configure ANDROID_HOME or an untracked local.properties. Gradle Wrapper 8.13, AGP 8.13.1 and compile-only libxposed API 102.0.0 are pinned. No host APK/source is a build input.
+Use **JDK 17** (recommended) or the tested JDK 21, Android SDK Platform **36.1**, and Build Tools **36.0.0**. Set `ANDROID_HOME` or configure the SDK path in an untracked `local.properties` file. JDK 25 is incompatible with the pinned toolchain.
+
+The project uses Gradle Wrapper **8.13**, Android Gradle Plugin **8.13.1**, and the compile-only **libxposed API 102.0.0** dependency. No NSG APK or source is required to build.
 
 ```sh
 ./gradlew --no-daemon :app:assembleRelease :app:lintRelease
 ```
 
-Windows: `gradlew.bat`. Output: `app/build/outputs/apk/release/app-release-unsigned.apk`. CI produces an unsigned artifact. Keys and passwords stay outside the repository and CI; release signing is private. Byte-identical signed reproducibility is not claimed. See [BUILD-RECORD.md](BUILD-RECORD.md).
+On Windows, use `gradlew.bat` in place of `./gradlew`.
+
+Output: `app/build/outputs/apk/release/app-release-unsigned.apk`. Local builds and CI artifacts are unsigned; sign your own build before installing it. Release signing keys are not included. Toolchain and build verification details are in [BUILD-RECORD.md](BUILD-RECORD.md).
+
+## Reporting issues
+
+Open a [bug report](https://github.com/mkdls/NSG-M3-Theme/issues/new?template=bug_report.yml) with your NSG, Theme, Android and LSPosed/framework versions, device model, and steps to reproduce. Include a redacted screenshot when useful.
+
+Remove device identifiers, Service ID, account details and sensitive location data. Do not attach full field logs. For sensitive reports, see [SECURITY.md](SECURITY.md); for contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and disclaimer
 
-Original Theme code/artwork is MIT; third-party materials keep their own licences in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses](licenses/). No CC Repair GPL source is integrated or relicensed as MIT.
+Original Theme code and artwork are licensed under [MIT](LICENSE). Third-party materials retain their own licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [licenses/](licenses/).
 
-Independent and unofficial; not developed, sponsored or endorsed by QTRUN Technologies or Google. Product marks belong to their respective owners. No host APK, proprietary resources, account data or paid-feature bypass is distributed. Disclaimers do not replace rights or contractual authorization. See [RIGHTS-AND-CONTACT.md](RIGHTS-AND-CONTACT.md) for rights concerns and [CONTRIBUTING.md](CONTRIBUTING.md) for changes.
+This is an unofficial, **UI-only** project, not developed, sponsored or endorsed by QTRUN Technologies or Google. Network Signal Guru and other product names belong to their respective rights holders. Theme does not distribute NSG or its standalone proprietary resources, unlock paid features, or change account, payment, licence or radio behaviour. Host UI shown in screenshots is not covered by this project’s MIT licence.
+
+See the [release audit](RELEASE-AUDIT.md) and [screenshot audit](SCREENSHOT-AUDIT.md) for the remaining terms and display-rights uncertainties, and [RIGHTS-AND-CONTACT.md](RIGHTS-AND-CONTACT.md) for rights-related enquiries.

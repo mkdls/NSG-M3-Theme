@@ -1,78 +1,108 @@
-# NSG-M3-Theme
+<h1 align="center">NSG-M3-Theme</h1>
 
-獨立、非官方的 Network Signal Guru Material 3 Expressive 深色主題，透過 LSPosed 載入。
+<p align="center">為 Network Signal Guru 帶來現代 Material 3 Expressive 外觀。</p>
 
-[![Release](https://img.shields.io/github/v/release/mkdls/NSG-M3-Theme?include_prereleases)](https://github.com/mkdls/NSG-M3-Theme/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Build](https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml/badge.svg)](https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml)
+<p align="center">
+  <a href="https://github.com/mkdls/NSG-M3-Theme/releases"><img src="https://img.shields.io/github/v/release/mkdls/NSG-M3-Theme?include_prereleases" alt="最新版本"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT 授權"></a>
+  <a href="https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml"><img src="https://github.com/mkdls/NSG-M3-Theme/actions/workflows/build.yml/badge.svg" alt="編譯狀態"></a>
+</p>
 
-[English](README.md) · [Gallery／展示](GALLERY.md) · [Release Notes](BETA-RELEASE-NOTES.md)
+<p align="center">
+  <a href="https://github.com/mkdls/NSG-M3-Theme/releases"><strong>下載</strong></a> ·
+  <a href="GALLERY.md">實機展示</a> ·
+  <a href="README.md">English</a>
+</p>
 
-**2.0.0-beta.1／build50：公開 Beta。** 已完成安裝升級、模組載入、啟動、主介面與 Settings 的有限實機核對；本版為 Pre-release，並非已完成全面驗證的穩定版。
+NSG-M3-Theme 是非官方 LSPosed 模組，以精緻的深色介面、緊湊的網絡數據排版、重新設計的控制元件及一致的視覺風格，保留 NSG 原有功能。
 
-## 展示
+**目前版本：2.0.0-beta.1 · build50。** 現已開放公開 Beta 測試。
 
-![build50 實機展示：NR-SA、EN-DC、Settings、Customize Ranges](docs/screenshots/showcase.png)
+## 實機展示
 
-真實 ADB 截圖：Pixel 9 Pro Fold 外屏、NSG 4.8.15、Theme build50。首頁依序為 NR-SA Cell Table（Replay）、NSA EN-DC mmWave Data Metrics（Replay）、Settings、Customize Ranges。圖片只經裁切、縮放及明顯的灰色敏感資訊遮蔽，沒有重繪 UI 或修改量測值。
+![NSG-M3-Theme build50：NR-SA Cell Table、EN-DC Data Metrics、Settings 及 Customize Ranges](docs/screenshots/showcase.png)
 
-擷取期間另有 **NSG Tweaks 12.0、CC Repair 1.1.18** 啟用；載波補全與其他模組功能不屬於 Theme。缺值、星號及原生訊號色彩如實保留。**[更多實機畫面與六組 Before／After](GALLERY.md)** · [截圖用途及剩餘權利風險](SCREENSHOT-AUDIT.md)。Network Signal Guru 的權利屬於其原權利人；截圖不因本專案採 MIT 而取得 MIT 授權。
+Pixel 9 Pro Fold 外屏 · NSG 4.8.15 · Theme build50。由左至右為 Replay 中的 NR-SA Cell Table、NSA EN-DC mmWave Data Metrics，以及 Settings 和 Customize Ranges。
 
-## Features／功能
+擷取時亦啟用了 NSG Tweaks 12.0 及 CC Repair 1.1.18。圖片均為已遮蔽敏感資訊的實機截圖；載波修復及其他模組的功能並不屬於 Theme。
 
-- Dark-only Material 3 Expressive Surface、分段設定列及 Tonal 圖示。
-- 緊湊遙測排版，保留原生訊號配色與 Customize Ranges 語義。
-- 共用 Switch、Outlined 原生輸入框、按鈕、Dialog 及 Popup 樣式。
-- 不透明水平側滑導航，尊重系統動畫設定。
-- Data Metrics 的 Default／Match Cell Colors 模式。
-- 動態 View 的呈現相容性；載波識別及補全由 NSG 與獨立功能模組負責。
+**[更多實機截圖及改造前後對照 →](GALLERY.md)**
 
-## Requirements／需求
+## 主要功能
 
-- 自行合法取得 **NSG qtrun 4.8.15**，套件 `com.qtrun.QuickTest`，作為目前實測基線。
-- Android 10+ 及支援 **libxposed API 102** 的框架；只支援舊 API 者不適用。
-- Theme **不需要 CC Repair 或 Tweaks** 才能使用。
+- **Expressive 深色設計**：分層背景、分段式設定清單及柔和底色圖示。
+- **緊湊的網絡數據排版**：保留原生訊號配色及 Customize Ranges 操作方式。
+- **精修控制元件**：開關、外框式輸入框、按鈕、對話框及彈出式選單。
+- **一致的動態效果**：設定頁面水平側滑，轉場遵循系統動畫設定。
+- **Data Metrics 配色選項**：可在 Settings → Display 選擇 **Default** 或 **Match Cell Colors**。
 
-不提供 NSG APK、不解鎖付費功能；帳戶、付款、授權、原生操作及網絡設定仍由宿主管理。
+## 系統需求
 
-## Installation／安裝
+- Android 10 或以上。
+- LSPosed 或支援 **libxposed API 102** 的相容框架；僅支援舊版 API 的框架並不適用。
+- 自行合法取得的 Network Signal Guru；目前實測版本為 **NSG 4.8.15**（`com.qtrun.QuickTest`）。
 
-1. 從權利人授權渠道取得 NSG，另行安裝相容框架。
-2. 安裝本專案 Beta Release 的已簽署 Theme APK。
-3. 啟用 Theme，作用域只選 NSG（`com.qtrun.QuickTest`）。
-4. 強制停止並重新開啟 NSG；Data Metrics 配色位於 Settings → Display。
+CC Repair 及 NSG Tweaks 均為選用模組，Theme 不依賴兩者。
 
-停用 Theme 並重開 NSG 可恢復原生外觀，不需清除資料。CI APK 未簽署，不可當成正式更新安裝。
+## 安裝方法
 
-## Compatibility／相容性
+1. 安裝 NSG 及相容框架。
+2. 從 [GitHub Releases](https://github.com/mkdls/NSG-M3-Theme/releases) 下載並安裝已簽署的 Theme APK。
+3. 在框架中啟用 Theme，作用域**只選擇 NSG**（`com.qtrun.QuickTest`）。
+4. 強制停止 NSG，然後重新開啟。
 
-本次已安裝並載入 **build50／2.0.0-beta.1**，在 **NSG 4.8.15（4081530）、Pixel 9 Pro Fold 外屏、1080 × 2424、390 dpi、fontScale 1.1** 核對啟動、主介面、Settings 及選定控制元件，並擷取 SA、NRDC、EN-DC Replay 畫面。這是有限呈現核對，不代表完整 Replay 或多載波功能回歸通過。前後對照只切換 Theme，其餘模組保持不變。
+如需恢復 NSG 原有外觀，停用 Theme 後重新開啟 NSG 即可，無需清除數據。更新請使用已簽署的 Release APK；CI 構建產物並未簽署。
 
-4.8.14 雖有程式版本辨識，本 Beta 未完成該版本實機驗證。其他 NSG 版本、裝置及模組組合，除非明確記錄，均視為待驗證；不拿相關專案的支援宣稱代替 Theme 驗收。
+## 相容性
 
-## Known Issues／已知限制
+| 狀態 | 環境或測試範圍 |
+| --- | --- |
+| 已實機測試 | NSG 4.8.15（4081530）、Pixel 9 Pro Fold 外屏、Theme build50：升級安裝、模組載入、啟動、主介面及 Settings。 |
+| 有限驗證 | 部分控制元件及 SA、NRDC、EN-DC Replay 畫面；完整 Replay 及多載波行為仍待驗證。 |
+| 未經實機測試 | 模組可辨識 NSG 4.8.14，但本 Beta 尚未測試該版本。 |
+| 尚未驗證 | 其他 NSG 版本、裝置、實體內屏與摺疊切換，以及未有記錄的模組組合。 |
 
-實體內屏與摺疊切換、完整 Replay／多載波回歸、其餘自訂輸入框，以及所有錯誤／停用／無障礙狀態尚未完整驗證。外部系統介面維持系統主題。字體依裝置提供並有系統 fallback，沒有打包字體。剩餘條款風險見 [RELEASE-AUDIT.md](RELEASE-AUDIT.md)。
+詳細測試範圍請參閱[發佈審查](RELEASE-AUDIT.md)。
 
-回報請附 NSG、Theme、Android、框架版本及裝置型號、最小重現步驟；不要提交 IMEI、IMSI、ICCID、Service ID、帳戶密碼、敏感位置截圖或完整場測紀錄。敏感事項依 [SECURITY.md](SECURITY.md) 處理。
+## 已知限制
 
-## Related Projects／相關專案
+- 部分自訂輸入框、錯誤及停用狀態，以及無障礙操作仍需更多測試。
+- 外部系統選擇器維持系統主題。
+- 字體由裝置提供，缺少時使用系統替代字體；模組沒有附帶字體檔案。
 
-- [NSG CC Repair](https://github.com/mkdls/NSG-CC-Repair)：獨立載波顯示修復模組，已公開，採 **GPL-3.0-only**；其原始碼不包含於 MIT Theme。
-- [NSG Tweaks](https://github.com/h3nnes/nsg-tweaks)：獨立 NSG 功能及介面擴充模組；需求與授權請依該專案說明。
+目前為 Beta 版本，歡迎回報其他裝置及 NSG 版本的相容情況。
 
-三者為獨立模組，可按需要搭配，Theme 不依賴另外兩者。相容性只以實際驗證版本為準，不保證任意組合；不將其他模組的修復／擴充功能描述為 Theme 功能。Signaling Export、Idle SCC 等其他功能模組亦不打包。
+## 相關專案
 
-## Building from Source／編譯
+- [NSG CC Repair](https://github.com/mkdls/NSG-CC-Repair)：獨立載波顯示修復模組，採用 **GPL-3.0-only** 授權。
+- [NSG Tweaks](https://github.com/h3nnes/nsg-tweaks)：獨立的 NSG 功能及介面擴充模組。
 
-**建議 JDK 17**（亦測試 JDK 21；JDK 25 與固定版本的 Gradle 工具鏈不相容）; Android SDK platform **36.1**, Build Tools **36.0.0**. Configure ANDROID_HOME or an untracked local.properties. Gradle Wrapper 8.13, AGP 8.13.1 and compile-only libxposed API 102.0.0 are pinned. No host APK/source is a build input.
+三者均為獨立模組，可按需要單獨使用或搭配，相容性以實際測試版本為準。Theme 不包含兩者的原始碼，亦不提供其修復及擴充功能；CC Repair 的 GPL 程式碼與本 MIT 專案保持獨立。
+
+## 從原始碼編譯
+
+使用 **JDK 17**（建議）或已測試的 JDK 21、Android SDK 平台 **36.1** 及 Build Tools **36.0.0**。設定 `ANDROID_HOME`，或在不納入版本控制的 `local.properties` 檔案中指定 SDK 路徑。JDK 25 與目前固定版本的工具鏈不相容。
+
+專案使用 Gradle Wrapper **8.13**、Android Gradle Plugin **8.13.1**，以及僅供編譯使用的 **libxposed API 102.0.0** 依賴。編譯不需要 NSG APK 或其原始碼。
 
 ```sh
 ./gradlew --no-daemon :app:assembleRelease :app:lintRelease
 ```
 
-Windows: `gradlew.bat`. Output: `app/build/outputs/apk/release/app-release-unsigned.apk`. CI produces an unsigned artifact. Keys and passwords stay outside the repository and CI; release signing is private. Byte-identical signed reproducibility is not claimed. See [BUILD-RECORD.md](BUILD-RECORD.md).
+Windows 請以 `gradlew.bat` 取代 `./gradlew`。
 
-## License and Disclaimer／授權與聲明
+輸出檔案為 `app/build/outputs/apk/release/app-release-unsigned.apk`。本機及 CI 構建產物均未簽署，自行編譯後須先簽署才能安裝。專案不附帶 Release 簽署金鑰。工具鏈及編譯驗證詳情請參閱 [BUILD-RECORD.md](BUILD-RECORD.md)。
 
-原創 Theme 程式及圖示採 MIT，第三方資源維持各自授權，見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 與 [licenses](licenses/)。沒有整合 CC Repair GPL 原始碼或改標為 MIT。
+## 問題回報
 
-本專案並非 QTRUN 或 Google 開發、贊助或認可；相關商標歸權利人所有。不分發宿主 APK、專有資源、帳戶資料或付費解鎖。免責聲明不能代替權利或合約依據；權利回報見 [RIGHTS-AND-CONTACT.md](RIGHTS-AND-CONTACT.md)，貢獻方式見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+請提交 [Bug Report](https://github.com/mkdls/NSG-M3-Theme/issues/new?template=bug_report.yml)，提供 NSG、Theme、Android 及 LSPosed／框架版本、裝置型號與重現步驟；有需要時附上已遮蔽敏感資訊的截圖。
+
+請移除裝置識別碼、Service ID、帳戶及敏感位置資訊，不要附上完整場測紀錄。敏感問題請參閱 [SECURITY.md](SECURITY.md)；參與開發請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 授權與聲明
+
+原創 Theme 程式碼及圖示採用 [MIT 授權](LICENSE)。第三方資源保留各自的授權，詳見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 及 [licenses/](licenses/)。
+
+本專案為非官方、**僅修改介面外觀（UI-only）**的模組，並非由 QTRUN Technologies 或 Google 開發、贊助或認可。Network Signal Guru 及其他產品名稱的權利歸各自權利人所有。Theme 不分發 NSG 或其獨立專有資源，不解鎖付費功能，亦不改動帳戶、付款、授權或無線網絡操作邏輯。截圖中的 NSG 介面不屬於本專案 MIT 授權的範圍。
+
+尚未確認的條款及展示權利問題詳見[發佈審查](RELEASE-AUDIT.md)及[截圖審查](SCREENSHOT-AUDIT.md)；權利相關查詢請參閱 [RIGHTS-AND-CONTACT.md](RIGHTS-AND-CONTACT.md)。

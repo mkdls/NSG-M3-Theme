@@ -77,7 +77,7 @@ public final class ThemeModule extends XposedModule {
   if(hostAttempted||!HOST.equals(context.getPackageName()))return;
   hostAttempted=true;
   if(!supports(context)){Log.w(TAG,"Unsupported host: native member hooks skipped");return;}
-  feature("display preference",()->{HostContract.settings(hostLoader);plannedHook(hostLoader.loadClass("ql").getDeclaredMethod("f0",String.class)).intercept(chain->{Object result=chain.proceed();try{ThemeSettings.inject(chain.getThisObject(),hostLoader);}catch(ReflectiveOperationException|RuntimeException e){Log.w(TAG,"Theme settings unavailable",e);}return result;});});
+  feature("display preference",()->{HostContract.settings(hostLoader);plannedHook(HostProfile.type(hostLoader,"ql").getDeclaredMethod("f0",String.class)).intercept(chain->{Object result=chain.proceed();try{ThemeSettings.inject(chain.getThisObject(),hostLoader);}catch(ReflectiveOperationException|RuntimeException e){Log.w(TAG,"Theme settings unavailable",e);}return result;});});
   feature("preference binding",()->{HostContract.preferences(hostLoader);installSecondaryBinding(hostLoader);});
   feature("native navigation",()->{HostContract.motion(hostLoader);installMaterialMotion(hostLoader);});
   feature("main lifecycle",()->{installHostActivity(hostLoader,"com.qtrun.nsg.AdvancedActivity");installHostActivity(hostLoader,"com.qtrun.nsg.NormalActivity");});
@@ -131,21 +131,22 @@ public final class ThemeModule extends XposedModule {
    });
    // Bind only native Settings animation operations, before the controller wraps
    // exits in AnimationSet. No global draw hook or per-frame hierarchy traversal.
-   Class<?> effect=loader.loadClass("androidx.fragment.app.c"),effectOperation=loader.loadClass("androidx.fragment.app.f");
-   Field effectOwner=loader.loadClass("u5").getField("a"),fragment=effectOperation.getField("c");
-   Field fragmentView=loader.loadClass("os").getField("G"),animationValue=loader.loadClass("lx").getField("b");
-   plannedDeoptimize(loader.loadClass("androidx.fragment.app.d").getDeclaredMethod("b",java.util.ArrayList.class,boolean.class));
+   Class<?> effect=HostProfile.type(loader,"androidx.fragment.app.c"),effectOperation=HostProfile.type(loader,"androidx.fragment.app.f"),animationWrapper=HostProfile.type(loader,"lx");
+   Field effectOwner=HostProfile.type(loader,"u5").getField("a"),fragment=effectOperation.getField("c");
+   Field fragmentView=HostProfile.type(loader,"os").getField("G"),animationValue=HostProfile.type(loader,"lx").getField("b");
+   plannedDeoptimize(HostProfile.type(loader,"androidx.fragment.app.d").getDeclaredMethod("b",java.util.ArrayList.class,boolean.class));
    plannedHook(effect.getDeclaredMethod("j",Context.class)).intercept(chain->{
     Object result=chain.proceed();
     if(result!=null&&MaterialMotion.settings((Context)chain.getArg(0))){
      Object op=effectOwner.get(chain.getThisObject());
+     if(!effectOperation.isInstance(op)||!animationWrapper.isInstance(result))return result;
      View target=(View)fragmentView.get(fragment.get(op));
      if(target!=null)MaterialMotion.bindFragmentAnimation(animationValue.get(result),target);
     }
     return result;
    });
    // Restore clipping after native disappearing-view cleanup, not detach.
-     Class<?> exitWrapper=loader.loadClass("rs");
+     Class<?> exitWrapper=HostProfile.type(loader,"rs");
      Field exitDone=exitWrapper.getField("d");
      plannedHook(exitWrapper.getDeclaredConstructor(android.view.animation.Animation.class,ViewGroup.class,View.class)).intercept(chain->{
       Object result=chain.proceed();MaterialMotion.trackExit(chain.getThisObject(),chain.getArg(0));return result;
@@ -155,12 +156,12 @@ public final class ThemeModule extends XposedModule {
       if(exitDone.getBoolean(chain.getThisObject()))MaterialMotion.nativeExitFinished(chain.getThisObject());
       return result;
      });
-     Class<?> transaction=loader.loadClass("ha"),manager=loader.loadClass("dt"),host=loader.loadClass("qs"),operation=loader.loadClass("mt");
+     Class<?> transaction=HostProfile.type(loader,"ha"),manager=HostProfile.type(loader,"dt"),host=HostProfile.type(loader,"qs"),operation=HostProfile.type(loader,"mt");
    Field added=transaction.getField("g");
-   Field owner=transaction.getField("q"),attached=manager.getField("u"),context=host.getField("h"),operations=transaction.getField("a");
+   Field owner=transaction.getField("q"),attached=manager.getField("u"),context=host.getField(HostProfile.pick("h","d")),operations=transaction.getField("a");
    Field[] animations={operation.getField("d"),operation.getField("e"),operation.getField("f"),operation.getField("g")};
    int[] resources={android.R.anim.slide_in_left,android.R.anim.fade_out,android.R.anim.fade_in,android.R.anim.slide_out_right};
-   for(java.lang.reflect.Method method:loader.loadClass("com.qtrun.nsg.SettingsActivity").getDeclaredMethods())if(method.getName().equals("c"))plannedDeoptimize(method);
+   for(java.lang.reflect.Method method:HostProfile.type(loader,"com.qtrun.nsg.SettingsActivity").getDeclaredMethods())if(method.getName().equals("c"))plannedDeoptimize(method);
    plannedHook(transaction.getDeclaredMethod("e",boolean.class)).intercept(chain->{
     Object controller=attached.get(owner.get(chain.getThisObject()));
     if(controller!=null){Context activity=(Context)context.get(controller);
@@ -179,9 +180,9 @@ public final class ThemeModule extends XposedModule {
 
  private void installSecondaryBinding(ClassLoader loader){
   try{
-   Class<?> fragment=loader.loadClass("if0");
+   Class<?> fragment=HostProfile.type(loader,"if0");
    Field decoration=fragment.getField("W");
-   Field nativeDivider=loader.loadClass("gf0").getField("a"),dividerHeight=loader.loadClass("gf0").getField("b");
+   Field nativeDivider=HostProfile.type(loader,"gf0").getField("a"),dividerHeight=HostProfile.type(loader,"gf0").getField("b");
    plannedHook(fragment.getDeclaredMethod("E",android.view.LayoutInflater.class,ViewGroup.class,android.os.Bundle.class)).intercept(chain->{
     Object result=chain.proceed();
     if(result instanceof View&&supports(((View)result).getContext())){
@@ -190,10 +191,10 @@ public final class ThemeModule extends XposedModule {
     }
     return result;
    });
-   Class<?> adapter=loader.loadClass("lf0"),holder=loader.loadClass("sj0"),pref=loader.loadClass("androidx.preference.Preference");
+   Class<?> adapter=HostProfile.type(loader,"lf0"),holder=HostProfile.type(loader,"sj0"),pref=HostProfile.type(loader,"androidx.preference.Preference");
    Field item=holder.getField("a"),target=pref.getField("n"),intent=pref.getField("m");
-   java.lang.reflect.Method get=adapter.getDeclaredMethod("l",int.class);
-   plannedHook(adapter.getDeclaredMethod("f",holder,int.class)).intercept(chain->{
+   java.lang.reflect.Method get=adapter.getDeclaredMethod(HostProfile.pick("l","k"),int.class);
+   plannedHook(adapter.getDeclaredMethod(HostProfile.pick("f","e"),holder,int.class)).intercept(chain->{
     Object result=chain.proceed();View row=(View)item.get(chain.getArg(0));
     if(supports(row.getContext())){
      Object preference=get.invoke(chain.getThisObject(),chain.getArg(1));
@@ -201,7 +202,7 @@ public final class ThemeModule extends XposedModule {
     }
     return result;
    });
-   plannedHook(loader.loadClass("h20").getDeclaredMethod("getView",int.class,View.class,ViewGroup.class)).intercept(chain->{
+   plannedHook(HostProfile.type(loader,"h20").getDeclaredMethod("getView",int.class,View.class,ViewGroup.class)).intercept(chain->{
     Object result=chain.proceed();if(result instanceof View&&supports(((View)result).getContext()))SecondarySurfaces.walk((View)result);return result;
    });
   }catch(ReflectiveOperationException|RuntimeException error){throw new IllegalStateException("Preference preflight failed",error);}
@@ -228,8 +229,8 @@ public final class ThemeModule extends XposedModule {
    }catch(ReflectiveOperationException|RuntimeException error){Log.w(TAG,"Telemetry layout unavailable",error);}
    return result;
   });
-  Class<?> value=loader.loadClass("dh0");
-  Field text=loader.loadClass("xg0").getField("a");
+  Class<?> value=HostProfile.type(loader,"dh0");
+  Field text=HostProfile.type(loader,"xg0").getField("a");
   for(String method:new String[]{"e","h"}){
    plannedHook(value.getDeclaredMethod(method)).intercept(chain->{
     Object result=chain.proceed();
@@ -254,7 +255,7 @@ public final class ThemeModule extends XposedModule {
    return result;
   });
   for(String fragment:new String[]{"oa0","gb0","y00"}){
-   plannedHook(loader.loadClass(fragment).getDeclaredMethod("E",android.view.LayoutInflater.class,
+   plannedHook(HostProfile.type(loader,fragment).getDeclaredMethod("E",android.view.LayoutInflater.class,
       ViewGroup.class,android.os.Bundle.class)).intercept(chain->{
     Object result=chain.proceed();
     if(result instanceof View&&supports(((View)result).getContext()))try{
@@ -267,7 +268,7 @@ public final class ThemeModule extends XposedModule {
 
  private void installDataMetrics(ClassLoader loader)throws ReflectiveOperationException{
   for(String fragment:new String[]{"qa0","za0","wa0","ab0","xa0","ib0","nb0","ob0","e10","b10","c10"}){
-   plannedHook(loader.loadClass(fragment).getDeclaredMethod("E",android.view.LayoutInflater.class,
+   plannedHook(HostProfile.type(loader,fragment).getDeclaredMethod("E",android.view.LayoutInflater.class,
       ViewGroup.class,android.os.Bundle.class)).intercept(chain->{
     Object result=chain.proceed();
     if(result instanceof View&&supports(((View)result).getContext()))try{
@@ -285,7 +286,7 @@ public final class ThemeModule extends XposedModule {
    DataMetricsLayout.alignLteColumns((View)chain.getThisObject(),(View)chain.getArg(0));
    return chain.proceed();
   });
-  plannedHook(loader.loadClass("a10").getDeclaredMethod("getView",int.class,View.class,ViewGroup.class))
+  plannedHook(HostProfile.type(loader,"a10").getDeclaredMethod("getView",int.class,View.class,ViewGroup.class))
     .intercept(chain->{
    Object result=chain.proceed();
    View list=(View)chain.getArg(2);
@@ -310,9 +311,9 @@ public final class ThemeModule extends XposedModule {
  }
 
  private void installAppSurfaces(ClassLoader loader)throws ReflectiveOperationException{
-  Class<?> signaling=loader.loadClass("x80");
+  Class<?> signaling=HostProfile.type(loader,"x80");
   Field details=signaling.getField("e0");
-  for(Class<?> fragment:new Class<?>[]{signaling,loader.loadClass("tp")}){
+  for(Class<?> fragment:new Class<?>[]{signaling,HostProfile.type(loader,"tp")}){
    plannedHook(fragment.getDeclaredMethod("E",android.view.LayoutInflater.class,ViewGroup.class,android.os.Bundle.class))
       .intercept(chain->{
     Object result=chain.proceed();
@@ -330,7 +331,7 @@ public final class ThemeModule extends XposedModule {
 
  private void installHostActivity(ClassLoader loader,String name){
   try{
-   Class<?> activity=loader.loadClass(name);
+   Class<?> activity=HostProfile.type(loader,name);
    plannedHook(activity.getDeclaredMethod("onResume")).intercept(chain->{
     Object result=chain.proceed();
     Activity screen=(Activity)chain.getThisObject();
@@ -401,13 +402,13 @@ public final class ThemeModule extends XposedModule {
  }
 
  private void installMetricNames(ClassLoader loader)throws ReflectiveOperationException{
-  Class<?> cell=loader.loadClass("ch0");
+  Class<?> cell=HostProfile.type(loader,"ch0");
   Field descriptor=cell.getField("g");
   Field property=descriptor.getType().getField("a");
   Field range=cell.getField("j");
-  plannedHook(cell.getDeclaredMethod("c",ViewGroup.class)).intercept(chain->{
+  plannedHook(cell.getMethod("c",ViewGroup.class)).intercept(chain->{
    Object result=chain.proceed();
-   if(result instanceof View&&supports(((View)result).getContext()))try{
+   if(cell.isInstance(chain.getThisObject())&&result instanceof View&&supports(((View)result).getContext()))try{
     Object field=descriptor.get(chain.getThisObject());
     if(field!=null){
      String name=(String)property.get(field);
@@ -417,10 +418,10 @@ public final class ThemeModule extends XposedModule {
    }catch(IllegalAccessException|RuntimeException ignored){ /* The original scale and colors still work. */ }
    return result;
   });
-  Field renderedView=loader.loadClass("xg0").getField("a");
+  Field renderedView=HostProfile.type(loader,"xg0").getField("a");
   Field sample=cell.getField("f");
   Field fixed=cell.getField("h");
-  Class<?> progressView=loader.loadClass("com.qtrun.widget.textview.ProgressTextView");
+  Class<?> progressView=HostProfile.type(loader,"com.qtrun.widget.textview.ProgressTextView");
   java.lang.reflect.Method extract=descriptor.getType().getMethod("a",Object.class);
   plannedHook(cell.getDeclaredMethod("e")).intercept(chain->{
    Object result=chain.proceed();
@@ -438,8 +439,8 @@ public final class ThemeModule extends XposedModule {
    return result;
   });
   for(String[] target:new String[][]{{"a10","h"},{"nc","k"}}){
-   Class<?> adapter=loader.loadClass(target[0]);
-   plannedHook(adapter.getDeclaredMethod(target[1],Object.class,descriptor.getType(),TextView.class)).intercept(chain->{
+   Class<?> adapter=HostProfile.type(loader,target[0]);
+   plannedHook(adapter.getDeclaredMethod(HostProfile.modern()&&target[0].equals("a10")?"i":target[1],Object.class,descriptor.getType(),TextView.class)).intercept(chain->{
     Object result=chain.proceed();
     TextView view=(TextView)chain.getArg(2);
     if(progressView.isInstance(view)){
@@ -454,9 +455,9 @@ public final class ThemeModule extends XposedModule {
  }
 
  private void installLabelRoles(ClassLoader loader)throws ReflectiveOperationException{
-  Class<?> label=loader.loadClass("bh0");
+  Class<?> label=HostProfile.type(loader,"bh0");
   Field appearance=label.getField("g");
-  plannedHook(label.getDeclaredMethod("c",ViewGroup.class)).intercept(chain->{
+  plannedHook(label.getMethod("c",ViewGroup.class)).intercept(chain->{
    Object result=chain.proceed();
    if(result instanceof TextView&&supports(((TextView)result).getContext()))try{
     TextView text=(TextView)result;
@@ -474,6 +475,7 @@ public final class ThemeModule extends XposedModule {
   try{
    PackageInfo host=context.getPackageManager().getPackageInfo(HOST,0);
    supported=HostVersion.accepts(host.versionName,host.getLongVersionCode());
+   if(supported)HostProfile.select(host.versionName,host.getLongVersionCode());
    return supported;
   }catch(Exception error){Log.w(TAG,"Unable to identify host build",error);return false;}
  }

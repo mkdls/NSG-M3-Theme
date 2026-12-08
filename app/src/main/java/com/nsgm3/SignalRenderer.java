@@ -14,7 +14,7 @@ final class SignalRenderer {
  private final Field fraction,showFill,hostColor;
 
  SignalRenderer(ClassLoader loader)throws ReflectiveOperationException{
-  Class<?> type=loader.loadClass("com.qtrun.widget.textview.ProgressTextView");
+  Class<?> type=HostProfile.type(loader,"com.qtrun.widget.textview.ProgressTextView");
   hostDraw=type.getDeclaredMethod("onDraw",Canvas.class);
   fraction=type.getField("i");
   showFill=type.getField("j");

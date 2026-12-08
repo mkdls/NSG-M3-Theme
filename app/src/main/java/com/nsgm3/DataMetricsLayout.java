@@ -25,11 +25,11 @@ final class DataMetricsLayout {
  private final Field adapter,series,points,timestamps,axis,axisMaximum;
 
  DataMetricsLayout(ClassLoader loader)throws ReflectiveOperationException{
-  Class<?> graph=loader.loadClass("sv");
+  Class<?> graph=HostProfile.type(loader,"sv");
   drawChart=graph.getDeclaredMethod("onDraw",Canvas.class);
   adapter=graph.getField("c");
   series=adapter.getType().getField("h");
-  Class<?> samples=loader.loadClass("w20");
+  Class<?> samples=HostProfile.type(loader,"w20");
   axis=samples.getField("c");
   axisMaximum=axis.getType().getField("b");
   points=samples.getField("f");

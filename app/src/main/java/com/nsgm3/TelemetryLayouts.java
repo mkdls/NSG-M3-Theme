@@ -38,18 +38,18 @@ final class TelemetryLayouts {
  private final Method left,right,top,bottom,rowHeight,rowDistance;
 
  TelemetryLayouts(ClassLoader loader)throws ReflectiveOperationException{
-  createPage=loader.loadClass("yg0").getDeclaredMethod("E",LayoutInflater.class,ViewGroup.class,Bundle.class);
-  gridClass=loader.loadClass("ah0");
-  labelClass=loader.loadClass("bh0");
-  parentFragment=loader.loadClass("os").getField("v");
+  createPage=HostProfile.type(loader,"yg0").getDeclaredMethod("E",LayoutInflater.class,ViewGroup.class,Bundle.class);
+  gridClass=HostProfile.type(loader,"ah0");
+  labelClass=HostProfile.type(loader,"bh0");
+  parentFragment=HostProfile.type(loader,"os").getField("v");
   cells=gridClass.getField("a");
-  Class<?> position=loader.loadClass("xg0");
+  Class<?> position=HostProfile.type(loader,"xg0");
   child=position.getField("a");
   row=position.getField("b");
   span=position.getField("c");
-  Class<?> nativeModel=loader.loadClass("r31");
-  layoutModel=nativeModel.getConstructor(int.class);
-  addDisplayPosition=nativeModel.getMethod("M",float.class,float.class,float.class,float.class);
+  Class<?> nativeModel=HostProfile.type(loader,"r31");
+  layoutModel=nativeModel.getConstructor(HostProfile.modern()?byte.class:int.class);
+  addDisplayPosition=nativeModel.getMethod(HostProfile.pick("M","y"),float.class,float.class,float.class,float.class);
   column=position.getField("d");
   width=position.getField("e");
   left=gridClass.getMethod("setLeftPadding",int.class);
@@ -62,10 +62,10 @@ final class TelemetryLayouts {
 
  void stylePage(Object fragment,View result)throws ReflectiveOperationException{
   if(!(result instanceof ScrollView))return;
-  String page=fragment.getClass().getName();
+  String page=HostProfile.logicalName(fragment.getClass());
   if(page.equals("yg0")){
    Object parent=parentFragment.get(fragment);
-   if(parent!=null)page=parent.getClass().getName();
+   if(parent!=null)page=HostProfile.logicalName(parent.getClass());
   }
   boolean config=page.equals("na0")||page.equals("fb0")||page.equals("z00");
   boolean radio=page.equals("va0")||page.equals("lb0")||page.equals("m10")||page.equals("n10");
@@ -90,7 +90,7 @@ final class TelemetryLayouts {
    grid.setTag(GRID_TAG,Boolean.TRUE);
    return;
   }
-  Object displayModel=layoutModel.newInstance(18);
+  Object displayModel=layoutModel.newInstance(HostProfile.modern()?(Object)Byte.valueOf((byte)18):Integer.valueOf(18));
   ArrayList<Object> positions=new ArrayList<>(original.size()+4);
   for(Object position:original){
    View view=(View)child.get(position);

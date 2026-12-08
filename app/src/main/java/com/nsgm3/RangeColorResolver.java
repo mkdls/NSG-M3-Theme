@@ -17,13 +17,13 @@ final class RangeColorResolver {
  private int revision;
 
  RangeColorResolver(ClassLoader loader)throws ReflectiveOperationException{
-  Class<?> type=loader.loadClass("com.qtrun.legend.LegendManager");
-  Class<?> property=loader.loadClass("m8");
+  Class<?> type=HostProfile.type(loader,"com.qtrun.legend.LegendManager");
+  Class<?> property=HostProfile.type(loader,"m8");
   manager=type.getField("e").get(null);
   properties=type.getField("c");
   propertyName=property.getField("a");
   selectColor=type.getMethod("a",property,double.class);
-  save=type.getMethod("g",loader.loadClass("d20"));
+  save=type.getMethod("g",HostProfile.type(loader,"d20"));
   reload=type.getMethod("e");
  }
 

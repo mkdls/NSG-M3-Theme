@@ -40,7 +40,7 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 
 - Android 10 or later.
 - LSPosed or a compatible framework supporting **libxposed API 102**. Legacy API support alone is insufficient.
-- A legally obtained copy of Network Signal Guru; **NSG 4.8.15** is the tested version (`com.qtrun.QuickTest`).
+- A legally obtained copy of Network Signal Guru; this candidate targets **NSG 4.8.17 (4081730)** only (`com.qtrun.QuickTest`).
 
 CC Repair and NSG Tweaks are optional; neither is required to use Theme.
 
@@ -57,10 +57,10 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 
 | Status | Environment or coverage |
 | --- | --- |
-| Device-tested | NSG 4.8.15 (4081530), Pixel 9 Pro Fold outer display, Theme build50: upgrade, module loading, startup, main screen and Settings. |
-| Limited validation | Selected controls and SA, NRDC and EN-DC Replay screens; full Replay and multicarrier behaviour remain unverified. |
-| Not device-tested | NSG 4.8.14 is recognized by the module but has not been tested for this Beta. |
-| Not yet verified | Other NSG versions, devices, physical inner-screen and fold transitions, and module combinations beyond those documented. |
+| Candidate target | **NSG 4.8.17 (4081730)** only; build51. Device acceptance: **PENDING_DEVICE_TEST**. |
+| Offline verification | Version gate, structural signatures, local tests and candidate builds; these do not establish device compatibility. |
+| Historical baseline | build50 screenshots and prior NSG 4.8.15 tests describe the published Beta 1, not build51 acceptance. |
+| Not yet verified | Inner/outer displays, fold transitions, font scaling, complete Replay and Theme + CC Repair coexistence on 4.8.17. |
 
 See the [release audit](RELEASE-AUDIT.md) for the detailed test scope.
 
@@ -70,7 +70,7 @@ See the [release audit](RELEASE-AUDIT.md) for the detailed test scope.
 - External system pickers keep their system theme.
 - Fonts depend on the device, with a system fallback; no font files are bundled.
 
-This is a Beta release. Compatibility reports from other devices and NSG versions are welcome.
+This is a Beta release. Reports from other devices are welcome. Older NSG versions are not actively maintained; use the historical release appropriate to that host.
 
 ## Related projects
 

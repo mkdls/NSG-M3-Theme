@@ -2,6 +2,8 @@
 
 ## Unreleased — 2.0.0-beta.2 candidate, build51
 
+- Target NSG 4.8.17 (4081730) only. Earlier hosts are rejected; historical releases remain available for rollback. No UI redesign.
+
 - Gate native-member hooks on exact supported host versions and per-feature structural preflight; roll back failed hook groups before callbacks activate.
 - Remove animation registry ownership cycles, isolate stale completion/cancel callbacks, and clean up View/Activity lifecycle paths.
 - Limit animation resource bridging to the exact requesting Activity and restore nested requests; preserve native overrides when resource/API setup fails.

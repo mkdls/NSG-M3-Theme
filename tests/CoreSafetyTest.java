@@ -13,8 +13,8 @@ public final class CoreSafetyTest {
   check(ref.get()==null,"Object retained after GC retries");
  }
  public static void main(String[] args)throws Exception{
-  check(HostVersion.accepts("4.8.15",4081530),"Known host rejected");
-  check(HostVersion.accepts("4.8.14",4081430),"Recognized host rejected");
+  check(!HostVersion.accepts("4.8.15",4081530),"Retired host accepted");
+  check(!HostVersion.accepts("4.8.14",4081430),"Retired host accepted");
   check(!HostVersion.accepts("4.8.15",4081431),"Wrong code accepted");
   check(!HostVersion.accepts("4.8.16",4081530),"Unknown name accepted");
   check(!HostVersion.accepts(null,0),"Missing version accepted");

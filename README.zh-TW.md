@@ -40,7 +40,7 @@ Pixel 9 Pro Fold 外屏 · NSG 4.8.15 · Theme build50。由左至右為 Replay 
 
 - Android 10 或以上。
 - LSPosed 或支援 **libxposed API 102** 的相容框架；僅支援舊版 API 的框架並不適用。
-- 自行合法取得的 Network Signal Guru；目前實測版本為 **NSG 4.8.15**（`com.qtrun.QuickTest`）。
+- 自行合法取得的 Network Signal Guru；本候選版本只以 **NSG 4.8.17（4081730）** 為支援目標（`com.qtrun.QuickTest`）。
 
 CC Repair 及 NSG Tweaks 均為選用模組，Theme 不依賴兩者。
 
@@ -55,12 +55,12 @@ CC Repair 及 NSG Tweaks 均為選用模組，Theme 不依賴兩者。
 
 ## 相容性
 
-| 狀態 | 環境或測試範圍 |
+| 狀態 | 環境或範圍 |
 | --- | --- |
-| 已實機測試 | NSG 4.8.15（4081530）、Pixel 9 Pro Fold 外屏、Theme build50：升級安裝、模組載入、啟動、主介面及 Settings。 |
-| 有限驗證 | 部分控制元件及 SA、NRDC、EN-DC Replay 畫面；完整 Replay 及多載波行為仍待驗證。 |
-| 未經實機測試 | 模組可辨識 NSG 4.8.14，但本 Beta 尚未測試該版本。 |
-| 尚未驗證 | 其他 NSG 版本、裝置、實體內屏與摺疊切換，以及未有記錄的模組組合。 |
+| 候選支援目標 | build51 只主動支援 **NSG 4.8.17（4081730）**；實機驗收：**PENDING_DEVICE_TEST**。 |
+| 離線驗證 | 已有版本檢查、結構簽章、本機測試及候選構建證據；不代表已通過實機驗收。 |
+| 歷史基線 | build50 圖片及 NSG 4.8.15 測試屬已發佈 Beta 1，不代表 build51 已驗收。 |
+| 尚待驗證 | 4.8.17 內外屏、摺疊切換、字體縮放、完整 Replay，以及 Theme 與 CC Repair 共存。 |
 
 詳細測試範圍請參閱[發佈審查](RELEASE-AUDIT.md)。
 
@@ -70,7 +70,7 @@ CC Repair 及 NSG Tweaks 均為選用模組，Theme 不依賴兩者。
 - 外部系統選擇器維持系統主題。
 - 字體由裝置提供，缺少時使用系統替代字體；模組沒有附帶字體檔案。
 
-目前為 Beta 版本，歡迎回報其他裝置及 NSG 版本的相容情況。
+目前為 Beta 候選版本，歡迎回報其他裝置的測試結果。舊版 NSG 不再主動維護；如有需要，請使用對應的歷史版本。
 
 ## 相關專案
 

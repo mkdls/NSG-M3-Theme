@@ -5,9 +5,8 @@ public final class HostProfileTest {
  static void check(boolean b){checks++;if(!b)throw new AssertionError("Profile check "+checks);}
  public static void main(String[] args)throws Exception {
   for(String version:new String[]{"4.8.14","4.8.15"}){
-   HostProfile.select(version,version.equals("4.8.14")?4081430:4081530);
-   check(!HostProfile.modern());check(HostProfile.name("a10").equals("a10"));
-   check(HostProfile.pick("l","k").equals("l"));
+   try{HostProfile.select(version,version.equals("4.8.14")?4081430:4081530);throw new AssertionError("Retired host accepted");}
+   catch(IllegalArgumentException expected){checks++;}
   }
   HostProfile.select("4.8.17",4081730);
   check(HostProfile.modern());check(HostProfile.name("a10").equals("d00"));
@@ -21,6 +20,6 @@ public final class HostProfileTest {
    catch(IllegalArgumentException expected){checks++;}
    check(HostProfile.modern()); // Rejected selection cannot alter the active mapping.
   }
-  System.out.println("PASS: "+checks+" host profile checks (exact identity, legacy/new mapping, rejected selection isolation).");
+  System.out.println("PASS: "+checks+" host profile checks (exact identity, latest-only mapping, rejected selection isolation).");
  }
 }

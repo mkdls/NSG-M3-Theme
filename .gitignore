@@ -16,3 +16,16 @@ local.properties
 signing.properties
 /private/
 /release-artifacts/
+
+# Private credentials, captures and temporary release files
+*.pfx
+*.key
+*.mobileprovision
+*.dmp
+*.trace
+*.perfetto-trace
+*.hprof
+*.gz
+*.mp4
+*.bundle
+/audit-private/

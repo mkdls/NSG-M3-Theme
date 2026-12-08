@@ -34,7 +34,7 @@ Privacy PASS means the listed selected pixels and metadata were reviewed; it is 
 
 **No confirmed infringement finding from the selected review.** Absence of express permission is recorded separately from evidence of infringement. Other public NSG modules are community precedent only, not authorization. Attribution, redaction and noncommercial context reduce some concerns but do not replace permission or legal analysis.
 
-**NEEDS ACTION — user review of this concrete image set before public distribution.** Repository stays private and Release stays draft. After review, minimize to the selected demonstration set, retain the rights/contact process, and suspend affected images if a substantiated claim or applicable prohibition is identified. This report is not legal advice or rights-holder clearance.
+**Release decision updated 2026-12-08.** The owner instructed publication after renewed audit. The selected set was rechecked for opaque privacy redactions, exact image hashes, Before/After labels and zero metadata. The prior owner-review publication gate is superseded. Display rights and contract applicability remain **UNKNOWN**, not a legal PASS or confirmed infringement. Retain the rights/contact process and suspend affected images if a substantiated claim or applicable prohibition is identified. This report is not legal advice or rights-holder clearance.
 
 ## Attribution and licence boundary
 

@@ -2,7 +2,7 @@
 
 [English README](README.md) · [繁體中文 README](README.zh-TW.md) · [Screenshot audit / 截圖審查](SCREENSHOT-AUDIT.md)
 
-**Private review preview / 私人審閱預覽 — 2026-12-06.** These are genuine ADB screenshots of Theme **2.0.0-beta.1 (50)** on **NSG 4.8.15 (4081530)**, Pixel 9 Pro Fold outer screen, 1080 × 2424, 390 dpi, fontScale 1.1. Fresh captures replaced the withdrawn conceptual illustrations. Crops share a 1080 × 2220 region, resized to 720 × 1480; comparison sheets add simple labels. Grey rectangles are explicit privacy redactions.
+**Public Beta gallery / 公開 Beta 展示 — captured 2026-12-06, reviewed 2026-12-08.** These are genuine ADB screenshots of Theme **2.0.0-beta.1 (50)** on **NSG 4.8.15 (4081530)**, Pixel 9 Pro Fold outer screen, 1080 × 2424, 390 dpi, fontScale 1.1. Fresh captures replaced the withdrawn conceptual illustrations. Crops share a 1080 × 2220 region, resized to 720 × 1480; comparison sheets add simple labels. Grey rectangles are explicit privacy redactions.
 
 全部為 build50 真實截圖，沒有 HTML／SVG／AI 模擬 UI，沒有改動載波、頻點、頻寬、訊號值、色塊或吞吐量。狀態列與底部系統導航區已裁切；識別碼、私人 Log 名稱及可識別網絡欄位已遮蔽。原圖與對應關係只留私人驗證目錄。
 

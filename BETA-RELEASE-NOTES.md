@@ -15,7 +15,7 @@ This release uses the previously reviewed build50 APK without recompilation. No 
 
 The existing visual baseline was tested on NSG qtrun 4.8.15 (4081530), Pixel 9 Pro Fold outer display, fontScale 1.1. Full Replay/multicarrier regression, physical inner-screen/fold transitions, other devices/host versions and all custom/error/accessibility controls are not fully verified. Prior build49 tests do not establish a new build50 PASS.
 
-Build50 upgrade, startup, module loading, Main and Settings received limited checks on Pixel 9 Pro Fold outer display with NSG 4.8.15. Selected SA/NRDC/EN-DC Replay screenshots and six Theme-only comparisons are in the Gallery; NSG Tweaks 12.0 and CC Repair 1.1.18 remained enabled. No full carrier or Replay regression PASS is claimed. The repository stays private and release draft pending review of the actual screenshot showcase and residual display-rights uncertainty.
+Build50 upgrade, startup, module loading, Main and Settings received limited checks on Pixel 9 Pro Fold outer display with NSG 4.8.15. Selected SA/NRDC/EN-DC Replay screenshots and six Theme-only comparisons are in the Gallery; NSG Tweaks 12.0 and CC Repair 1.1.18 remained enabled. No full carrier or Replay regression PASS is claimed. The owner authorized public Beta distribution after reviewing the disclosed residual terms and screenshot-rights uncertainty; this does not establish publisher permission. See RELEASE-AUDIT.md and SCREENSHOT-AUDIT.md.
 
 ## Related projects
 

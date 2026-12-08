@@ -26,8 +26,9 @@
     "app/src/main/java/com/nsgm3/MaterialSymbols.java"
   ],
   "java_semantic_changes_ignoring_comments_whitespace": [],
-  "installed_this_round": false,
-  "host_testing_baseline": "4.8.15 (4081530), build49 visual tests; not rerun as Beta build50",
+  "installed_this_round": true,
+  "host_testing_baseline": "4.8.15 (4081530), Pixel 9 Pro Fold outer display; build50 limited upgrade/loading/Main/Settings and selected Replay rendering checks; no full compatibility PASS",
   "signer_sha256": "1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429",
-  "runtime_dependencies": []
+  "runtime_dependencies": [],
+  "device_check_date": "2026-12-06"
 }

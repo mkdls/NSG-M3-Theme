@@ -1,0 +1,23 @@
+{
+  "toolchain": "JDK21.0.13.1+2, Gradle8.13, AGP8.13.1, SDK36.1/build-tools36.0.0",
+  "common_zip_entries": 22,
+  "different_entries": [
+    "META-INF/xposed/java_init.list",
+    "META-INF/xposed/module.prop",
+    "META-INF/xposed/scope.list",
+    "assets/licenses/OFL-1.1-Google-Sans-Flex-reference.txt",
+    "assets/licenses/OFL-1.1-Google-Sans-reference.txt",
+    "assets/licenses/THIRD_PARTY_NOTICES.md"
+  ],
+  "only_signed": [],
+  "only_unsigned": [],
+  "unsigned_sha256": "d2d8dd8f0e310b70078fad942c1b2595fa3ce5597bc16e4ee7f4f4d86151b3c5",
+  "lint": {
+    "Warning": 7
+  },
+  "jdk17_build_and_lint": "PASS; different compiler DEX output; not used to claim binary identity",
+  "jdk25": "Unsupported by pinned build tooling; README corrected",
+  "normalized_payload_differences": [],
+  "dex_byte_identical": true,
+  "all_22_entries_equal_except_6_text_line_endings": true
+}

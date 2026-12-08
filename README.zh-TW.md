@@ -6,7 +6,7 @@
 
 [English](README.md) · [Gallery／展示](GALLERY.md) · [Release Notes](BETA-RELEASE-NOTES.md)
 
-**2.0.0-beta.1／build50：展示預覽，尚未公開。** 已完成 build50 安裝升級、啟動、主介面與 Settings 的有限實機核對；以下素材等待使用者確認。
+**2.0.0-beta.1／build50：公開 Beta。** 已完成安裝升級、模組載入、啟動、主介面與 Settings 的有限實機核對；本版為 Pre-release，並非已完成全面驗證的穩定版。
 
 ## 展示
 
@@ -63,7 +63,7 @@
 
 ## Building from Source／編譯
 
-JDK 17+; Android SDK platform **36.1**, Build Tools **36.0.0**. Configure ANDROID_HOME or an untracked local.properties. Gradle Wrapper 8.13, AGP 8.13.1 and compile-only libxposed API 102.0.0 are pinned. No host APK/source is a build input.
+**建議 JDK 17**（亦測試 JDK 21；JDK 25 與固定版本的 Gradle 工具鏈不相容）; Android SDK platform **36.1**, Build Tools **36.0.0**. Configure ANDROID_HOME or an untracked local.properties. Gradle Wrapper 8.13, AGP 8.13.1 and compile-only libxposed API 102.0.0 are pinned. No host APK/source is a build input.
 
 ```sh
 ./gradlew --no-daemon :app:assembleRelease :app:lintRelease

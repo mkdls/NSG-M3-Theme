@@ -6,7 +6,7 @@ An unofficial Material 3 Expressive dark theme for Network Signal Guru, powered 
 
 [繁體中文](README.zh-TW.md) · [Gallery](GALLERY.md) · [Release notes](BETA-RELEASE-NOTES.md)
 
-**2.0.0-beta.1 / build50 — private showcase preview.** Build50 upgrade, startup, Main and Settings received limited device checks. The selected screenshots await owner review before publication.
+**2.0.0-beta.1 / build50 — Public Beta.** Limited device checks cover upgrade, module loading, startup, Main and Settings. This is a prerelease, not a fully validated stable release.
 
 ## Preview
 
@@ -63,7 +63,7 @@ All three are independent modules and can be selected separately. Optional combi
 
 ## Building from source
 
-JDK 17+; Android SDK platform **36.1**, Build Tools **36.0.0**. Configure ANDROID_HOME or an untracked local.properties. Gradle Wrapper 8.13, AGP 8.13.1 and compile-only libxposed API 102.0.0 are pinned. No host APK/source is a build input.
+**JDK 17 recommended** (JDK 21 also tested; JDK 25 is incompatible with the pinned Gradle toolchain). Android SDK platform **36.1**, Build Tools **36.0.0**. Configure ANDROID_HOME or an untracked local.properties. Gradle Wrapper 8.13, AGP 8.13.1 and compile-only libxposed API 102.0.0 are pinned. No host APK/source is a build input.
 
 ```sh
 ./gradlew --no-daemon :app:assembleRelease :app:lintRelease

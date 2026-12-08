@@ -1,22 +1,21 @@
 {
+  "source_commit": "b9eaf083346af34516279b15018e611d082b7aa2",
+  "source_mode": "git archive of committed tree; exact canonical bytes",
   "versionName": "2.0.0-beta.2",
   "versionCode": 51,
   "candidate_only": true,
-  "apk_sha256": "98df0d5bac79832e33f6bfee1eb3c504b8033f59f58fd8d04eb4a497ad342dbc",
+  "apk_sha256": "3a07e77c863072a9376fa53902a715b21591c3b8b024295d4d19df7256da2652",
   "certificate_sha256": "1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429",
-  "unsigned_sha256": "fe00eeb3ed6caea1356a825bf7a4e3bf98fd8800bee2897cdba583af9cf75cfb",
+  "unsigned_sha256": "c9326cd3e3637e128f972a60d006b72fa166653147a47d935a1e8425b74ae03c",
   "dex_sha256": "720e8804d17d06cc2357cc3c553f2bea28571876f1015893f1011d9e31e15ab4",
   "signed_unsigned_zip_payload_equal": true,
   "zip_entries": 22,
-  "verified_build_inputs": 58,
+  "working_tree_vs_committed_payload_differences": [
+    "META-INF/xposed/module.prop"
+  ],
+  "normalized_payload_differences": [],
   "build_toolchain": "JDK 21.0.13.1+2 / Gradle 8.13 / AGP 8.13.1 / SDK 36.1 / Build Tools 36.0.0",
-  "limitation": "Payload correspondence; not byte-for-byte signed APK reproducibility or device acceptance.",
-  "jdk21_repeat_dex_equal": true,
-  "jdk21_repeat_payload_differences": [],
-  "jdk21_repeat_unsigned_apk_bytes_equal": true,
-  "jdk17_vs_jdk21_dex_equal": false,
-  "signed_first_unsigned_payload_equal": true,
-  "full_signed_reproducibility_claimed": false,
+  "limitation": "Payload/source correspondence; not byte-for-byte signed APK reproducibility or device acceptance.",
   "clean_builds": [
     {
       "jdk": "17",
@@ -37,10 +36,22 @@
       "android_sdk": "preinstalled SDK 36.1 / Build Tools 36.0.0"
     }
   ],
+  "working_tree_repeat_build": {
+    "scope": "Earlier working-tree snapshots before Git line-ending normalization",
+    "results": {
+      "jdk21_repeat_dex_equal": true,
+      "jdk21_repeat_payload_differences": [],
+      "jdk21_repeat_unsigned_apk_bytes_equal": true,
+      "jdk17_vs_jdk21_dex_equal": false,
+      "signed_first_unsigned_payload_equal": true,
+      "full_signed_reproducibility_claimed": false
+    }
+  },
   "tests": {
     "core_checks_per_jdk": 20,
     "motion_contract_checks_per_jdk": 19,
     "popup_checks_per_jdk": 10006,
+    "canonical_git_archive_jdk21_all_suites": "passed",
     "device_status": "PENDING_DEVICE_TEST"
   }
 }

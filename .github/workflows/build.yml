@@ -19,8 +19,10 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - name: Install pinned Android tools
         run: sdkmanager 'platforms;android-36.1' 'build-tools;36.0.0'
+      - name: Core safety regressions
+        run: python3 tests/run-core-tests.py
       - name: Build and lint
-        run: chmod +x gradlew && ./gradlew --no-daemon :app:assembleRelease :app:lintRelease
+        run: chmod +x gradlew && ./gradlew --no-daemon --dependency-verification=strict :app:assembleRelease :app:lintRelease
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: unsigned-theme-beta

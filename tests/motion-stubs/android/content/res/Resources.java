@@ -1,0 +1,1 @@
+package android.content.res; public class Resources {public static boolean fail; public static class Parser {public void close(){}} public Parser getAnimation(int id){if(fail)throw new IllegalArgumentException("resource absent");return new Parser();}}

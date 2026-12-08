@@ -7,8 +7,8 @@ android {
   applicationId = "com.nsgm3"
   minSdk = 29
   targetSdk = 36
-  versionCode = 50
-  versionName = "2.0.0-beta.1"
+  versionCode = 51
+  versionName = "2.0.0-beta.2"
  }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
  buildTypes { release { isMinifyEnabled = false } }

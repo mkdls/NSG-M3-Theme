@@ -44,67 +44,103 @@ final class MaterialMotion {
  }
  // The public Activity API uses the host resource package; the scoped bridge changes
  // only this module's own requests to our animation-resource namespace.
- private static final ThreadLocal<Boolean> RESOURCE_REQUEST=new ThreadLocal<>();
+ private static final ThreadLocal<Activity> RESOURCE_REQUEST=new ThreadLocal<>();
  private static boolean resourceBridge;
  static void enableResourceBridge(){resourceBridge=true;}
- static boolean resourceRequest(){return Boolean.TRUE.equals(RESOURCE_REQUEST.get());}
+ static void disableResourceBridge(){resourceBridge=false;}
+ static boolean resourceRequest(Object context){return RESOURCE_REQUEST.get()==context;}
+ private static void transition(Activity a,int enter,int exit){
+  if(android.os.Build.VERSION.SDK_INT<34)return;
+  // Validate both module-owned XML resources before touching native transition overrides.
+  try{
+   android.content.res.Resources resources=a.getPackageManager().getResourcesForApplication("com.nsgm3");
+   resources.getAnimation(enter).close();resources.getAnimation(exit).close();
+   Activity previous=RESOURCE_REQUEST.get();RESOURCE_REQUEST.set(a);
+   try{a.overridePendingTransition(enter,exit);}
+   finally{if(previous==null)RESOURCE_REQUEST.remove();else RESOURCE_REQUEST.set(previous);}
+   // Only retire higher-priority native overrides after our resource-backed call
+   // succeeds. Resource/bridge failure above leaves the original overrides intact.
+   a.clearOverrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN);
+   a.clearOverrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE);
+  }catch(android.content.pm.PackageManager.NameNotFoundException|RuntimeException error){
+   diagnostic.accept("Activity animation unavailable; native transition retained");
+  }
+ }
  static void window(Window window,boolean dialog){
   if(dialog){window.setWindowAnimations(android.R.style.Animation_Dialog);return;}
   Activity a=activity(window.getContext());
   if(a==null||android.os.Build.VERSION.SDK_INT<34||!resourceBridge)return;
   String name=a.getClass().getName();
   if(name.equals("com.qtrun.nsg.AdvancedActivity")||name.equals("com.qtrun.nsg.NormalActivity")||name.equals("com.qtrun.nsg.LauncherActivity"))return;
-  RESOURCE_REQUEST.set(true);
-  try{
-   a.clearOverrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN);
-   a.clearOverrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE);
-   a.overridePendingTransition(R.anim.m3_push_enter,R.anim.m3_push_exit);
-  }finally{RESOURCE_REQUEST.remove();}
-
+  transition(a,R.anim.m3_push_enter,R.anim.m3_push_exit);
  }
  static void close(Activity a){
   String n=a.getClass().getName();
-  if(!resourceBridge||!n.startsWith("com.qtrun.")||n.endsWith("AdvancedActivity")||n.endsWith("NormalActivity")||n.endsWith("LauncherActivity"))return;
-  RESOURCE_REQUEST.set(true);
-  try{a.overridePendingTransition(R.anim.m3_pop_enter,R.anim.m3_pop_exit);}finally{RESOURCE_REQUEST.remove();}
+  if(android.os.Build.VERSION.SDK_INT<34||!resourceBridge||!n.startsWith("com.qtrun.")||n.endsWith("AdvancedActivity")||n.endsWith("NormalActivity")||n.endsWith("LauncherActivity"))return;
+  transition(a,R.anim.m3_pop_enter,R.anim.m3_pop_exit);
  }
  static void bindFragmentAnimation(Object animation,android.view.View target){
   if(animation instanceof NavigationSlide)((NavigationSlide)animation).bind(target);
  }
- private static final java.util.Map<android.view.View,NavigationSlide> EXITS=new java.util.WeakHashMap<>();
- static void nativeExitFinished(android.view.View view){NavigationSlide slide=EXITS.remove(view);if(slide!=null)slide.nativeFinished();}
+ private static final int CLIP_OWNER=0x7e4d3351;
+ private static final WeakIdentityRegistry<android.view.View,NavigationSlide> EXITS=new WeakIdentityRegistry<>();
+ private static final WeakIdentityRegistry<Object,NavigationSlide> COMPLETIONS=new WeakIdentityRegistry<>();
+ static void trackExit(Object wrapper,Object animation){
+  if(animation instanceof NavigationSlide)COMPLETIONS.put(wrapper,(NavigationSlide)animation);
+ }
+ static void nativeExitFinished(Object wrapper){
+  NavigationSlide slide=COMPLETIONS.get(wrapper);COMPLETIONS.remove(wrapper);
+  if(slide!=null)slide.nativeFinished();
+ }
+ static void destroy(Activity activity){
+  SETTINGS.remove(activity);
+  for(NavigationSlide slide:EXITS.values()){
+   android.view.View view=slide.view();
+   if(view!=null&&activity(view.getContext())==activity)slide.release(true);
+  }
+ }
+ static int activeExitCount(){return EXITS.size();}
  private static final class NavigationSlide extends TranslateAnimation {
   boolean clipOutgoing;private int width,height;
-  private android.view.View target;private android.graphics.Rect originalClip;
+  private java.lang.ref.WeakReference<android.view.View> target;
+  private android.graphics.Rect originalClip;
   private final android.graphics.Rect clip=new android.graphics.Rect();
   private final android.view.View.OnAttachStateChangeListener detached=new android.view.View.OnAttachStateChangeListener(){
-   public void onViewAttachedToWindow(android.view.View v){restoreClip();}
-   public void onViewDetachedFromWindow(android.view.View v){/* Native disappearing-view transition still owns drawing. */}
+   public void onViewAttachedToWindow(android.view.View v){release(true);}
+   public void onViewDetachedFromWindow(android.view.View v){release(false);}
   };
+  android.view.View view(){return target==null?null:target.get();}
+  private boolean owns(android.view.View v){return v!=null&&v.getTag(CLIP_OWNER)==this;}
   void bind(android.view.View view){
    if(!clipOutgoing||target!=null)return;
-   target=view;EXITS.put(view,this);originalClip=view.getClipBounds();view.addOnAttachStateChangeListener(detached);
+   Object old=view.getTag(CLIP_OWNER);if(old instanceof NavigationSlide)((NavigationSlide)old).release(true);
+   target=new java.lang.ref.WeakReference<>(view);originalClip=view.getClipBounds();
+   view.setTag(CLIP_OWNER,this);EXITS.put(view,this);view.addOnAttachStateChangeListener(detached);
   }
   private void nativeFinished(){
-   if(target==null)return;
-   if(target.getParent()!=null){restoreClip();return;}
-   // Detached disappearing roots may get a final identity-transform draw.
-   // Keep their completed occlusion until native reattachment restores it.
-   clip.setEmpty();target.setClipBounds(clip);
+   android.view.View view=view();if(!owns(view))return;
+   if(view.getParent()!=null)release(true);else release(false);
   }
-  private void restoreClip(){
-   if(target==null)return;android.view.View old=target;target=null;
-   EXITS.remove(old);old.setClipBounds(originalClip);old.removeOnAttachStateChangeListener(detached);
+  private void release(boolean restore){
+   android.view.View view=view();if(view==null){target=null;return;}
+   EXITS.remove(view,this);
+   if(!owns(view)){target=null;return;}
+   if(!restore){
+    // Detached disappearing roots can receive one final native draw. A View-owned
+    // weak lease keeps that occlusion, then restores on reattach; no static root.
+    clip.setEmpty();view.setClipBounds(clip);return;
+   }
+   view.setClipBounds(originalClip);view.setTag(CLIP_OWNER,null);
+   view.removeOnAttachStateChangeListener(detached);target=null;
   }
-  // The native exit wrapper removes its disappearing view after animation end.
-  // Keep occlusion through that final draw; restore on actual detach/cancel.
-  @Override public void cancel(){super.cancel();if(target!=null&&target.isAttachedToWindow())restoreClip();}
+  @Override public void cancel(){try{super.cancel();}finally{release(true);}}
   @Override public void initialize(int w,int h,int pw,int ph){super.initialize(w,h,pw,ph);width=w;height=h;}
   @Override protected void applyTransformation(float t,Transformation out){
    super.applyTransformation(t,out);
    // Plain FrameLayout draws disappearing views last. Keep the outgoing page
    // visible only outside the entering opaque page's moving coverage.
-   if(target!=null){
+   android.view.View target=view();
+   if(owns(target)){
     if(t>=1f)clip.setEmpty();else clip.set(0,0,(int)Math.floor(width*(1-.78f*t)),height);
     if(originalClip!=null&&!clip.intersect(originalClip))clip.setEmpty();
     target.setClipBounds(clip);
@@ -116,7 +152,8 @@ final class MaterialMotion {
   @Override public boolean getTransformation(long now,Transformation out){
    if(first==0)first=now;last=now;frames++;
    boolean more=super.getTransformation(now,out);
-   if(!more&&target!=null){clip.setEmpty();target.setClipBounds(clip);}
+   android.view.View view=view();
+    if(!more&&owns(view)){clip.setEmpty();view.setClipBounds(clip);}
    if(!more&&!logged){logged=true;android.util.Log.i("NSGM3","Slide timing duration="+getDuration()+" span="+(last-first)+" frames="+frames+" start="+getStartTime());}
    return more;
   }

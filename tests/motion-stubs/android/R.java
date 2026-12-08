@@ -1,0 +1,1 @@
+package android; public class R {public static class anim {public static final int slide_in_left=1,fade_out=2,fade_in=3,slide_out_right=4;}public static class style {public static final int Animation_Dialog=1;}}

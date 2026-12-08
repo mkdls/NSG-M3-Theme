@@ -1,0 +1,1 @@
+package android.view; public class Window {private final android.content.Context context;public Window(android.content.Context c){context=c;}public android.content.Context getContext(){return context;}public void setWindowAnimations(int a){}}

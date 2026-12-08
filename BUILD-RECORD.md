@@ -34,3 +34,23 @@ Signed APK byte-for-byte reproduction is not claimed: signing block, ZIP layout 
 On **2026-12-06**, the existing build50 APK was installed as an upgrade and its version, module loading, startup, Main and Settings were checked on Pixel 9 Pro Fold outer display / NSG 4.8.15 (4081530). Selected SA/NRDC/EN-DC Replay rendering was captured with NSG Tweaks 12.0 and CC Repair 1.1.18 enabled; their states were restored to the pre-capture baseline. These are limited observations, not a full Replay/carrier, inner-screen, cross-device or accessibility regression PASS.
 
 No new handset or system configuration test was performed for the 2026-12-08 publication audit. The separate system-display investigation is paused at the owner's instruction and is not represented as a completed Theme regression or a diagnosed Theme defect.
+
+
+## Build51 offline candidate — 2026-12-08
+
+This section supplements the preserved build50 record above. It does not replace the public Beta 1 APK or claim device acceptance.
+
+- Candidate versionName `2.0.0-beta.2`, versionCode `51`; local fix branch `fix/build51-audit-hardening` based on `724aa9f753d47878758413d0aeccea6daa1d1288`.
+- Two separate source copies and initially empty `GRADLE_USER_HOME` directories: JDK 17.0.21.1+2 and JDK 21.0.13.1+2. Both `assembleRelease` and `lintRelease` passed under strict dependency verification; 50 tasks executed in each. Android SDK 36.1 / Build Tools 36.0.0 were preinstalled, not freshly provisioned.
+- Both JDKs passed 20 core and 19 motion/contract checks. These use JVM framework doubles, not Android rendering or LSPosed delivery.
+- Lint: 0 errors/fatal, 7 warnings (four resource identifier compatibility lookups, target-SDK freshness, newer AGP availability, backup-rule recommendation). No warning suppression or unrelated dependency upgrade.
+- The initial empty-cache attempts correctly rejected two missing metadata checksums. Those bytes were checked at official and mirror endpoints before adding pins; subsequent completely empty-cache runs passed. The final verification list contains 496 artifacts.
+- Candidate signing uses the existing RSA-3072 APK v3 signer and upgrade lineage. No signing credential is present in the repository or CI. APK metadata and signature were independently read back.
+- All 58 final application/build inputs matched the JDK 21 source copy before signing. The signed candidate and its clean unsigned input have identical 22 ZIP payload entries; all 132 DEX class definitions are Theme classes. No host/API/Tweaks/CC Repair implementation class is packaged. Manifest adds no permissions.
+- Candidate APK SHA-256: `98df0d5bac79832e33f6bfee1eb3c504b8033f59f58fd8d04eb4a497ad342dbc`.
+- Signer certificate SHA-256: `1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429`.
+- `classes.dex` SHA-256: `720e8804d17d06cc2357cc3c553f2bea28571876f1015893f1011d9e31e15ab4`.
+- Signing block, timestamps and ZIP byte layout are not covered by the payload equality claim. Whole signed APK byte reproducibility is not claimed.
+- All build51 handset tests remain **PENDING_DEVICE_TEST**. No ADB command or system-setting change was performed in this offline phase. See [device checklist](docs/BUILD51-DEVICE-CHECKLIST.md), [repair review](docs/BUILD51-REVIEW.md) and [dependency evidence](DEPENDENCY-VERIFICATION.md).
+
+A further JDK 21 `clean assembleRelease lintRelease` with strict verification passed using the already populated verified cache. Its DEX and all 22 ZIP payload entries matched the first clean JDK 21 output and signed candidate. The two unsigned APK files were also byte-identical in this repeat; full signed byte reproducibility is not claimed. JDK 17 DEX differs from JDK 21, consistent with the build50 toolchain distinction. Final standalone suites on both JDKs also passed 10,006 popup cleanup assertions using API doubles; no application inputs changed after the clean builds.

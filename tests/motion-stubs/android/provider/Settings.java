@@ -1,0 +1,1 @@
+package android.provider; public class Settings {public static class Global {public static final String TRANSITION_ANIMATION_SCALE="transition";public static float scale=1;public static float getFloat(Object r,String s,float d){return scale;}}}

@@ -469,7 +469,7 @@ public final class ThemeModule extends XposedModule {
   });
  }
 
- private boolean supports(Context context){
+ private synchronized boolean supports(Context context){
   if(!HOST.equals(context.getPackageName()))return false;
   if(supported!=null)return supported;
   try{

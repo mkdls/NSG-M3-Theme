@@ -59,6 +59,7 @@ CC Repair 及 NSG Tweaks 均為選用模組，Theme 不依賴兩者。
 | --- | --- |
 | 支援宿主 | 僅支援 **NSG 4.8.17（4081730）**。舊版宿主請保留 Beta 1。 |
 | 實機抽查 | Pixel 9 Pro Fold 內屏：部分 Replay 頁面、設定、輸入控制元件及 Theme 與 CC Repair 共存；Beta 2 返回 Settings／主畫面的動畫已作實機檢查。 |
+| 第三方模組 | 已與 NSG Tweaks v12.1 及 CC Repair 1.1.19 rc3 完成部分設定、表格及 Replay 畫面的基本共存抽查，包括三個模組共同啟用；不代表全面相容。 |
 | 有限驗證 | 30 分鐘混合操作測試使用 rc2，不能代表 rc3 長時間穩定性或證明沒有記憶體洩漏。 |
 | 尚待驗證 | 實體外屏及摺疊切換、完整頁面與狀態回歸、rc3 長時間穩定性及記憶體保留分析。 |
 | 歷史圖片 | 展示圖片為 NSG 4.8.15 上的 build50，不代表 build51 驗收結果。 |
@@ -100,6 +101,10 @@ Windows 請以 `gradlew.bat` 取代 `./gradlew`。
 請提交 [Bug Report](https://github.com/mkdls/NSG-M3-Theme/issues/new?template=bug_report.yml)，提供 NSG、Theme、Android 及 LSPosed／框架版本、裝置型號與重現步驟；有需要時附上已遮蔽敏感資訊的截圖。
 
 請移除裝置識別碼、Service ID、帳戶及敏感位置資訊，不要附上完整場測紀錄。敏感問題請參閱 [SECURITY.md](SECURITY.md)；參與開發請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## AI 輔助開發
+
+本專案使用 OpenAI Codex 等 AI 工具輔助程式開發、重構、除錯及程式碼審查。開發決策、測試及發佈審核仍由專案維護者負責。
 
 ## 授權與聲明
 

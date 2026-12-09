@@ -59,6 +59,7 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 | --- | --- |
 | Supported host | **NSG 4.8.17 (4081730)** only. Older hosts should keep Beta 1. |
 | Device checks | Pixel 9 Pro Fold inner display: sampled Replay pages, Settings, input controls and Theme + CC Repair coexistence. Beta 2's Settings return animation was checked on-device. |
+| Third-party modules | Basic coexistence checks with NSG Tweaks v12.1 and CC Repair 1.1.19 rc3 covered selected Settings, table and Replay screens, including all three modules together. Full compatibility is not guaranteed. |
 | Limited verification | The 30-minute mixed-workload run used rc2; it does not establish rc3 long-term stability or absence of memory leaks. |
 | Still pending | Physical outer-display/fold transitions, complete page/state regression, rc3 long-term stability and memory-retention analysis. |
 | Historical screenshots | The gallery shows build50 on NSG 4.8.15; it is not build51 acceptance evidence. |
@@ -100,6 +101,10 @@ Output: `app/build/outputs/apk/release/app-release-unsigned.apk`. Local builds a
 Open a [bug report](https://github.com/mkdls/NSG-M3-Theme/issues/new?template=bug_report.yml) with your NSG, Theme, Android and LSPosed/framework versions, device model, and steps to reproduce. Include a redacted screenshot when useful.
 
 Remove device identifiers, Service ID, account details and sensitive location data. Do not attach full field logs. For sensitive reports, see [SECURITY.md](SECURITY.md); for contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## AI-assisted development
+
+This project uses AI tools, including OpenAI Codex, to assist with development, refactoring, debugging and code review. The project maintainer remains responsible for development decisions, testing and release approval.
 
 ## License and disclaimer
 

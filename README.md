@@ -14,7 +14,7 @@
   <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-NSG-M3-Theme is an unofficial LSPosed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
+NSG-M3-Theme is an unofficial Xposed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
 **Current release: 2.0.0-beta.2 · build51.** Available for public Beta testing.
 
@@ -39,10 +39,15 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 ## Requirements
 
 - Android 10 or later.
-- LSPosed or a compatible framework supporting **libxposed API 102**. Legacy API support alone is insufficient.
-- A legally obtained copy of Network Signal Guru; this release supports **NSG 4.8.17 (4081730)** only (`com.qtrun.QuickTest`).
+- Network Signal Guru **4.8.17 (4081730)**.
+- An Xposed framework supporting **libxposed API 102**.
+- **Vector 2.2 is recommended.**
 
-CC Repair and NSG Tweaks are optional; neither is required to use Theme.
+> [!IMPORTANT]
+> This module has been tested on-device with Vector 2.2. Other Xposed frameworks may have compatibility issues, including some theme styles not applying or the module failing to load. Frameworks providing only the legacy Xposed API are not supported.
+
+NSG Tweaks and CC Repair are optional modules.
+
 
 ## Installation
 
@@ -55,25 +60,30 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 
 ## Compatibility
 
-| Status | Environment or coverage |
-| --- | --- |
-| Supported host | **NSG 4.8.17 (4081730)** only. Older hosts should keep Beta 1. |
-| Device checks | Pixel 9 Pro Fold inner display: sampled Replay pages, Settings, input controls and Theme + CC Repair coexistence. Beta 2's Settings return animation was checked on-device. |
-| Third-party modules | Basic coexistence checks with NSG Tweaks v12.1 and CC Repair 1.1.19 rc3 covered selected Settings, table and Replay screens, including all three modules together. Full compatibility is not guaranteed. |
-| Limited verification | The 30-minute mixed-workload run used rc2; it does not establish rc3 long-term stability or absence of memory leaks. |
-| Still pending | Physical outer-display/fold transitions, complete page/state regression, rc3 long-term stability and memory-retention analysis. |
-| Historical screenshots | The gallery shows build50 on NSG 4.8.15; it is not build51 acceptance evidence. |
+| Item | Version | Status |
+| --- | --- | --- |
+| Network Signal Guru | 4.8.17 | Supported |
+| Vector | 2.2 | Tested · Recommended |
+| Other API 102 frameworks | — | Not verified |
+| NSG Tweaks | v12.1 | Basic coexistence tested |
+| NSG CC Repair | 1.1.19 rc3 | Basic coexistence tested |
 
-See the [release audit](RELEASE-AUDIT.md) for the detailed test scope.
+Tested on Pixel 9 Pro Fold, but full compatibility with all devices, frameworks and third-party modules is not guaranteed.
+
+For older NSG versions, use the corresponding [previous release](https://github.com/mkdls/NSG-M3-Theme/releases).
+
 
 ## Known limitations
 
-- Some custom inputs, error and disabled states, and accessibility behaviour still need wider testing.
-- Long-term stability, memory retention and foldable scenarios are not fully verified; no leak-free claim is made.
-- External system pickers keep their system theme.
-- Fonts depend on the device, with a system fallback; no font files are bundled.
+- Interface layouts on some devices, fold transitions and accessibility still need further testing.
+- Long-term stability and memory usage have not been fully verified.
+- External system pickers retain their original appearance.
+- Fonts depend on device availability, with a system fallback when needed.
 
-This is a Beta release. Reports from other devices are welcome. Older NSG versions are not actively maintained; use the historical release appropriate to that host.
+This project is currently in public Beta. Feedback and bug reports are welcome.
+
+See the [release audit](RELEASE-AUDIT.md) for detailed verification results.
+
 
 ## Related projects
 

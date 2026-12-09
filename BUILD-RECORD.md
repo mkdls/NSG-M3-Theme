@@ -56,3 +56,12 @@ This section supplements the preserved build50 record above. It does not replace
 A further JDK 21 `clean assembleRelease lintRelease` with strict verification passed using the already populated verified cache. Its DEX and all 22 ZIP payload entries matched the first clean JDK 21 output and signed candidate. The two unsigned APK files were also byte-identical in this repeat; full signed byte reproducibility is not claimed. JDK 17 DEX differs from JDK 21, consistent with the build50 toolchain distinction. Final standalone suites on both JDKs also passed 10,006 popup cleanup assertions using API doubles; no application inputs changed after the clean builds.
 
 The final delivered candidate was rebuilt and signed from `git archive` of source commit `b9eaf083346af34516279b15018e611d082b7aa2`, with exact canonical Git file bytes. This extra strict assemble/lint and all three test suites passed. Compared with the earlier working-tree candidate, DEX is identical; only text ZIP entries differ by CRLF/LF and all normalized payloads match. The final hash above supersedes the private intermediate APK. Later documentation-only commits do not alter those application/build inputs.
+
+
+## build51 rc3 navigation-resource candidate — 2026-12-09
+
+A device Replay regression reproduced native fallback on Settings/Main Activity transitions in rc2. The candidate validates module animation resources through libxposed's module ApplicationInfo instead of a host package-name query. No host package identity or query visibility is changed. Module identity is checked and copied; the existing Activity-scoped ThreadLocal bridge, nested restoration and failure fallback remain.
+
+JDK 21 release assembly passed with strict dependency verification. Core regressions passed: 20 safety, 18 host profile, 22 motion contract, and 10,006 popup cleanup checks. These framework-double tests are not device rendering or heap acceptance. Added cases reject a foreign module identity, preserve native overrides without an identity, and succeed with an immutable copied module identity while package-name lookup is denied.
+
+The signed rc2 remains the rollback baseline. The next signed candidate retains versionCode 51 / 2.0.0-beta.2 and is distinguished by its rc3 filename, source commit and checksum. Device verification and private replay evidence are recorded separately; this does not declare a published Beta 2 or full regression completion.

@@ -2,6 +2,8 @@
 
 ## Unreleased — 2.0.0-beta.2 candidate, build51
 
+- Validate Activity animation resources using the framework-supplied module identity, avoiding host package-visibility filtering while retaining scoped bridging and native fallback.
+
 - Target NSG 4.8.17 (4081730) only. Earlier hosts are rejected; historical releases remain available for rollback. No UI redesign.
 
 - Gate native-member hooks on exact supported host versions and per-feature structural preflight; roll back failed hook groups before callbacks activate.

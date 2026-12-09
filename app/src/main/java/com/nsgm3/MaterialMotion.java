@@ -46,6 +46,11 @@ final class MaterialMotion {
  // only this module's own requests to our animation-resource namespace.
  private static final ThreadLocal<Activity> RESOURCE_REQUEST=new ThreadLocal<>();
  private static boolean resourceBridge;
+ private static android.content.pm.ApplicationInfo moduleInfo;
+ static void moduleResources(android.content.pm.ApplicationInfo info){
+  if(info==null||!"com.nsgm3".equals(info.packageName))throw new IllegalArgumentException("Unexpected module resource identity");
+  moduleInfo=new android.content.pm.ApplicationInfo(info);
+ }
  static void enableResourceBridge(){resourceBridge=true;}
  static void disableResourceBridge(){resourceBridge=false;}
  static boolean resourceRequest(Object context){return RESOURCE_REQUEST.get()==context;}
@@ -53,7 +58,10 @@ final class MaterialMotion {
   if(android.os.Build.VERSION.SDK_INT<34)return;
   // Validate both module-owned XML resources before touching native transition overrides.
   try{
-   android.content.res.Resources resources=a.getPackageManager().getResourcesForApplication("com.nsgm3");
+   // Use the framework-supplied module identity: a host package-name lookup may
+   // be filtered by Android package visibility. No host identity/query change.
+   if(moduleInfo==null)throw new IllegalStateException("Module resources unavailable");
+   android.content.res.Resources resources=a.getPackageManager().getResourcesForApplication(moduleInfo);
    resources.getAnimation(enter).close();resources.getAnimation(exit).close();
    Activity previous=RESOURCE_REQUEST.get();RESOURCE_REQUEST.set(a);
    try{a.overridePendingTransition(enter,exit);}
@@ -63,7 +71,7 @@ final class MaterialMotion {
    a.clearOverrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN);
    a.clearOverrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE);
   }catch(android.content.pm.PackageManager.NameNotFoundException|RuntimeException error){
-   diagnostic.accept("Activity animation unavailable; native transition retained");
+   diagnostic.accept("Activity animation unavailable ("+error.getClass().getSimpleName()+"): native transition retained");
   }
  }
  static void window(Window window,boolean dialog){

@@ -112,6 +112,7 @@ public final class ThemeModule extends XposedModule {
 
  private void installResourceBridge()throws ReflectiveOperationException{
   if(android.os.Build.VERSION.SDK_INT<34)return;
+  MaterialMotion.moduleResources(getModuleApplicationInfo());
   plannedHook(android.content.ContextWrapper.class.getDeclaredMethod("getPackageName")).intercept(chain->{
    return MaterialMotion.resourceRequest(chain.getThisObject())?"com.nsgm3":chain.proceed();
   });

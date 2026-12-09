@@ -33,7 +33,12 @@ public final class MotionSafetyTest {
   android.provider.Settings.Global.scale=0;check(slide(activity).getDuration()==0,"Disabled transition ignored");android.provider.Settings.Global.scale=0.5f;check(slide(activity).getDuration()==130,"Scale ignored");android.provider.Settings.Global.scale=1;
   for(int i=0;i<10000;i++){Animation s=slide(activity);MaterialMotion.bindFragmentAnimation(s,v);s.cancel();}check(MaterialMotion.activeExitCount()==0&&v.listenerCount()==0,"Stress registry/listeners grew");
   WeakReference<View> weak=unreachable(activity);for(int i=0;i<40&&weak.get()!=null;i++){System.gc();Thread.sleep(25);}check(weak.get()==null&&MaterialMotion.activeExitCount()==0,"Registry retains View cycle");
-  MaterialMotion.enableResourceBridge();Activity nested=new Activity();final boolean[] nesting={false};
+  android.content.pm.ApplicationInfo identity=new android.content.pm.ApplicationInfo();identity.packageName="wrong.module";
+  try{MaterialMotion.moduleResources(identity);throw new AssertionError("Wrong module accepted");}catch(IllegalArgumentException expected){checks++;}
+  Activity noIdentity=new Activity();MaterialMotion.enableResourceBridge();MaterialMotion.window(new Window(noIdentity),false);check(noIdentity.calls==0&&noIdentity.clears==0,"Missing identity touched native transitions");
+  identity.packageName="com.nsgm3";MaterialMotion.moduleResources(identity);identity.packageName="mutated.after.copy";
+  Activity visibleByInfo=new Activity();MaterialMotion.window(new Window(visibleByInfo),false);check(visibleByInfo.calls==1&&visibleByInfo.clears==2,"Framework identity failed with package-name lookup denied / defensive copy broken");
+  Activity nested=new Activity();final boolean[] nesting={false};
   activity.callback=()->{check(MaterialMotion.resourceRequest(activity)&&!MaterialMotion.resourceRequest(nested),"Bridge identity leaked");nested.callback=()->check(MaterialMotion.resourceRequest(nested)&&!MaterialMotion.resourceRequest(activity),"Nested bridge wrong owner");MaterialMotion.window(new Window(nested),false);nesting[0]=MaterialMotion.resourceRequest(activity);};
   MaterialMotion.window(new Window(activity),false);check(nesting[0]&&!MaterialMotion.resourceRequest(activity)&&!MaterialMotion.resourceRequest(nested),"Nested bridge not restored");
   Activity failed=new Activity();failed.fail=true;MaterialMotion.window(new Window(failed),false);check(!MaterialMotion.resourceRequest(failed)&&failed.clears==0,"Failed bridge cleared native override");

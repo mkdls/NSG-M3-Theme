@@ -1,36 +1,43 @@
-# NSG-M3-Theme 2.0.0 Beta 1
+# NSG-M3-Theme 2.0.0 Beta 2
 
-Independent Dark-only Material 3 Expressive appearance module for Network Signal Guru. Requires a separately and lawfully obtained NSG installation and a compatible libxposed API 102 framework.
+Build 51 · Public pre-release · 2026-12-09
 
-## Included
+## Changes
 
-- Compact themed telemetry with native range semantics and Default / Match Cell Colors.
-- Expressive segmented settings, tonal icons and shared native controls.
-- Outlined text fields, semantic buttons, themed dialogs and popup motion.
-- Opaque horizontal Settings navigation and original module artwork.
+- Support NSG **4.8.17 / 4081730** with an explicit compatibility profile.
+- Strengthen exact host-version checks, structural preflight and transactional hook safety.
+- Improve animation lifecycle cleanup, cancellation handling and weak registrations.
+- Isolate animation resource bridging and preserve native fallback on failure.
+- Add strict dependency verification with independently checked checksums and pinned CI actions.
+- Fix the crossfade when returning from Settings to the main screen by validating resources with the framework-supplied module identity.
+- Preserve the existing dark Material 3 Expressive design; no new Theme features or carrier-repair functionality.
 
-This release uses the previously reviewed build50 APK without recompilation. No NSG APK, proprietary host resources, carrier-repair code, account/payment changes or paid-feature unlock is included.
+## Compatibility and limitations
 
-## Compatibility and limits
+This is a **Beta**, supporting only **NSG 4.8.17 (4081730)**. Older NSG users should keep Beta 1. A compatible libxposed API 102 framework is required.
 
-The existing visual baseline was tested on NSG qtrun 4.8.15 (4081530), Pixel 9 Pro Fold outer display, fontScale 1.1. Full Replay/multicarrier regression, physical inner-screen/fold transitions, other devices/host versions and all custom/error/accessibility controls are not fully verified. Prior build49 tests do not establish a new build50 PASS.
+Device checks on Pixel 9 Pro Fold covered selected Replay pages, controls, Settings return motion and limited Theme + CC Repair coexistence. The recorded 30-minute mixed-workload test used rc2, not the released rc3. Some long-term stability, memory-retention, full page/state regression and physical outer-display/fold scenarios remain unverified. **No absence-of-memory-leaks claim is made.**
 
-Build50 upgrade, startup, module loading, Main and Settings received limited checks on Pixel 9 Pro Fold outer display with NSG 4.8.15. Selected SA/NRDC/EN-DC Replay screenshots and six Theme-only comparisons are in the Gallery; NSG Tweaks 12.0 and CC Repair 1.1.18 remained enabled. No full carrier or Replay regression PASS is claimed. The owner authorized public Beta distribution after reviewing the disclosed residual terms and screenshot-rights uncertainty; this does not establish publisher permission. See RELEASE-AUDIT.md and SCREENSHOT-AUDIT.md.
+Existing README/Gallery screenshots show build50 on NSG 4.8.15. CC Repair and NSG Tweaks were enabled for those historical screenshots; their features are separate from Theme. No new private screenshots, signaling data or full local audit reports accompany this release.
 
-## Related projects
+Theme remains unofficial and UI-only. It does not distribute NSG, unlock paid features or change account, licensing, payment or radio operations. MIT applies to the project's original code; third-party notices remain in THIRD_PARTY_NOTICES.md and licenses/.
 
-[NSG CC Repair](https://github.com/mkdls/NSG-CC-Repair) is a public, independent carrier-display repair module under GPL-3.0-only. [NSG Tweaks](https://github.com/h3nnes/nsg-tweaks) independently extends NSG features/interfaces. Theme requires neither; optional combinations are supported only to the extent actually verified. No CC Repair GPL code is included or relicensed as MIT. This release does not modify either project.
+## Artifact and source
 
-## Installation and reporting
+The APK is the previously signed and verified build51 rc3, renamed without changing its bytes. No rebuild was performed for publication.
 
-Install the signed Theme APK, enable it with NSG as its sole scope, then force-stop/reopen NSG. Do not clear host data. CI artifacts are unsigned, not release updates.
+- Binary source commit: `73459ec8b75b0e1b7c59d530384646bc53d3e346`.
+- The release tag includes subsequent documentation-only publication changes; application, resource, dependency and build inputs are unchanged from that source commit.
+- APK: `NSG-M3-Theme-2.0.0-beta.2.apk`.
+- SHA-256: `7465023fd4d8a9466166ed57622022375e0ef8e57cf34cb6a144c55190fff907`.
+- Signer certificate SHA-256: `1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429`.
 
-Report NSG, Theme, Android/framework versions, device model, issue and reproduction steps. Do not submit IMEI, IMSI, ICCID, Service ID, credentials, sensitive locations or full field logs. See SECURITY.md and RIGHTS-AND-CONTACT.md. Rights claims or applicable prohibitions will be assessed and affected content may be paused.
+Install from this release, enable Theme scoped only to `com.qtrun.QuickTest`, then force-stop and reopen NSG. Beta 1 and previous assets remain available.
 
-Original Theme code/artwork is MIT; third-party licences remain separate. Unofficial and not sponsored or endorsed by QTRUN or Google. Residual terms uncertainty is recorded in RELEASE-AUDIT.md.
+---
 
-## Checksum
+## 繁體中文
 
-`NSG-M3-Theme-2.0.0-beta.1.apk`
+本次公開 Beta 2（build51）支援 **NSG 4.8.17／4081730**，完善版本與結構驗證、Hook 失敗隔離、動畫生命週期及資源清理，加入嚴格依賴完整性驗證，並修復 Settings 返回主畫面的交叉淡化問題。沿用已簽署 rc3 APK，沒有重新構建或重新設計介面。
 
-SHA-256: `d4d974ef846895b57601f07329c6aef73278fa787be97bceabae59d3bf51f894`
+舊版 NSG 使用者請保留 Beta 1。部分長時間穩定性、記憶體保留及實體外屏／摺疊場景尚未完整驗證；30 分鐘測試屬 rc2，不代表 rc3 已通過長測，也不宣稱沒有記憶體洩漏。歷史展示圖片仍為 build50；CC Repair 的載波修復並非 Theme 功能。

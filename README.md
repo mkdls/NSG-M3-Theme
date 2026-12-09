@@ -16,7 +16,7 @@
 
 NSG-M3-Theme is an unofficial LSPosed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
-**Current release: 2.0.0-beta.1 · build50.** Available for public Beta testing.
+**Current release: 2.0.0-beta.2 · build51.** Available for public Beta testing.
 
 ## Screenshots
 
@@ -40,7 +40,7 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 
 - Android 10 or later.
 - LSPosed or a compatible framework supporting **libxposed API 102**. Legacy API support alone is insufficient.
-- A legally obtained copy of Network Signal Guru; this candidate targets **NSG 4.8.17 (4081730)** only (`com.qtrun.QuickTest`).
+- A legally obtained copy of Network Signal Guru; this release supports **NSG 4.8.17 (4081730)** only (`com.qtrun.QuickTest`).
 
 CC Repair and NSG Tweaks are optional; neither is required to use Theme.
 
@@ -57,16 +57,18 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 
 | Status | Environment or coverage |
 | --- | --- |
-| Candidate target | **NSG 4.8.17 (4081730)** only; build51. Device acceptance: **PENDING_DEVICE_TEST**. |
-| Offline verification | Version gate, structural signatures, local tests and candidate builds; these do not establish device compatibility. |
-| Historical baseline | build50 screenshots and prior NSG 4.8.15 tests describe the published Beta 1, not build51 acceptance. |
-| Not yet verified | Inner/outer displays, fold transitions, font scaling, complete Replay and Theme + CC Repair coexistence on 4.8.17. |
+| Supported host | **NSG 4.8.17 (4081730)** only. Older hosts should keep Beta 1. |
+| Device checks | Pixel 9 Pro Fold inner display: sampled Replay pages, Settings, input controls and Theme + CC Repair coexistence. Beta 2's Settings return animation was checked on-device. |
+| Limited verification | The 30-minute mixed-workload run used rc2; it does not establish rc3 long-term stability or absence of memory leaks. |
+| Still pending | Physical outer-display/fold transitions, complete page/state regression, rc3 long-term stability and memory-retention analysis. |
+| Historical screenshots | The gallery shows build50 on NSG 4.8.15; it is not build51 acceptance evidence. |
 
 See the [release audit](RELEASE-AUDIT.md) for the detailed test scope.
 
 ## Known limitations
 
 - Some custom inputs, error and disabled states, and accessibility behaviour still need wider testing.
+- Long-term stability, memory retention and foldable scenarios are not fully verified; no leak-free claim is made.
 - External system pickers keep their system theme.
 - Fonts depend on the device, with a system fallback; no font files are bundled.
 

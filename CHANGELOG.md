@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 2.0.0-beta.2 candidate, build51
+## 2.0.0-beta.2 — 2026-12-09, build51
 
 - Validate Activity animation resources using the framework-supplied module identity, avoiding host package-visibility filtering while retaining scoped bridging and native fallback.
 
@@ -12,7 +12,8 @@
 - Drain dead metric-label registrations during binding without scanning the full collection on every data update.
 - Add independently checked SHA-256 dependency verification, strict CI verification and dependency-free offline safety regressions.
 - Align the minimum libxposed API declaration with the existing API 102 requirement.
-- No intended visual redesign, network/measurement logic change or paid-feature change. Device regression is **PENDING_DEVICE_TEST**; this candidate is not a published Beta 2 release.
+- Fix the Settings-to-Main crossfade fallback while retaining horizontal navigation.
+- No intended visual redesign, network/measurement logic change or paid-feature change. Limited device checks completed; full regression, rc3 long-term stability, memory retention and physical fold testing remain incomplete.
 
 ## 2.0.0-beta.1 — preparation, build50
 

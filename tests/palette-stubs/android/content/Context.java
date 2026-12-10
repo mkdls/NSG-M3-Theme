@@ -1,0 +1,1 @@
+package android.content; public class Context {public android.app.Application app;public android.content.res.Resources resources=new android.content.res.Resources();public Context getApplicationContext(){return app;}public android.content.res.Resources getResources(){return resources;}}

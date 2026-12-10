@@ -42,7 +42,7 @@ final class SignalBarDrawable extends Drawable {
   if(bounds.isEmpty())return;
   float corner=Math.min(radius,bounds.height()/2f);
   paint.setShader(null);
-  paint.setColor(GradientColorFactory.TRACK);
+  paint.setColor(GradientColorFactory.track());
   paint.setAlpha(opacity);
   canvas.drawRoundRect(bounds.left,bounds.top,bounds.right,bounds.bottom,corner,corner,paint);
   float filled=bounds.width()*fraction;

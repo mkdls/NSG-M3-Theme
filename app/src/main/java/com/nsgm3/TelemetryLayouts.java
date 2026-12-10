@@ -20,13 +20,13 @@ import java.util.Set;
 final class TelemetryLayouts {
  static final int TEXT_TAG=0x7e4d3320;
  private static final int GRID_TAG=0x7e4d3321,CONFIG_VALUE_TAG=0x7e4d3325;
- private static final int CONFIG_SECONDARY_COLOR=0xffd1cad8;
- static final int PRIMARY=0xffd0bcff,TEXT=0xffe6e1e5,SECONDARY=0xffb5afbd,LTE=0xffadd3e6,UPLINK=0xffffb86b,MUTED=0xff827c8b;
+ private static int configSecondaryColor(){return ThemePalette.color(0xffd1cad8);}
+
  private static final Set<String> MODE_GRIDS=Set.of("mb0","pb0","kb0","eb0","fb0",
     "h10","k10","i10","v00","l10","z00","g10","ya0","bb0","sa0","ma0",
     "cb0","j10","la0","ua0","db0","w00");
  private static final Set<String> MATRIX=Set.of("eb0","v00","ma0","ua0","db0","w00");
- private static final int DIVIDER=0x552e2d38;
+ private static int divider(){return ThemePalette.color(0x552e2d38);}
  private static final Set<String> MATRIX_HEADINGS=Set.of("Downlink","Uplink","PCell","SCell","SCell 1/2","SCell 1/2/3","SCell 1/2/3/4");
  final Method createPage;
  private final Class<?> labelClass;
@@ -118,7 +118,7 @@ final class TelemetryLayouts {
    if(!(view instanceof TextView))continue;
    boolean label=paired?column.getFloat(position)<1:((int)row.getFloat(position))%2==0;
    TextView text=(TextView)view;
-   typography(text,label?TypeScale.SMALL_LABEL:TypeScale.VALUE,label?SECONDARY:TEXT,Gravity.CENTER_HORIZONTAL,false);
+   typography(text,label?TypeScale.SMALL_LABEL:TypeScale.VALUE,label?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface,Gravity.CENTER_HORIZONTAL,false);
    if(!label){
     text.setAutoSizeTextTypeUniformWithConfiguration(10,TypeScale.VALUE,1,
       android.util.TypedValue.COMPLEX_UNIT_SP);
@@ -136,7 +136,7 @@ final class TelemetryLayouts {
    boolean title=label&&row.getFloat(position)==0&&width.getFloat(position)>=65;
    typographyPreservingLines(text,title?TypeScale.CARD_TITLE:label?TypeScale.LABEL:
       SignalRenderer.isProgressView(text)?TypeScale.SIGNAL_VALUE:TypeScale.VALUE,
-      title?PRIMARY:label?SECONDARY:text.getCurrentTextColor(),
+      title?ThemePalette.current().primary:label?ThemePalette.current().onSurfaceVariant:text.getCurrentTextColor(),
       title?Gravity.START:text.getGravity(),title);
    if(title)TitleIcon.attach(text,TitleIcon.Kind.ANTENNA);
    if(SignalRenderer.isProgressView(text))SignalRenderer.usePill(text);
@@ -170,23 +170,23 @@ final class TelemetryLayouts {
    boolean label=Boolean.FALSE.equals(text.getTag(CONFIG_VALUE_TAG));
    if(y==0){
     place(position,0,100);
-    typography(text,TypeScale.CONFIG_TITLE,PRIMARY,Gravity.START,true);
+    typography(text,TypeScale.CONFIG_TITLE,ThemePalette.current().primary,Gravity.START,true);
     TitleIcon.attach(text,TitleIcon.Kind.SETTINGS);
    }else{
     if(y>=18&&w==20)place(position,0,25);
     if(y>=18&&x==21&&w==78)place(position,26,74);
     boolean secondary=secondaryRows.contains(y);
     int size=label?TypeScale.CONFIG_LABEL:secondary?TypeScale.CONFIG_SECONDARY_VALUE:TypeScale.CONFIG_VALUE;
-    typography(text,size,label?SECONDARY:TEXT,
+    typography(text,size,label?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface,
        Gravity.CENTER_HORIZONTAL,false);
     if(!label){
-     text.setTag(CONFIG_VALUE_TAG,secondary?CONFIG_SECONDARY_COLOR:TEXT);
+     text.setTag(CONFIG_VALUE_TAG,secondary?configSecondaryColor():ThemePalette.current().onSurface);
      styleConfigurationValue(text);
     }
     if(label&&(y==2||y==4||y==6)){
      View surface=new View(grid.getContext());
      surface.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-     surface.setBackground(chip(surface,0xff25232e));
+     surface.setBackground(chip(surface,ThemePalette.color(0xff25232e)));
      Object panel=display(model,surface,y+0.07f,1.86f,x+0.65f,w-1.3f);
      fitting.panels.add(panel);
      surfaces.add(panel);
@@ -311,7 +311,7 @@ final class TelemetryLayouts {
    char character=value.charAt(i);
    empty=character=='-'||character=='–'||character=='—'||character=='/'||Character.isWhitespace(character);
   }
-  int color=empty?MUTED:(Integer)view.getTag(CONFIG_VALUE_TAG);
+  int color=empty?ThemePalette.color(0xff827c8b):(Integer)view.getTag(CONFIG_VALUE_TAG);
   if(text.getCurrentTextColor()!=color)text.setTextColor(color);
  }
 
@@ -326,18 +326,18 @@ final class TelemetryLayouts {
    if(y==0){
     place(position,0,100);
     span.setFloat(position,1.35f);
-    typography(text,TypeScale.CARD_TITLE,PRIMARY,Gravity.START,true);
+    typography(text,TypeScale.CARD_TITLE,ThemePalette.current().primary,Gravity.START,true);
     TitleIcon.attach(text,TitleIcon.Kind.STATS);
     continue;
    }
    int index=x==0?0:x<45?1:x<70?2:3;
    place(position,index==0?0:28+index*24-24,index==0?26:24);
-   int accent=index==1?LTE:PRIMARY;
-   typography(text,y==2?TypeScale.LABEL:index==0?TypeScale.METRICS_VALUE:TypeScale.METRICS_TOTAL,y==2?SECONDARY:index==0?TEXT:accent,
+   int accent=index==1?ThemePalette.color(0xffadd3e6):ThemePalette.current().primary;
+   typography(text,y==2?TypeScale.LABEL:index==0?TypeScale.METRICS_VALUE:TypeScale.METRICS_TOTAL,y==2?ThemePalette.current().onSurfaceVariant:index==0?ThemePalette.current().onSurface:accent,
      index==0?Gravity.START:Gravity.CENTER_HORIZONTAL,index==0||index==3);
    if(index>0&&y>2)MetricsColors.bindValue(text,true,y!=3);
    if(index==0&&y>2){
-    text.setBackground(chip(text,y==3?0xff272530:0xff302742));
+    text.setBackground(chip(text,y==3?ThemePalette.current().surfaceContainerHigh:ThemePalette.color(0xff302742)));
     text.setPaddingRelative(dp(text,6),0,dp(text,2),0);
     MetricsColors.bind(text,true);
    }
@@ -354,17 +354,17 @@ final class TelemetryLayouts {
    if(y==0){
     place(position,0,100);
     span.setFloat(position,1.35f);
-    typography(text,TypeScale.CARD_TITLE,PRIMARY,Gravity.START,true);
+    typography(text,TypeScale.CARD_TITLE,ThemePalette.current().primary,Gravity.START,true);
     TitleIcon.attach(text,TitleIcon.Kind.STATS);
     continue;
    }
    row.setFloat(position,y-0.5f);
    boolean label=profile==ChartCanvas.Profile.SA&&x==0;
    boolean uplink=x>=51;
-   int color=label?SECONDARY:uplink?UPLINK:profile==ChartCanvas.Profile.LTE?LTE:PRIMARY;
+   int color=label?ThemePalette.current().onSurfaceVariant:uplink?ThemePalette.color(0xffffb86b):profile==ChartCanvas.Profile.LTE?ThemePalette.color(0xffadd3e6):ThemePalette.current().primary;
    typography(text,label||y==2?TypeScale.LABEL:TypeScale.METRICS_TOTAL,color,
       label?Gravity.START:Gravity.CENTER_HORIZONTAL,y==2);
-   if(y==2)text.setBackground(chip(text,0xff272530));
+   if(y==2)text.setBackground(chip(text,ThemePalette.current().surfaceContainerHigh));
    MetricsColors.bind(text,profile!=ChartCanvas.Profile.LTE);
    if(y>2&&!label)MetricsColors.bindValue(text,profile!=ChartCanvas.Profile.LTE,uplink);
   }
@@ -373,7 +373,7 @@ final class TelemetryLayouts {
  private void nativeGrid(View grid,List<?> positions,String page)throws ReflectiveOperationException{
   boolean graph=page.equals("mb0")||page.equals("h10")||page.equals("ya0");
   boolean matrix=MATRIX.contains(page);
-  int technology=page.equals("v00")||page.equals("ua0")||page.equals("w00")?LTE:PRIMARY;
+  int technology=page.equals("v00")||page.equals("ua0")||page.equals("w00")?ThemePalette.color(0xffadd3e6):ThemePalette.current().primary;
   boolean config=page.equals("fb0")||page.equals("z00");
   if(!graph&&!matrix)sizeGrid(grid,12,9,TypeScale.rowDp(grid.getResources(),19,matrix?TypeScale.VALUE:TypeScale.METRICS_VALUE),2);
   for(Object position:positions){
@@ -385,7 +385,7 @@ final class TelemetryLayouts {
    boolean title=label&&y==0&&w>=65;
    if(title){
     // Preserve upstream matrix columns and carrier geometry.
-    typographyPreservingLines(text,TypeScale.CARD_TITLE,PRIMARY,Gravity.START,true);
+    typographyPreservingLines(text,TypeScale.CARD_TITLE,ThemePalette.current().primary,Gravity.START,true);
     text.setBackground(null);
     text.setPaddingRelative(0,0,0,0);
     TitleIcon.attach(text,config?TitleIcon.Kind.SETTINGS:TitleIcon.Kind.STATS);
@@ -393,12 +393,12 @@ final class TelemetryLayouts {
    }else{
     int size=label?TypeScale.LABEL:matrix&&!SignalRenderer.isProgressView(text)?TypeScale.VALUE:TypeScale.METRICS_VALUE;
     boolean heading=matrix&&label&&x>=29&&MATRIX_HEADINGS.contains(text.getText().toString());
-    typographyPreservingLines(text,size,heading?technology:label?SECONDARY:matrix?text.getCurrentTextColor():TEXT,
+    typographyPreservingLines(text,size,heading?technology:label?ThemePalette.current().onSurfaceVariant:matrix?text.getCurrentTextColor():ThemePalette.current().onSurface,
        label&&x==0&&!config?Gravity.START:Gravity.CENTER_HORIZONTAL,heading);
     fitText(text,10,size);
     if(matrix){
      SignalRenderer.useCompactPill(text);
-     if(heading)text.setBackground(chip(text,0xff272530));
+     if(heading)text.setBackground(chip(text,ThemePalette.current().surfaceContainerHigh));
      if(label&&x==0&&y>=5)text.setForeground(rowRule(text));
     }
    }
@@ -407,7 +407,7 @@ final class TelemetryLayouts {
 
  private static android.graphics.drawable.Drawable rowRule(View view){
   android.graphics.drawable.LayerDrawable rules=new android.graphics.drawable.LayerDrawable(
-    new android.graphics.drawable.Drawable[]{new android.graphics.drawable.ColorDrawable(DIVIDER)});
+    new android.graphics.drawable.Drawable[]{new android.graphics.drawable.ColorDrawable(divider())});
   rules.setLayerHeight(0,dp(view,1));
   rules.setLayerGravity(0,Gravity.BOTTOM|Gravity.FILL_HORIZONTAL);
   return rules;
@@ -424,7 +424,7 @@ final class TelemetryLayouts {
    if(view instanceof TextView){
     row.setFloat(position,0);
     place(position,1,26);
-    typography((TextView)view,TypeScale.LABEL,PRIMARY,Gravity.START,true);
+    typography((TextView)view,TypeScale.LABEL,ThemePalette.current().primary,Gravity.START,true);
    }else if(view!=null&&view.getClass().getName().equals("sv")){
     place(position,0,100);
     DataMetricsLayout.chart(view,profile);
@@ -479,7 +479,7 @@ final class TelemetryLayouts {
    padding=vertical*density;
    height=rowHeight*density;
    pitch=(rowHeight+spacing)*density;
-   paint.setColor(0x662e2d38);
+   paint.setColor(ThemePalette.color(0x662e2d38));
    paint.setStrokeWidth(density);
   }
   @Override public void draw(android.graphics.Canvas canvas){

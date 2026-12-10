@@ -20,8 +20,9 @@ final class SecondarySurfaces {
  private static final int TAG=0x7e4d3381,ROW_TAG=0x7e4d3382,NEUTRAL_TAG=0x7e4d3383,TOOLBAR_ROLE_TAG=0x7e4d3384;
  private static final int[][] STATES={{-android.R.attr.state_enabled},{android.R.attr.state_checked},{}};
  // One NSG-only palette. Never changes UiModeManager or persisted host preferences.
- private static final Palette DARK=new Palette(TelemetryLayouts.PRIMARY);
- private static Palette palette(View view){return DARK;}
+ private static Palette cached;
+ private static int cachedRevision=-1;
+ private static Palette palette(View view){if(cached==null||cachedRevision!=ThemePalette.revision()){cached=new Palette(ThemePalette.current().primary);cachedRevision=ThemePalette.revision();}return cached;}
  static int background(View view){return palette(view).background;}
  static void popup(View root){Palette p=palette(root);root.setBackgroundColor(Color.TRANSPARENT);root.setClipToOutline(false);walk(root,p,false,false);}
  private static final int WINDOW_PALETTE_TAG=0x7e4d3385,DIALOG_TAG=0x7e4d33a0;
@@ -60,17 +61,17 @@ final class SecondarySurfaces {
   final ColorStateList labels,secondaryLabels,checks,thumbs,tracks;
   Palette(int primary){
    this.primary=primary;
-   background=0xff111115;
-   surface=0xff1c1b22;
-   text=0xffe6e1e5;secondary=0xffb5afbd;
-   outline=0xff49454f;disabled=0xff77717e;
+   background=ThemePalette.current().surface;
+   surface=ThemePalette.current().surfaceContainer;
+   text=ThemePalette.current().onSurface;secondary=ThemePalette.current().onSurfaceVariant;
+   outline=ThemePalette.current().outline;disabled=ThemePalette.color(0xff77717e);
    container=mix(background,primary,0.10f);
    selected=mix(background,primary,0.20f);
    pressed=Color.argb(38,Color.red(primary),Color.green(primary),Color.blue(primary));
    labels=new ColorStateList(new int[][]{{-android.R.attr.state_enabled},{}},new int[]{disabled,text});
    secondaryLabels=new ColorStateList(new int[][]{{-android.R.attr.state_enabled},{}},new int[]{disabled,secondary});
    checks=new ColorStateList(STATES,new int[]{disabled,primary,outline});
-   thumbs=new ColorStateList(STATES,new int[]{disabled,0xff35272f,secondary});
+   thumbs=new ColorStateList(STATES,new int[]{disabled,ThemePalette.color(0xff35272f),secondary});
    tracks=new ColorStateList(STATES,new int[]{mix(background,outline,.25f),primary,mix(background,outline,.55f)});
   }
  }
@@ -387,7 +388,7 @@ final class SecondarySurfaces {
    if(rp!=null&&rp.height!=ViewGroup.LayoutParams.MATCH_PARENT){rp.height=ViewGroup.LayoutParams.MATCH_PARENT;root.setLayoutParams(rp);}
   }
   // The entering Fragment must cover the outgoing text throughout a horizontal slide.
-  root.setBackgroundColor(DARK.background);
+  root.setBackgroundColor(palette(root).background);
   int id=root.getResources().getIdentifier("recycler_view","id",root.getContext().getPackageName());
   View list=root.findViewById(id);
   if(list!=null&&list.getTag(0x7e4d3391)==null){
@@ -457,7 +458,7 @@ final class SecondarySurfaces {
   if(!dialog&&button.getClass().getName().equals("com.google.android.material.button.MaterialButton"))
    try{if(((Number)button.getClass().getMethod("getStrokeWidth").invoke(button)).intValue()>0)role=ButtonRole.OUTLINED;}catch(ReflectiveOperationException ignored){}
   int fill=role==ButtonRole.FILLED?p.primary:role==ButtonRole.TONAL?p.container:Color.TRANSPARENT;
-  int ink=primary?0xff381e72:p.primary;
+  int ink=primary?ThemePalette.current().onPrimary:p.primary;
   android.graphics.drawable.StateListDrawable content=new android.graphics.drawable.StateListDrawable();
   content.addState(new int[]{-android.R.attr.state_enabled},shape(primary?p.container:Color.TRANSPARENT,28,button));
   GradientDrawable normal=shape(fill,28,button);

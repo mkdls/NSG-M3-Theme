@@ -22,8 +22,6 @@ import android.widget.TextView;
 @android.annotation.SuppressLint("ResourceType")
 final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
     ViewTreeObserver.OnScrollChangedListener,View.OnAttachStateChangeListener {
- private static final int SURFACE=0xff111115,CARD=0xff1c1b22,SUB=0xff272530,
-   OUTLINE=0xff2e2d38,PRIMARY=0xffd0bcff,TEXT=0xffe6e1e5,SECONDARY=0xffb5afbd,WARNING=0xffffb4ab;
  // Private keyed tags leave the host's ordinary row and fragment tags intact.
  private static final int WATCHER_TAG=0x7e4d3301,STYLE_TAG=0x7e4d3302,ROW_DRAWABLES_TAG=0x7e4d3303,LABEL_TAG=0x7e4d3304;
  private static final int PLAIN=1,CONTENT=2,CHROME=3,SCROLLER=4,ROW=5,ALT_ROW=6,BADGE=7,HEADER=8,PANEL=9,TONAL=10,SECTION=11,SUMMARY=12,SUMMARY_CONTENT=13,SUMMARY_TEXT=14,PLAYBACK_ICON=15,PLAYBACK_TIME=16,PLAYBACK_BODY=17,TOOLBAR_TITLE=18,TOOLBAR_SUBTITLE=19,TOOLBAR_ICON=20,EDGE_HEADER=21,EDGE_DRAWER=22,DRAWER_SURFACE=23,MESSAGE_LIST=24,APP_SECTION=25,TEST_SURFACE=26,TEST_ICON=27;
@@ -77,8 +75,8 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   M3ThemeHelper watcher=new M3ThemeHelper(decor,dialog,advanced);
   decor.setTag(WATCHER_TAG,watcher);watcher.ownerWindow=window;
   decor.addOnAttachStateChangeListener(watcher);
-  window.setBackgroundDrawable(dialog?watcher.rounded(CARD,20):
-    watcher.windowChrome!=null?watcher.windowChrome:new ColorDrawable(SURFACE));
+  window.setBackgroundDrawable(dialog?watcher.rounded(ThemePalette.current().surfaceContainer,20):
+    watcher.windowChrome!=null?watcher.windowChrome:new ColorDrawable(ThemePalette.current().surface));
   if(watcher.auxiliary){watcher.secondaryWindow=window;SecondarySurfaces.window(window,dialog);MaterialMotion.window(window,dialog);}
   if(watcher.windowChrome!=null){
    // NSG's DrawerLayout keeps its existing fitSystemWindows dispatch and safe areas.
@@ -91,7 +89,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
       android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|
       android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
    }
-  }else if(!dialog&&!watcher.auxiliary)window.setStatusBarColor(CARD);
+  }else if(!dialog&&!watcher.auxiliary)window.setStatusBarColor(ThemePalette.current().surfaceContainer);
   if(decor.isAttachedToWindow())watcher.onViewAttachedToWindow(decor);
  }
 
@@ -213,7 +211,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
    apply(view,role,id,technical,last==null);
    view.setTag(STYLE_TAG,role);
    if(role==CHROME&&(indicator||tabs)){
-    if(indicator)background(view,new ColorDrawable(SURFACE));
+    if(indicator)background(view,new ColorDrawable(ThemePalette.current().surface));
     styleIndicator(view,indicator);
    }
    if(id.equals("seekBarPlay")&&view instanceof android.widget.SeekBar)stylePlayback((android.widget.SeekBar)view);
@@ -241,8 +239,8 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
 
  private static void toneToolbarStatus(TextView text){
   int old=text.getCurrentTextColor();
-  if(old!=WARNING&&Color.red(old)>150&&Color.red(old)>Color.green(old)+55&&Color.red(old)>Color.blue(old)+35)
-   text.setTextColor(WARNING);
+  if(old!=ThemePalette.color(0xffffb4ab)&&Color.red(old)>150&&Color.red(old)>Color.green(old)+55&&Color.red(old)>Color.blue(old)+35)
+   text.setTextColor(ThemePalette.color(0xffffb4ab));
  }
 
  private void apply(View view,int role,String id,boolean technical,boolean first){
@@ -253,11 +251,11 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
     }catch(ReflectiveOperationException|RuntimeException ignored){}
     break;
    case DRAWER_SURFACE:
-    background(view,new ColorDrawable(CARD));
+    background(view,new ColorDrawable(ThemePalette.current().surfaceContainer));
     break;
    case MESSAGE_LIST:
-    background(view,new InsetDrawable(rounded(CARD,16),dp(4),0,dp(4),dp(4)));
-    ((android.widget.ListView)view).setDivider(new ColorDrawable(OUTLINE));
+    background(view,new InsetDrawable(rounded(ThemePalette.current().surfaceContainer,16),dp(4),0,dp(4),dp(4)));
+    ((android.widget.ListView)view).setDivider(new ColorDrawable(ThemePalette.current().outlineVariant));
     ((android.widget.ListView)view).setDividerHeight(dp(1));
     break;
    case EDGE_HEADER:
@@ -275,8 +273,8 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
     android.widget.ImageView toolbarIcon=(android.widget.ImageView)view;
     toolbarIcon.setImageTintList(new android.content.res.ColorStateList(
        new int[][]{new int[]{-android.R.attr.state_enabled},new int[0]},
-       new int[]{SECONDARY,PRIMARY}));
-    if(toolbarIcon.isEnabled())toolbarIcon.setColorFilter(PRIMARY);
+       new int[]{ThemePalette.current().onSurfaceVariant,ThemePalette.current().primary}));
+    if(toolbarIcon.isEnabled())toolbarIcon.setColorFilter(ThemePalette.current().primary);
     break;
    case SUMMARY:
     clearSnapshotBacking(view);
@@ -294,37 +292,37 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
     boolean label=Boolean.FALSE.equals(signal.getTag(LABEL_TAG));
     boolean pill=SignalRenderer.isProgressView(signal);
     TelemetryLayouts.typography(signal,label?TypeScale.SMALL_LABEL:pill?TypeScale.SIGNAL_VALUE:TypeScale.SUMMARY_VALUE,
-       label?SECONDARY:TEXT,android.view.Gravity.CENTER_HORIZONTAL,!label&&!pill);
+       label?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface,android.view.Gravity.CENTER_HORIZONTAL,!label&&!pill);
     if(!label)SignalRenderer.usePill(signal);
     break;
    case TEST_SURFACE:
-    background(view,rounded(CARD,12));view.setElevation(0);
+    background(view,rounded(ThemePalette.current().surfaceContainer,12));view.setElevation(0);
     break;
    case TEST_ICON:
     if(view instanceof android.widget.ImageView)((android.widget.ImageView)view).setImageTintList(
-      new android.content.res.ColorStateList(new int[][]{{-android.R.attr.state_enabled},{}},new int[]{SECONDARY,PRIMARY}));
+      new android.content.res.ColorStateList(new int[][]{{-android.R.attr.state_enabled},{}},new int[]{ThemePalette.current().onSurfaceVariant,ThemePalette.current().primary}));
     break;
    case PLAYBACK_BODY:
     view.setPaddingRelative(dp(12),dp(7),dp(12),dp(9));
     break;
    case PLAYBACK_ICON:
     android.widget.ImageView icon=(android.widget.ImageView)view;
-    background(icon,new InsetDrawable(tonal(PRIMARY),dp(4),dp(4),dp(4),dp(4)));
-    icon.setImageTintList(android.content.res.ColorStateList.valueOf(0xff381e72));
+    background(icon,new InsetDrawable(tonal(ThemePalette.current().primary),dp(4),dp(4),dp(4),dp(4)));
+    icon.setImageTintList(android.content.res.ColorStateList.valueOf(ThemePalette.current().onPrimary));
     icon.setPadding(dp(13),dp(13),dp(13),dp(13));
     sizePlaybackButton(icon,48,6);
     break;
    case PLAYBACK_TIME:
     TextView time=(TextView)view;
-    TelemetryLayouts.typography(time,TypeScale.PLAYBACK_TIME,TEXT,android.view.Gravity.END,true);
+    TelemetryLayouts.typography(time,TypeScale.PLAYBACK_TIME,ThemePalette.current().onSurface,android.view.Gravity.END,true);
     time.setPaddingRelative(dp(5),0,dp(2),0);
     break;
    case CONTENT:
    case SCROLLER:
-    background(view,role==CONTENT&&windowChrome!=null?null:new ColorDrawable(SURFACE));
+    background(view,role==CONTENT&&windowChrome!=null?null:new ColorDrawable(ThemePalette.current().surface));
     break;
    case CHROME:
-    LayerDrawable line=new LayerDrawable(new Drawable[]{new ColorDrawable(CARD),new ColorDrawable(OUTLINE)});
+    LayerDrawable line=new LayerDrawable(new Drawable[]{new ColorDrawable(ThemePalette.current().surfaceContainer),new ColorDrawable(ThemePalette.current().outlineVariant)});
     line.setLayerHeight(1,dp(1));
     line.setLayerGravity(1,android.view.Gravity.BOTTOM|android.view.Gravity.FILL_HORIZONTAL);
     background(view,line);
@@ -337,18 +335,18 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
         Math.max(view.getPaddingTop(),dp(12)),Math.max(view.getPaddingEnd(),dp(12)),
         Math.max(view.getPaddingBottom(),dp(12)));
      if(view instanceof android.widget.ListView){
-      ((android.widget.ListView)view).setDivider(new ColorDrawable(OUTLINE));
+      ((android.widget.ListView)view).setDivider(new ColorDrawable(ThemePalette.current().outlineVariant));
       ((android.widget.ListView)view).setDividerHeight(dp(1));
      }
     }
     view.setElevation(0);
     break;
    case SECTION:
-    background(view,new InsetDrawable(round(SUB,8),dp(2),dp(1),dp(2),dp(1)));
+    background(view,new InsetDrawable(round(ThemePalette.current().surfaceContainerHigh,8),dp(2),dp(1),dp(2),dp(1)));
     break;
    case TONAL:
     view.setBackgroundTintList(null);
-    background(view,new InsetDrawable(tonal(PRIMARY),0,dp(5),0,dp(5)));
+    background(view,new InsetDrawable(tonal(ThemePalette.current().primary),0,dp(5),0,dp(5)));
     sizePlaybackButton(view,48,id.equals("playback_forward_500ms")?4:6);
     if(view instanceof TextView){
      TextView control=(TextView)view;
@@ -364,16 +362,16 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
     Drawable[] rows=(Drawable[])view.getTag(ROW_DRAWABLES_TAG);
     if(rows==null){
      rows=new Drawable[]{new ColorDrawable(Color.TRANSPARENT),
-        new InsetDrawable(round(SUB,8),dp(8),dp(1),dp(8),dp(1))};
+        new InsetDrawable(round(ThemePalette.current().surfaceContainerHigh,8),dp(8),dp(1),dp(8),dp(1))};
      view.setTag(ROW_DRAWABLES_TAG,rows);
     }
     background(view,rows[role==ROW?0:1]);
     break;
    case BADGE:
-    background(view,rounded(SUB,8));
+    background(view,rounded(ThemePalette.current().surfaceContainerHigh,8));
     break;
    case HEADER:
-    background(view,rounded(CARD,16));
+    background(view,rounded(ThemePalette.current().surfaceContainer,16));
     view.setElevation(0);
     break;
    default:
@@ -389,11 +387,11 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
    int red=Color.red(old),green=Color.green(old),blue=Color.blue(old);
    boolean warning=red>150&&red>green+55&&red>blue+35;
    int color;
-   if(role==TONAL)color=0xff381e72;
-   else if(role==HEADER||role==SECTION||id.equals("tvBand")||id.equals("tvRowBand")||id.equals("tv_bandwidth")||id.equals("action_bar_title")||id.equals("header_title"))color=PRIMARY;
-   else if(warning)color=WARNING;
-   else if(role==BADGE||Boolean.FALSE.equals(view.getTag(LABEL_TAG))||id.endsWith("_label")||id.equals("action_bar_subtitle"))color=SECONDARY;
-   else color=TEXT;
+   if(role==TONAL)color=ThemePalette.current().onPrimary;
+   else if(role==HEADER||role==SECTION||id.equals("tvBand")||id.equals("tvRowBand")||id.equals("tv_bandwidth")||id.equals("action_bar_title")||id.equals("header_title"))color=ThemePalette.current().primary;
+   else if(warning)color=ThemePalette.color(0xffffb4ab);
+   else if(role==BADGE||Boolean.FALSE.equals(view.getTag(LABEL_TAG))||id.endsWith("_label")||id.equals("action_bar_subtitle"))color=ThemePalette.current().onSurfaceVariant;
+   else color=ThemePalette.current().onSurface;
    if(text.isEnabled()&&(role==TONAL||technical||!text.getTextColors().isStateful()))text.setTextColor(color);
   }
  }
@@ -407,7 +405,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   if(content==null||content.getTag(WATCHER_TAG)!=null)return;
   M3ThemeHelper style=new M3ThemeHelper(content,true,false);
   content.setTag(WATCHER_TAG,style);
-  background(content,style.rounded(CARD,20));
+  background(content,style.rounded(ThemePalette.current().surfaceContainer,20));
   style.detailOnly=true;
   content.addOnAttachStateChangeListener(style);
   if(content.isAttachedToWindow())style.onViewAttachedToWindow(content);
@@ -438,7 +436,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
 
  private Drawable tonal(int fill){
   return new android.graphics.drawable.RippleDrawable(
-    android.content.res.ColorStateList.valueOf(0x33381e72),rounded(fill,12),null);
+    android.content.res.ColorStateList.valueOf(ThemePalette.color(0x33381e72)),rounded(fill,12),null);
  }
 
  private void sizePlaybackButton(View view,int height,int gap){
@@ -451,18 +449,18 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
  }
 
  private static void stylePlayback(android.widget.SeekBar playback){
-  android.content.res.ColorStateList accent=android.content.res.ColorStateList.valueOf(PRIMARY);
+  android.content.res.ColorStateList accent=android.content.res.ColorStateList.valueOf(ThemePalette.current().primary);
   playback.setProgressTintList(accent);
   playback.setThumbTintList(accent);
-  playback.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(OUTLINE));
+  playback.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(ThemePalette.current().outlineVariant));
  }
 
  private void styleIndicator(View view,boolean circle){
   try{
    String method=circle?"setFillColor":"setSelectedTabIndicatorColor";
-   view.getClass().getMethod(method,int.class).invoke(view,PRIMARY);
+   view.getClass().getMethod(method,int.class).invoke(view,ThemePalette.current().primary);
    if(circle)view.getClass().getMethod("setRadius",float.class).invoke(view,3f*density);
-   else view.getClass().getMethod("setTabTextColors",int.class,int.class).invoke(view,SECONDARY,PRIMARY);
+   else view.getClass().getMethod("setTabTextColors",int.class,int.class).invoke(view,ThemePalette.current().onSurfaceVariant,ThemePalette.current().primary);
   }catch(ReflectiveOperationException|RuntimeException ignored){ /* Other host widgets retain their indicator. */ }
  }
 
@@ -472,14 +470,14 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
  }
  static GradientDrawable cardSurface(float density){
   GradientDrawable surface=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-     new int[]{0xff22212c,0xff1c1b24});
+     new int[]{ThemePalette.color(0xff22212c),ThemePalette.color(0xff1c1b24)});
   surface.setCornerRadius(13*density);
-  surface.setStroke(Math.max(1,Math.round(density*0.5f)),0xff282631);
+  surface.setStroke(Math.max(1,Math.round(density*0.5f)),ThemePalette.color(0xff282631));
   return surface;
  }
  private GradientDrawable rounded(int fill,int radius){
   GradientDrawable shape=round(fill,radius);
-  shape.setStroke(dp(1),OUTLINE);
+  shape.setStroke(dp(1),ThemePalette.current().outlineVariant);
   return shape;
  }
  private GradientDrawable round(int fill,int radius){

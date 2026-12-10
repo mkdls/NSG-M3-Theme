@@ -44,7 +44,7 @@ public final class ThemeModule extends XposedModule {
    return result;
   });
   plannedHook(Activity.class.getDeclaredMethod("onCreate",android.os.Bundle.class)).intercept(chain->{
-   Activity a=(Activity)chain.getThisObject();ensureHost(a);
+   Activity a=(Activity)chain.getThisObject();ThemePalette.initialize(a);ensureHost(a);
    Object result=chain.proceed();String name=a.getClass().getName();
    if(!name.equals("com.qtrun.nsg.AdvancedActivity")&&!name.equals("com.qtrun.nsg.NormalActivity"))apply(a,a.getWindow(),false);
    return result;
@@ -76,6 +76,7 @@ public final class ThemeModule extends XposedModule {
  private synchronized void ensureHost(Context context){
   if(hostAttempted||!HOST.equals(context.getPackageName()))return;
   hostAttempted=true;
+  ThemePalette.initialize(context);
   if(!supports(context)){Log.w(TAG,"Unsupported host: native member hooks skipped");return;}
   feature("display preference",()->{HostContract.settings(hostLoader);plannedHook(HostProfile.type(hostLoader,"ql").getDeclaredMethod("f0",String.class)).intercept(chain->{Object result=chain.proceed();try{ThemeSettings.inject(chain.getThisObject(),hostLoader);}catch(ReflectiveOperationException|RuntimeException e){Log.w(TAG,"Theme settings unavailable",e);}return result;});});
   feature("preference binding",()->{HostContract.preferences(hostLoader);installSecondaryBinding(hostLoader);});

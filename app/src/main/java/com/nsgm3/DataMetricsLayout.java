@@ -78,7 +78,7 @@ final class DataMetricsLayout {
    if(lteOnly)list.setTag(LTE_LIST_TAG,Boolean.TRUE);
    list.setBackground(null);
    list.setPadding(0,0,0,0);
-   list.setDivider(new android.graphics.drawable.ColorDrawable(0x662e2d38));
+   list.setDivider(new android.graphics.drawable.ColorDrawable(ThemePalette.color(0x662e2d38)));
    list.setDividerHeight(dp(list,1));
   }
  }
@@ -105,7 +105,7 @@ final class DataMetricsLayout {
    text.setPadding(0,0,0,0);
    boolean heading=header&&i==1;
    if(heading)text.setBackground(null);
-   int color=header?TelemetryLayouts.SECONDARY:TelemetryLayouts.TEXT;
+   int color=header?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface;
    TelemetryLayouts.typography(text,header&&i!=1||i==0?TypeScale.LABEL:TypeScale.METRICS_VALUE,color,
       heading||i==1?Gravity.START:Gravity.CENTER_HORIZONTAL,heading||i==0);
    if(!header&&i==4){ SignalRenderer.markMetric(text,"BLER"); SignalRenderer.useCompactPill(text); }
@@ -182,7 +182,7 @@ final class DataMetricsLayout {
  static void chart(View chart,ChartCanvas.Profile profile){
   Paint caption=new Paint(Paint.ANTI_ALIAS_FLAG);
   caption.setTextAlign(Paint.Align.CENTER);
-  caption.setColor(TelemetryLayouts.SECONDARY);
+  caption.setColor(ThemePalette.current().onSurfaceVariant);
   caption.setTextSize(TypeScale.sp(chart.getResources(),TypeScale.LABEL));
   chart.setTag(CHART_TAG,new ChartPresentation(caption,profile,TypeScale.sp(chart.getResources(),TypeScale.CHART_LEGEND)));
  }

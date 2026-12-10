@@ -59,7 +59,7 @@ final class ChartCanvas extends Canvas {
    float baseline=(11+14*(legend%rows))*density;
    legendPaint.setColor(COLORS[legend]);
    target.drawRoundRect(left,baseline-7*density,left+7*density,baseline,2*density,2*density,legendPaint);
-   legendPaint.setColor(TelemetryLayouts.SECONDARY);
+   legendPaint.setColor(ThemePalette.current().onSurfaceVariant);
    target.drawText(value,left+11*density,baseline,legendPaint);
   }else{
    // The native horizontal tick labels sit against the bottom of its plot.

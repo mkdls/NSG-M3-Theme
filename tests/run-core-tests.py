@@ -25,3 +25,12 @@ with tempfile.TemporaryDirectory(prefix="nsg-popup-tests-") as output:
     sources += [root / "app/src/main/java/com/nsgm3/PopupMotion.java", root / "tests/PopupSafetyTest.java"]
     subprocess.run([java_tool("javac"), "-encoding", "UTF-8", "-d", output, *map(str, sources)], check=True)
     subprocess.run([java_tool("java"), "-cp", output, "com.nsgm3.PopupSafetyTest"], check=True)
+
+with tempfile.TemporaryDirectory(prefix="nsg-palette-tests-") as output:
+    sources = list((root / "tests/palette-stubs").rglob("*.java"))
+    sources += [root / "app/src/main/java/com/nsgm3" / (name + ".java") for name in ["PaletteSpec", "ThemePalette"]]
+    sources += [root / "tests/PaletteSpecTest.java", root / "tests/ThemePaletteLifecycleTest.java"]
+    subprocess.run([java_tool("javac"), "-encoding", "UTF-8", "-d", output, *map(str, sources)], check=True)
+    subprocess.run([java_tool("java"), "-cp", output, "com.nsgm3.PaletteSpecTest"], check=True)
+    for mode in ["DEFAULT", "GREEN", "SYSTEM_DYNAMIC", "API29", "MISSING"]:
+        subprocess.run([java_tool("java"), "-cp", output, "com.nsgm3.ThemePaletteLifecycleTest", mode], check=True)

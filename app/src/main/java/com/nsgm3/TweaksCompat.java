@@ -55,9 +55,9 @@ final class TweaksCompat {
    TelemetryLayouts.typography(text,i==0?TypeScale.SMALL_LABEL:header?TypeScale.LABEL:
       SignalRenderer.isProgressView(text)?TypeScale.SIGNAL_VALUE:TypeScale.VALUE,
       color,Gravity.CENTER_HORIZONTAL,header);
-   if(header)role(text,TelemetryLayouts.SECONDARY);
+   if(header)role(text,ThemePalette.current().onSurfaceVariant);
    else if(i==1&&!lte)role(text,0xffc7a6e8);
-   else if((lte&&i==2)||(!lte&&count==8&&i==3))role(text,TelemetryLayouts.TEXT);
+   else if((lte&&i==2)||(!lte&&count==8&&i==3))role(text,ThemePalette.current().onSurface);
    if(i==0&&!header){
     text.setAutoSizeTextTypeUniformWithConfiguration(8,TypeScale.SMALL_LABEL,1,android.util.TypedValue.COMPLEX_UNIT_SP);
     text.setEllipsize(null);
@@ -105,7 +105,7 @@ final class TweaksCompat {
     text.setTextSize(i==0?TypeScale.METRICS_VALUE:TypeScale.LABEL);
     text.setTag(TelemetryLayouts.TEXT_TAG,Boolean.TRUE);
     // Aa's yellow case-sensitive state remains owned by Tweaks.
-    if(i!=2)role(text,i==1?TelemetryLayouts.SECONDARY:TelemetryLayouts.TEXT);
+    if(i!=2)role(text,i==1?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface);
    }
    group.setTag(CHILD_STYLE,Boolean.TRUE);
   }
@@ -117,7 +117,7 @@ final class TweaksCompat {
     ThemeFonts.apply(button,true);button.setTextSize(TypeScale.BUTTON);button.setFontFeatureSettings("tnum");
     button.setTextColor(new android.content.res.ColorStateList(
       new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},
-      new int[]{TelemetryLayouts.SECONDARY,TelemetryLayouts.PRIMARY}));
+      new int[]{ThemePalette.current().onSurfaceVariant,ThemePalette.current().primary}));
     button.setTag(TelemetryLayouts.TEXT_TAG,Boolean.TRUE);
    }
    group.setTag(CHILD_STYLE,Boolean.TRUE);

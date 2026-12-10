@@ -27,7 +27,7 @@ final class CellTableLayout {
   root.setPaddingRelative(dp(root,12),dp(root,8),dp(root,12),dp(root,9));
   root.setElevation(0);
   root.setTag(SECTION_TAG,Boolean.TRUE);
-  TelemetryLayouts.typography((TextView)title,TypeScale.CARD_TITLE,TelemetryLayouts.PRIMARY,Gravity.START,true);
+  TelemetryLayouts.typography((TextView)title,TypeScale.CARD_TITLE,ThemePalette.current().primary,Gravity.START,true);
   TitleIcon.attach((TextView)title,root.findViewById(LIST_1)!=null?TitleIcon.Kind.RADIO:TitleIcon.Kind.LEVELS);
   title.setBackground(null);
   title.getLayoutParams().height=dp(title,26);
@@ -43,7 +43,7 @@ final class CellTableLayout {
   table.setTag(SECTION_TAG,Boolean.TRUE);
   table.setBackground(null);
   table.setPadding(0,0,0,0);
-  table.setDivider(new ColorDrawable(0x662e2d38));
+  table.setDivider(new ColorDrawable(ThemePalette.color(0x662e2d38)));
   table.setDividerHeight(dp(table,1));
   table.setHeaderDividersEnabled(true);
   table.setFooterDividersEnabled(false);
@@ -100,7 +100,7 @@ final class CellTableLayout {
    text.setPadding(0,0,0,0);
    TelemetryLayouts.typography(text,header||i==0?TypeScale.LABEL:
       SignalRenderer.isProgressView(text)?TypeScale.SIGNAL_VALUE:TypeScale.VALUE,
-      header?TelemetryLayouts.SECONDARY:i==0?TelemetryLayouts.PRIMARY:TelemetryLayouts.TEXT,
+      header?ThemePalette.current().onSurfaceVariant:i==0?ThemePalette.current().primary:ThemePalette.current().onSurface,
       Gravity.CENTER_HORIZONTAL,i==0||header);
    text.setMinHeight(Math.max(dp(view,header?25:23),TypeScale.linePixels(text)+dp(view,2)));
    if(!header&&i>=(nr?3:4))SignalRenderer.usePill(text);
@@ -119,7 +119,7 @@ final class CellTableLayout {
      params.height=ViewGroup.LayoutParams.WRAP_CONTENT;
      text.setLayoutParams(params);
      text.setPadding(0,0,0,0);
-     TelemetryLayouts.typography(text,TypeScale.ARFCN,nr?0xffc7a6e8:TelemetryLayouts.SECONDARY,Gravity.CENTER_HORIZONTAL,false);
+     TelemetryLayouts.typography(text,TypeScale.ARFCN,nr?0xffc7a6e8:ThemePalette.current().onSurfaceVariant,Gravity.CENTER_HORIZONTAL,false);
      text.setMinHeight(TypeScale.linePixels(text));
     }
    }

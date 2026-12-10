@@ -4,11 +4,14 @@ import android.content.Context;
 import java.lang.reflect.*;
 final class ThemeSettings {
  static void inject(Object fragment,ClassLoader loader)throws ReflectiveOperationException{
+  injectItem(fragment,loader,false);injectItem(fragment,loader,true);
+ }
+ private static void injectItem(Object fragment,ClassLoader loader,boolean scheme)throws ReflectiveOperationException{
   Object manager=HostProfile.type(loader,"if0").getField("X").get(fragment);Object screen=null;
   Class<?> screenType=HostProfile.type(loader,"androidx.preference.PreferenceScreen"),pref=HostProfile.type(loader,"androidx.preference.Preference");
   for(Class<?> type=manager.getClass();type!=null;type=type.getSuperclass())for(Field f:type.getDeclaredFields())if(f.getType()==screenType){f.setAccessible(true);screen=f.get(manager);}
   if(screen==null)return;
-  String key="nsg_m3_metrics_colors";
+  String key=scheme?"nsg_m3_color_scheme":"nsg_m3_metrics_colors";
   Object existing=fragment.getClass().getMethod("e0",String.class).invoke(fragment,key);
   if(existing!=null)return;
   Context context=(Context)fragment.getClass().getMethod("o").invoke(fragment);
@@ -23,13 +26,22 @@ final class ThemeSettings {
   Field field=pref.getDeclaredField("l");field.setAccessible(true);field.set(item,key);
   String language=context.getResources().getConfiguration().getLocales().get(0).getLanguage();
   String title=language.equals("zh")?"Data Metrics 配色":language.equals("ja")?"Data Metrics の配色":"Data Metrics colors";
+  if(scheme)title=language.equals("zh")?"主題配色":"Theme / Color scheme";
+  final String dialogTitle=title;
   pref.getField("h").set(item,title);
-  pref.getField("i").set(item,"Default / Match Cell Colors · NSG M3 Theme");
+  pref.getField("i").set(item,scheme?PaletteSpec.NAMES[PaletteSpec.parse(MetricsColors.preferences(context).getString(ThemePalette.KEY,"DEFAULT")).ordinal()]+" · "+(language.equals("zh")?"重新啟動 NSG 後生效":"Restart NSG to apply"):"Default / Match Cell Colors · NSG M3 Theme");
   Class<?> click=HostProfile.type(loader,"bf0");
   pref.getField("f").set(item,Proxy.newProxyInstance(loader,new Class<?>[]{click},(proxy,m,args)->{
    if(m.getName().equals(HostProfile.pick("d","c"))){
+    if(scheme){
+     int selected=PaletteSpec.parse(MetricsColors.preferences(context).getString(ThemePalette.KEY,"DEFAULT")).ordinal();
+     new AlertDialog.Builder(context).setTitle(dialogTitle).setSingleChoiceItems(PaletteSpec.NAMES,selected,(dialog,which)->{
+      MetricsColors.preferences(context).edit().putString(ThemePalette.KEY,PaletteSpec.Scheme.values()[which].name()).apply();
+      dialog.dismiss();android.widget.Toast.makeText(context,language.equals("zh")?"重新啟動 NSG 以套用配色":"Restart NSG to apply the colour scheme",android.widget.Toast.LENGTH_LONG).show();
+     }).setNegativeButton(android.R.string.cancel,null).show();return null;
+    }
     boolean enabled=MetricsColors.preferences(context).getBoolean(MetricsColors.KEY,false);
-    new AlertDialog.Builder(context).setTitle(title).setSingleChoiceItems(new String[]{"Default","Match Cell Colors"},enabled?1:0,(dialog,which)->{MetricsColors.preferences(context).edit().putBoolean(MetricsColors.KEY,which==1).apply();dialog.dismiss();}).setNegativeButton(android.R.string.cancel,null).show();return null;
+    new AlertDialog.Builder(context).setTitle(dialogTitle).setSingleChoiceItems(new String[]{"Default","Match Cell Colors"},enabled?1:0,(dialog,which)->{MetricsColors.preferences(context).edit().putBoolean(MetricsColors.KEY,which==1).apply();dialog.dismiss();}).setNegativeButton(android.R.string.cancel,null).show();return null;
    }
    if(m.getName().equals("hashCode"))return System.identityHashCode(proxy);
    if(m.getName().equals("equals"))return proxy==args[0];return "M3 metrics color preference";

@@ -1,0 +1,1 @@
+package com.nsgm3;class MetricsColors {static String selection="DEFAULT";static Pref preferences(android.content.Context c){return new Pref();}static class Pref{String getString(String k,String d){return selection;}}}

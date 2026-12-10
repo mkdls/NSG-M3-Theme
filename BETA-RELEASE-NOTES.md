@@ -1,14 +1,17 @@
-**Build 51 · December 9, 2026**
+**Build 52**
 
-Support for NSG 4.8.17, with refinements to animations, compatibility and stability.
+Six colour schemes for NSG, with the same Material 3 Expressive layout and controls.
 
 ### What's New
 
-- Added NSG 4.8.17 support.
-- Fixed the transition when returning from Settings.
-- Improved animation handling and resource cleanup.
-- Improved hook reliability and compatibility checks.
-- Strengthened dependency integrity.
+- Added six selectable color schemes: Default, Green, AMOLED Black, Ocean Blue, Amber and System Dynamic.
+- Added AMOLED Black theme.
+- Added Android Material You dynamic colors on Android 12+, with Default fallback when unavailable.
+- Preserved native signal and chart colors.
+- Improved palette consistency across different screen configurations.
+- Improved visual compatibility with CC Repair and NSG Tweaks.
+
+Choose a scheme in **Settings → Display → Theme / Color scheme**, then restart NSG.
 
 ### Compatibility
 
@@ -17,27 +20,32 @@ Support for NSG 4.8.17, with refinements to animations, compatibility and stabil
 - **Optional modules:** Basic coexistence tested with NSG Tweaks v12.1 and NSG CC Repair.
 
 > [!IMPORTANT]
-> Other Xposed frameworks have not been verified and may experience compatibility issues or fail to load the module.
+> Other Xposed frameworks have not been verified and may have compatibility issues or fail to load the module.
 
-For older NSG versions, use the corresponding [previous release](https://github.com/mkdls/NSG-M3-Theme/releases).
+### Known Limitations
 
-See the [README](https://github.com/mkdls/NSG-M3-Theme) for installation instructions.
+- Restart NSG after changing the theme or Android system colors.
+- Native NSG 4.8.17 may lose Replay data after display configuration changes. Reload the same log to continue.
+- Long-term stability and compatibility with other devices have not been fully verified.
 
-This is a beta release. Long-term stability and some foldable display scenarios remain unverified.
+This remains a public Beta. See the [README](https://github.com/mkdls/NSG-M3-Theme) for installation and the [Gallery](https://github.com/mkdls/NSG-M3-Theme/blob/main/GALLERY.md) for the six color schemes.
 
 ---
 
 ## 繁體中文
 
-本次更新適配 NSG 4.8.17，並改善動畫效果、相容性及穩定性。
+新增六種 NSG 主題配色，保留原有 Material 3 Expressive 排版及控制元件。
 
 ### 更新內容
 
-- 新增 NSG 4.8.17 支援。
-- 修復從設定返回主畫面時的動畫異常。
-- 改善動畫處理及資源清理。
-- 改善 Hook 穩定性及相容性檢查。
-- 強化依賴完整性驗證。
+- 新增六種可選配色：Default、Green、AMOLED Black、Ocean Blue、Amber 及 System Dynamic。
+- 新增 AMOLED Black 純黑主題。
+- 新增 Android 12 或以上的 Material You 動態配色；不支援時回退至 Default。
+- 保留原生訊號及圖表配色。
+- 改善不同螢幕配置下的配色一致性。
+- 改善與 CC Repair 及 NSG Tweaks 的視覺相容性。
+
+在 **Settings → Display → Theme / Color scheme** 選擇配色後，請重新啟動 NSG。
 
 ### 相容性
 
@@ -48,21 +56,25 @@ This is a beta release. Long-term stability and some foldable display scenarios 
 > [!IMPORTANT]
 > 其他 Xposed 框架尚未經過驗證，可能存在相容性問題或無法載入模組。
 
-舊版 NSG 使用者請使用對應的[歷史版本](https://github.com/mkdls/NSG-M3-Theme/releases)。
+### 已知限制
 
-安裝方式請參閱[繁體中文 README](https://github.com/mkdls/NSG-M3-Theme/blob/main/README.zh-TW.md)。
+- 更換主題或 Android 系統配色後，需要重新啟動 NSG。
+- 原生 NSG 4.8.17 在顯示配置切換後可能失去 Replay 資料，重新載入相同 Log 即可繼續。
+- 長時間穩定性及其他裝置相容性尚未全面驗證。
 
-本版本仍處於 Beta 階段，長時間穩定性及部分摺疊屏場景尚未完整驗證。
+本版本仍為公開 Beta。安裝方式請參閱[繁體中文 README](https://github.com/mkdls/NSG-M3-Theme/blob/main/README.zh-TW.md)，六種配色請參閱[實機展示](https://github.com/mkdls/NSG-M3-Theme/blob/main/GALLERY.md)。
 
 ---
 
 ### APK Verification
 
+`NSG-M3-Theme-2.0.0-beta.3.apk`
+
 **SHA-256**
-```
-7465023fd4d8a9466166ed57622022375e0ef8e57cf34cb6a144c55190fff907
+```text
+e5251a6b73cac3faf3e00f29a363d0ed1195966f9592978d113091768aa2887f
 ```
 
-[Build source](https://github.com/mkdls/NSG-M3-Theme/tree/73459ec8b75b0e1b7c59d530384646bc53d3e346) · [Full changelog](https://github.com/mkdls/NSG-M3-Theme/compare/v2.0.0-beta.1...v2.0.0-beta.2)
+[Build source](https://github.com/mkdls/NSG-M3-Theme/tree/14f66e8543f34562def11578db3ccba452afaa9f)
 
 NSG-M3-Theme is an unofficial, UI-only project. Original code and artwork are licensed under MIT. Third-party materials retain their respective licences.

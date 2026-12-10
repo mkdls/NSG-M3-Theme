@@ -16,9 +16,13 @@
 
 NSG-M3-Theme 是非官方 Xposed 模組，以精緻的深色介面、緊湊的網絡數據排版、重新設計的控制元件及一致的視覺風格，保留 NSG 原有功能。
 
-**目前版本：2.0.0-beta.2 · build51。** 現已開放公開 Beta 測試。
+**2.0.0-beta.3 · build52** — 公開 Beta。
 
 ## 實機展示
+
+![Pixel 9 Pro Fold 外屏六種主題配色](docs/screenshots/palettes-build52-outer.png)
+
+Default · Green · AMOLED Black · Ocean Blue · Amber · System Dynamic。使用 build52 palettes rc2、NSG 4.8.17 及相同錄製場景擷取。[內屏對照及更多實機截圖 →](GALLERY.md)
 
 ![NSG-M3-Theme build50：NR-SA Cell Table、EN-DC Data Metrics、Settings 及 Customize Ranges](docs/screenshots/showcase.png)
 
@@ -30,11 +34,16 @@ Pixel 9 Pro Fold 外屏 · NSG 4.8.15 · Theme build50。由左至右為 Replay 
 
 ## 主要功能
 
+- **六種主題配色**：Default、Green、AMOLED Black、Ocean Blue、Amber 及 System Dynamic。
+- **System Dynamic**：使用 Android 12 或以上的 Material You 動態配色；不支援或無法讀取時安全回退至 Default，無需桌布讀取權限。
+
 - **Expressive 深色設計**：分層背景、分段式設定清單及柔和底色圖示。
 - **緊湊的網絡數據排版**：保留原生訊號配色及 Customize Ranges 操作方式。
 - **精修控制元件**：開關、外框式輸入框、按鈕、對話框及彈出式選單。
 - **一致的動態效果**：設定頁面水平側滑，轉場遵循系統動畫設定。
 - **Data Metrics 配色選項**：可在 Settings → Display 選擇 **Default** 或 **Match Cell Colors**。
+
+在 **Settings → Display → Theme / Color scheme** 選擇配色後，請**重新啟動 NSG**。使用 System Dynamic 時，更改 Android 系統配色後亦需重新啟動 NSG。原有 **Default／Match Cell Colors** 設定仍可獨立使用。
 
 ## 系統需求
 
@@ -66,7 +75,7 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 | Vector | 2.2 | 已測試 · 推薦 |
 | 其他 API 102 框架 | — | 尚未驗證 |
 | NSG Tweaks | v12.1 | 已完成基本共存測試 |
-| NSG CC Repair | 1.1.19 rc3 | 已完成基本共存測試 |
+| NSG CC Repair | 1.1.19 | 已完成開發版本的基本共存測試 |
 
 目前已於 Pixel 9 Pro Fold 進行實機測試，但不保證所有裝置、框架及第三方模組均完全相容。
 
@@ -74,6 +83,9 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 
 
 ## 已知限制
+
+- 更換主題或 Android 系統配色後，需要重新啟動 NSG。
+- 原生 NSG 4.8.17 在顯示配置切換後可能失去 Replay 資料，重新載入相同 Log 即可繼續。
 
 - 部分裝置的介面排版、摺疊屏切換及無障礙操作仍需進一步測試。
 - 長時間穩定性及記憶體使用情況尚未完整驗證。

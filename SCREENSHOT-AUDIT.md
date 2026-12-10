@@ -39,3 +39,10 @@ Privacy PASS means the listed selected pixels and metadata were reviewed; it is 
 ## Attribution and licence boundary
 
 Original Theme code: MIT. Third-party resources: their own licences in THIRD_PARTY_NOTICES.md and licenses/. Host UI captured in screenshots: rights retained by its respective owners; not offered as MIT assets. No NSG APK, raw logs, CC Repair source or other modules are included. See [rights/contact procedure](RIGHTS-AND-CONTACT.md).
+
+
+## Build52 palette comparison addendum — 2026-12-10
+
+Two real-device comparison sheets were selected from the accepted palettes rc2 captures; hashes and dimensions are recorded in [the palette manifest](docs/PALETTE-SCREENSHOT-MANIFEST.json). Both sheets were visually reviewed for publication preparation: Service IDs are masked, status areas cropped, no account/device serial/private filesystem path is visible, and no EXIF/text metadata is included. The images contain recorded network values and no field logs or proprietary standalone image resources. Raw captures and test evidence remain private.
+
+Use is limited to showing the Theme colour schemes with explicit host ownership and companion-module attribution. Existing unresolved contractual/display-rights qualifications remain applicable; this preparation does not claim a new permission grant or legal clearance. The build50 assessments and Before/After evidence above remain historical and are not relabelled as build52.

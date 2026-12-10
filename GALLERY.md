@@ -1,4 +1,34 @@
-# Gallery — build50 real device captures / 實機展示
+# Gallery / 實機展示
+
+[English README](README.md) · [繁體中文 README](README.zh-TW.md)
+
+## Six colour schemes — build52 / 六種配色
+
+Default · Green · AMOLED Black · Ocean Blue · Amber · System Dynamic.
+
+Real Pixel 9 Pro Fold captures from the accepted **build52 palettes rc2**, on **NSG 4.8.17 (4081730)**. Each comparison uses the same NR-DC Replay, **16:58:21.389**, and SA Data Metrics page. The final Beta 3 APK retains this implementation; only its version name changed.
+
+使用已驗收的 **build52 palettes rc2**、Pixel 9 Pro Fold 及 **NSG 4.8.17（4081730）** 擷取。各配色均為同一 NR-DC Replay、**16:58:21.389** 及 SA Data Metrics 頁面。正式 Beta 3 APK 保留相同實作，僅更改版本名稱。
+
+### Outer display / 外屏
+
+![Six colour schemes — outer display](docs/screenshots/palettes-build52-outer.png)
+
+### Inner display / 內屏
+
+![Six colour schemes — inner display](docs/screenshots/palettes-build52-inner.png)
+
+The outer display was selected using a temporary device-state simulation. Screenshots were cropped, resized and composed with labels; Service IDs were masked. Network values were not altered. System Dynamic reflects the system colours selected at capture time.
+
+外屏透過臨時裝置狀態模擬切換。實機截圖僅經裁切、縮放、並排整理、加上標籤及遮蔽 Service ID，沒有修改網絡數值。System Dynamic 展示擷取時的系統配色。
+
+**NSG Tweaks v12.1 and a CC Repair 1.1.19 development build were also enabled.** Carrier repair and third-party additions belong to those separate modules. Recorded rows, unknown fields and dimmed historical rows are preserved; they do not establish that every carrier is currently active. Network Signal Guru belongs to its original rights holders; these captures are not MIT-licensed host artwork.
+
+**擷取時亦啟用了 NSG Tweaks v12.1 及 CC Repair 1.1.19 開發版本。** 載波修復及其他模組新增功能並不屬於 Theme。錄製資料、未知欄位及較暗的歷史載波列均保留原貌，不代表每列均為當前活躍載波。Network Signal Guru 的權利歸原權利人所有，截圖中的宿主介面不屬於 MIT 授權的原創資源。
+
+---
+
+# Historical gallery — build50 / 歷史實機展示
 
 [English README](README.md) · [繁體中文 README](README.zh-TW.md) · [Screenshot audit / 截圖審查](SCREENSHOT-AUDIT.md)
 
@@ -10,7 +40,7 @@
 
 **前後對照僅停用／啟用 Theme，其餘模組不變。** SA Cell Table 使用相同 Log、終點回放時刻 **18:43:40.649**、解析度、DPI 及字體縮放。設定頁面保留原有設定與 Ranges 值；不是登入、購買、改網絡或清除資料測試。SA、NRDC、EN-DC 圖片均為 Replay，並非本輪實網驗收。
 
-## Featured / 首頁精選
+## Historical showcase / 歷史展示
 
 ![NR-SA Cell Table; EN-DC Data Metrics; Settings; Customize Ranges](docs/screenshots/showcase.png)
 

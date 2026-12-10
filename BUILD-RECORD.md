@@ -69,3 +69,13 @@ The signed rc2 remains the rollback baseline. The next signed candidate retains 
 ## Beta 2 publication — 2026-12-09
 
 Published binary inputs remain source commit `73459ec8b75b0e1b7c59d530384646bc53d3e346`; subsequent publication changes are documentation-only. The saved source archive was compared byte-for-byte to that commit. The unchanged signed rc3 APK is released as `NSG-M3-Theme-2.0.0-beta.2.apk`, SHA-256 `7465023fd4d8a9466166ed57622022375e0ef8e57cf34cb6a144c55190fff907`; DEX SHA-256 `52fdf3dde6c7e5c1306cd4082472c73102b2e19480ca06b938222ed0904d1ec1`. APK v3 signature verifies with the existing RSA-3072 release signer. No rebuild or repeat full audit was performed for publication. Limited rc3 Settings-return and Replay coexistence checks do not establish full regression, long-term stability or leak-free operation.
+
+
+## Beta 3 / build52 publication preparation — 2026-12-10
+
+- Version: `2.0.0-beta.3`, versionCode `52`. Accepted implementation: palettes rc2, commit `42fd30e73d14db6c5fff17b6fbbdbfe49baee013`. Build source: `14f66e8543f34562def11578db3ccba452afaa9f`. The only build-input change is the formal version name; no Java or resource implementation changes. Subsequent publication-document commits do not change this APK.
+- Necessary release rebuild: JDK 21.0.13.1+2, existing Gradle cache, offline `:app:assembleRelease`, strict dependency verification; successful. No fresh-cache, double-JDK, long-run or full audit rerun is claimed.
+- Signed APK: `NSG-M3-Theme-2.0.0-beta.3.apk`; SHA-256 `e5251a6b73cac3faf3e00f29a363d0ed1195966f9592978d113091768aa2887f`. Release signer SHA-256 `1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429` matches the accepted rc2 identity. Signature verification and version checks passed.
+- Compared with signed rc2: DEX and every other ZIP entry payload are identical; only `AndroidManifest.xml` differs. Signed/unsigned payloads also match. This is content correspondence, not a claim of full APK reproducibility.
+- Upgrade installation and installed-file SHA-256 verification passed on Pixel 9 Pro Fold / NSG 4.8.17. NSG process and Activity started with no fatal exception in the bounded process log. Foreground visual launch confirmation is pending device unlock; the initial screen dump was the lockscreen and is not an application failure. Original module preferences/system palette remain unchanged, no device-state override remains.
+- Existing rc2 six-colour acceptance is retained without repeating it. Native Replay configuration loss, restart-to-apply colours, unverified long-term/all-device coverage and the deferred ah0/kf0 path remain documented. No push, tag or GitHub Release has been created. Historical APKs and releases are preserved.

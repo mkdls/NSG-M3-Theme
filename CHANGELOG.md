@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0-beta.3 — build52
+
+- Add six selectable colour schemes: Default, Green, AMOLED Black, Ocean Blue, Amber and System Dynamic.
+- Add Android 12+ Material You dynamic colours with Default fallback. Restart NSG to apply colour changes.
+- Preserve native signal, Customize Ranges and chart colours.
+- Improve palette consistency across screen configurations and visual coexistence with CC Repair and NSG Tweaks.
+- Keep NSG 4.8.17 (4081730) as the supported host. Native Replay data may require reloading after display configuration changes.
+
 ## 2.0.0-beta.2 — 2026-12-09, build51
 
 - Validate Activity animation resources using the framework-supplied module identity, avoiding host package-visibility filtering while retaining scoped bridging and native fallback.

@@ -1,0 +1,26 @@
+{
+  "capture_date": "2026-12-10",
+  "theme": "build52 palettes rc2; same implementation as final Beta 3",
+  "host": "NSG 4.8.17 (4081730)",
+  "scene": "NR-DC Replay / 16:58:21.389 / SA Data Metrics",
+  "images": [
+    {
+      "file": "docs/screenshots/palettes-build52-inner.png",
+      "sha256": "0842cd9d6e83d80fbf57647e1a35921808b06c63cf2cab42eabec580e0f88be3",
+      "size": [
+        1500,
+        1062
+      ],
+      "processing": "Real rc2 ADB captures; crop/resize/composition/labels; Service ID masked; status area cropped; no network value edits"
+    },
+    {
+      "file": "docs/screenshots/palettes-build52-outer.png",
+      "sha256": "2aa1241052800c9c50e301f0145cd6bc1298866db2b1c59ef645418ac74ddb0e",
+      "size": [
+        1080,
+        1604
+      ],
+      "processing": "Real rc2 ADB captures; crop/resize/composition/labels; Service ID masked; status area cropped; no network value edits"
+    }
+  ]
+}

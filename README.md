@@ -16,9 +16,13 @@
 
 NSG-M3-Theme is an unofficial Xposed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
-**Current release: 2.0.0-beta.2 · build51.** Available for public Beta testing.
+**2.0.0-beta.3 · build52** — public Beta.
 
 ## Screenshots
+
+![Six colour schemes on the Pixel 9 Pro Fold outer display](docs/screenshots/palettes-build52-outer.png)
+
+Default · Green · AMOLED Black · Ocean Blue · Amber · System Dynamic. Captured with build52 palettes rc2 on NSG 4.8.17, using the same recorded scene. [Inner-display comparison and more screenshots →](GALLERY.md)
 
 ![NSG-M3-Theme build50: NR-SA Cell Table, EN-DC Data Metrics, Settings and Customize Ranges](docs/screenshots/showcase.png)
 
@@ -30,11 +34,16 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 
 ## Features
 
+- **Six colour schemes** — Default, Green, AMOLED Black, Ocean Blue, Amber and System Dynamic.
+- **System Dynamic** — Android 12+ Material You colours, with a safe fallback to Default when unavailable. No wallpaper permission is needed.
+
 - **Expressive dark design** — layered surfaces, segmented settings lists and tonal icons.
 - **Compact network data layouts** — preserve native signal colours and Customize Ranges behaviour.
 - **Refined controls** — switches, outlined text fields, buttons, dialogs and popup menus.
 - **Consistent motion** — horizontal Settings navigation and transitions that respect system animation settings.
 - **Data Metrics colour options** — choose **Default** or **Match Cell Colors** under Settings → Display.
+
+Choose a scheme under **Settings → Display → Theme / Color scheme**, then **restart NSG**. Restart NSG after changing Android system colours when using System Dynamic. The separate **Default / Match Cell Colors** setting remains available.
 
 ## Requirements
 
@@ -66,7 +75,7 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 | Vector | 2.2 | Tested · Recommended |
 | Other API 102 frameworks | — | Not verified |
 | NSG Tweaks | v12.1 | Basic coexistence tested |
-| NSG CC Repair | 1.1.19 rc3 | Basic coexistence tested |
+| NSG CC Repair | 1.1.19 | Basic coexistence tested with a development build |
 
 Tested on Pixel 9 Pro Fold, but full compatibility with all devices, frameworks and third-party modules is not guaranteed.
 
@@ -74,6 +83,9 @@ For older NSG versions, use the corresponding [previous release](https://github.
 
 
 ## Known limitations
+
+- Restart NSG after changing the colour scheme or Android system colours.
+- Native NSG 4.8.17 may lose Replay data after display configuration changes. Reload the same log to continue.
 
 - Interface layouts on some devices, fold transitions and accessibility still need further testing.
 - Long-term stability and memory usage have not been fully verified.

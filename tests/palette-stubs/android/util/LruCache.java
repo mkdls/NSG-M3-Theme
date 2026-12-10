@@ -1,0 +1,1 @@
+package android.util;import java.util.*;public class LruCache<K,V>{private final int max;private final LinkedHashMap<K,V> map=new LinkedHashMap<>();public LruCache(int max){this.max=max;}public V get(K key){return map.get(key);}public void put(K key,V value){map.put(key,value);if(map.size()>max)map.remove(map.keySet().iterator().next());}}

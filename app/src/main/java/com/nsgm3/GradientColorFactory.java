@@ -5,7 +5,7 @@ import android.util.LruCache;
 
 /** Preserves the native start color and shades only the end of each fill. */
 final class GradientColorFactory {
- private static final LruCache<Integer,Stops> CACHE=new LruCache<>(96);
+ private static final LruCache<Long,Stops> CACHE=new LruCache<>(96);
  static int track(){return ThemePalette.color(0xff25232e);}
  private static final float END_FACTOR=0.70f;
 
@@ -13,12 +13,13 @@ final class GradientColorFactory {
  private GradientColorFactory(){}
 
  static Stops from(int color){
-  Stops cached=CACHE.get(color);
+  long key=((long)color<<32)|(track()&0xffffffffL);
+  Stops cached=CACHE.get(key);
   if(cached!=null)return cached;
   int end=Color.argb(Color.alpha(color),Math.round(Color.red(color)*END_FACTOR),
      Math.round(Color.green(color)*END_FACTOR),Math.round(Color.blue(color)*END_FACTOR));
   Stops stops=new Stops(color,end,Color.luminance(composite(color,Color.alpha(color))));
-  CACHE.put(color,stops);
+  CACHE.put(key,stops);
   return stops;
  }
 

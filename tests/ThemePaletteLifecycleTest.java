@@ -24,7 +24,12 @@ public final class ThemePaletteLifecycleTest {
   Activity a=new Activity();a.app=app;app.callbacks.onActivityCreated(a,null);app.callbacks.onActivityResumed(a);
   check(a.recreations==0,"no redundant recreation");
   if(mode.equals("SYSTEM_DYNAMIC")){
-   Resources.COLORS.put("system_accent1_200",0xffb1d0b4);app.callbacks.onActivityResumed(a);
+   var oldStops=GradientColorFactory.from(0x8033aa55);
+   check(oldStops==GradientColorFactory.from(0x8033aa55),"same surface gradient cache hit");
+   Resources.COLORS.put("system_accent1_200",0xffb1d0b4);Resources.COLORS.put("system_neutral1_800",0xff252d27);app.callbacks.onActivityResumed(a);
+   var newStops=GradientColorFactory.from(0x8033aa55);
+   check(oldStops!=newStops,"gradient composite cache includes new surface");
+   check(oldStops.start==newStops.start&&oldStops.end==newStops.end,"signal gradient colours preserved");
    check(a.recreations==1,"changed system resources recreate once");
    check(ThemePalette.current().primary==0xffb1d0b4,"fresh resource values");
    app.callbacks.onActivityResumed(a);check(a.recreations==1,"stable palette no loop");

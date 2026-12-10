@@ -21,22 +21,17 @@ public final class ThemePaletteLifecycleTest {
   }
   int[] data={0xff4dd5ec,0xffffd166,0xff57a6cf,0xffc7a6e8,0xffffb4ab};
   for(int c:data)check(ThemePalette.color(c)==c,"semantic colour preserved");
-  Activity a=new Activity();a.app=app;app.callbacks.onActivityCreated(a,null);app.callbacks.onActivityResumed(a);
-  check(a.recreations==0,"no redundant recreation");
+  check(app.callbacks==null,"palette owns no Activity callbacks or recreation");
   if(mode.equals("SYSTEM_DYNAMIC")){
+   int original=ThemePalette.current().primary;
    var oldStops=GradientColorFactory.from(0x8033aa55);
-   check(oldStops==GradientColorFactory.from(0x8033aa55),"same surface gradient cache hit");
-   Resources.COLORS.put("system_accent1_200",0xffb1d0b4);Resources.COLORS.put("system_neutral1_800",0xff252d27);app.callbacks.onActivityResumed(a);
-   var newStops=GradientColorFactory.from(0x8033aa55);
-   check(oldStops!=newStops,"gradient composite cache includes new surface");
-   check(oldStops.start==newStops.start&&oldStops.end==newStops.end,"signal gradient colours preserved");
-   check(a.recreations==1,"changed system resources recreate once");
-   check(ThemePalette.current().primary==0xffb1d0b4,"fresh resource values");
-   app.callbacks.onActivityResumed(a);check(a.recreations==1,"stable palette no loop");
-   a.finishing=true;Resources.COLORS.put("system_accent1_200",0xffedc16e);app.callbacks.onActivityResumed(a);check(a.recreations==1,"finishing activity protected");
+   Resources.COLORS.put("system_accent1_200",0xffb1d0b4);
+   Resources.COLORS.put("system_neutral1_800",0xff252d27);
+   ThemePalette.initialize(app);
+   check(ThemePalette.current().primary==original,"system change deferred until process restart");
+   check(ThemePalette.revision()==first,"no mid-session revision or mixed resources");
+   check(oldStops==GradientColorFactory.from(0x8033aa55),"session gradient cache remains stable");
   }
-  app.callbacks.onActivityDestroyed(a);
-  var f=ThemePalette.class.getDeclaredField("activities");f.setAccessible(true);check(((java.util.Map<?,?>)f.get(null)).isEmpty(),"destroy cleanup");
   System.out.println("PASS: palette lifecycle "+mode);
  }
 }

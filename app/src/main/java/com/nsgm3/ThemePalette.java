@@ -1,19 +1,15 @@
 package com.nsgm3;
-import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Build;
-import android.os.Bundle;
-import java.util.WeakHashMap;
-/** Application-scoped selection; system resources are re-read on resume (no wallpaper access). */
+/** Process-scoped selection and system colours; restart NSG to apply changes safely. */
 final class ThemePalette {
  static final String KEY="color_scheme";
  private static volatile PaletteSpec.Colors current=PaletteSpec.DEFAULT;
  private static PaletteSpec.Scheme selected=PaletteSpec.Scheme.DEFAULT;
  private static boolean initialized;
  private static int revision;
- private static final WeakHashMap<Activity,Integer> activities=new WeakHashMap<>();
  private ThemePalette(){}
  static PaletteSpec.Colors current(){return current;}
  static int revision(){return revision;}
@@ -23,25 +19,9 @@ final class ThemePalette {
   try{selected=PaletteSpec.parse(MetricsColors.preferences(app).getString(KEY,"DEFAULT"));}
   catch(RuntimeException error){selected=PaletteSpec.Scheme.DEFAULT;android.util.Log.w("NSGM3","Palette preference unavailable; using Default",error);}
   current=resolve(app);revision++;initialized=true;
-  ((Application)app).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks(){
-   public void onActivityCreated(Activity a,Bundle state){activities.put(a,revision);}
-   public void onActivityStarted(Activity a){}
-   public void onActivityResumed(Activity a){
-    if(selected!=PaletteSpec.Scheme.SYSTEM_DYNAMIC)return;
-    PaletteSpec.Colors next=resolve(a);
-    if(!next.same(current)){current=next;revision++;}
-    Integer previous=activities.get(a);
-    if(previous==null){activities.put(a,revision);return;}
-    if(previous!=revision&&!a.isFinishing()&&!a.isDestroyed()){
-     activities.put(a,revision);
-     a.getWindow().getDecorView().post(()->{if(!a.isFinishing()&&!a.isDestroyed())try{a.recreate();}catch(RuntimeException error){android.util.Log.w("NSGM3","Palette recreation deferred until restart",error);}});
-    }
-   }
-   public void onActivityPaused(Activity a){}
-   public void onActivityStopped(Activity a){}
-   public void onActivitySaveInstanceState(Activity a,Bundle b){}
-   public void onActivityDestroyed(Activity a){activities.remove(a);}
-  });
+  // Resource overlay changes may already recreate the native Activity. A second
+  // recreation here loses Replay state and can duplicate host playback controls.
+  // Keep one immutable palette for this process; a normal restart reads fresh resources.
  }
  private static PaletteSpec.Colors resolve(Context context){
   if(selected!=PaletteSpec.Scheme.SYSTEM_DYNAMIC)return PaletteSpec.preset(selected);

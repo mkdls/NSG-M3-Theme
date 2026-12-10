@@ -194,13 +194,14 @@ public final class ThemeModule extends XposedModule {
     return result;
    });
    Class<?> adapter=HostProfile.type(loader,"lf0"),holder=HostProfile.type(loader,"sj0"),pref=HostProfile.type(loader,"androidx.preference.Preference");
-   Field item=holder.getField("a"),target=pref.getField("n"),intent=pref.getField("m");
+   Field item=holder.getField("a"),target=pref.getField("n"),intent=pref.getField("m"),items=adapter.getField("e");
+   Class<?> category=HostProfile.type(loader,"androidx.preference.PreferenceCategory");
    java.lang.reflect.Method get=adapter.getDeclaredMethod(HostProfile.pick("l","k"),int.class);
    plannedHook(adapter.getDeclaredMethod(HostProfile.pick("f","e"),holder,int.class)).intercept(chain->{
     Object result=chain.proceed();View row=(View)item.get(chain.getArg(0));
     if(supports(row.getContext())){
      Object preference=get.invoke(chain.getThisObject(),chain.getArg(1));
-     SecondarySurfaces.boundPreference(row,target.get(preference)!=null||intent.get(preference)!=null);
+     SecondarySurfaces.boundPreference(row,new PreferenceGroupBinding(chain.getThisObject(),preference,items,category,target.get(preference)!=null||intent.get(preference)!=null));
     }
     return result;
    });

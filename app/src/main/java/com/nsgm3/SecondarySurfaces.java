@@ -373,10 +373,34 @@ final class SecondarySurfaces {
    text.setBackground(interactive(p,text,0,Color.TRANSPARENT));
   }
  }
- static void boundPreference(View row,boolean navigation){
-  row.setTag(0x7e4d3390,navigation);row.setTag(ROW_TAG,null);
-  // Adapter has finished restoring the original colors/background; apply roles before measurement.
-  walk(row);if(row.getParent() instanceof ViewGroup)preferenceRows((ViewGroup)row.getParent(),palette(row));
+ private static final int BINDING_TAG=0x7e4d3392,ATTACH_TAG=0x7e4d3393,UPDATE_TAG=0x7e4d3394;
+ static void boundPreference(View row,PreferenceGroupBinding binding){
+  row.setTag(BINDING_TAG,binding);row.setTag(ROW_TAG,null);
+  if(row.getTag(ATTACH_TAG)==null){
+   View.OnAttachStateChangeListener listener=new View.OnAttachStateChangeListener(){
+    @Override public void onViewAttachedToWindow(View v){schedulePreferences(v);}
+    @Override public void onViewDetachedFromWindow(View v){/* No row callback or strong owner to retain. */}
+   };
+   row.setTag(ATTACH_TAG,listener);row.addOnAttachStateChangeListener(listener);
+  }
+  // Binding may run before RecyclerView attaches this row. The attach callback
+  // completes grouping using the adapter's full flattened visible model.
+  walk(row);schedulePreferences(row);
+ }
+ private static void schedulePreferences(View row){
+  if(!(row.getParent() instanceof ViewGroup))return;
+  ViewGroup parent=(ViewGroup)row.getParent();
+  PreferenceUpdate update=(PreferenceUpdate)parent.getTag(UPDATE_TAG);
+  if(update==null){update=new PreferenceUpdate(parent);parent.setTag(UPDATE_TAG,update);parent.addOnAttachStateChangeListener(update);}
+  update.schedule();
+ }
+ private static final class PreferenceUpdate implements Runnable,View.OnAttachStateChangeListener {
+  private final java.lang.ref.WeakReference<ViewGroup> owner;private boolean pending;
+  PreferenceUpdate(ViewGroup parent){owner=new java.lang.ref.WeakReference<>(parent);}
+  void schedule(){ViewGroup parent=owner.get();if(parent!=null&&parent.isAttachedToWindow()&&!pending){pending=true;parent.postOnAnimation(this);}}
+  @Override public void run(){pending=false;ViewGroup parent=owner.get();if(parent!=null&&parent.isAttachedToWindow())preferenceRows(parent,palette(parent));}
+  @Override public void onViewAttachedToWindow(View view){schedule();}
+  @Override public void onViewDetachedFromWindow(View view){view.removeCallbacks(this);pending=false;}
  }
  static void preferencePage(View root,ViewGroup container){
   // Settings' wrap-content FrameLayout shrank to the incoming list while the
@@ -398,13 +422,18 @@ final class SecondarySurfaces {
  private static void preferenceRows(ViewGroup list,Palette p){
   for(int i=0;i<list.getChildCount();i++){
    View row=list.getChildAt(i);if(!preferenceRow(row))continue;
-   boolean heading=preferenceHeading(row);
-   boolean top=i==0||!preferenceRow(list.getChildAt(i-1))||preferenceHeading(list.getChildAt(i-1));
-   boolean bottom=i+1==list.getChildCount()||!preferenceRow(list.getChildAt(i+1))||preferenceHeading(list.getChildAt(i+1));
+   Object metadata=row.getTag(BINDING_TAG);
+   int edge=metadata instanceof PreferenceGroupBinding?((PreferenceGroupBinding)metadata).role():0;
+   boolean known=(edge&PreferenceGroupBinding.KNOWN)!=0;
+   boolean heading=known?(edge&PreferenceGroupBinding.HEADING)!=0:preferenceHeading(row);
+   // Unknown rows get neutral inner corners; viewport edges are not group edges.
+   boolean top=known&&(edge&PreferenceGroupBinding.TOP)!=0;
+   boolean bottom=known&&(edge&PreferenceGroupBinding.BOTTOM)!=0;
+   boolean navigation=known&&(edge&PreferenceGroupBinding.NAVIGATION)!=0;
    TextView title=(TextView)row.findViewById(android.R.id.title);
    // Long native/Tweaks preference names wrap with their original row measurement.
    if(title.getMaxLines()==1||title.getEllipsize()!=null){title.setSingleLine(false);title.setMaxLines(Integer.MAX_VALUE);title.setEllipsize(null);}
-   int role=heading?1:2+(top?2:0)+(bottom?4:0),marker=31*(31*System.identityHashCode(p)+role)+title.getText().toString().hashCode();
+   int role=heading?1:2+(top?2:0)+(bottom?4:0)+(navigation?8:0)+(hasToggle(row)?16:0)+(nativeIcon(row)?32:0),marker=31*(31*System.identityHashCode(p)+role)+title.getText().toString().hashCode();
    if(Integer.valueOf(marker).equals(row.getTag(ROW_TAG))&&row.getBackground()==row.getTag(0x7e4d3389))continue;
    row.setTag(ROW_TAG,marker);
    if(heading){row.setBackgroundColor(p.background);continue;}
@@ -415,7 +444,7 @@ final class SecondarySurfaces {
    boolean controls=hasToggle(row);
    String symbol=MaterialSymbols.preference(title.getText().toString());
    android.graphics.drawable.Drawable icon=nativeIcon(row)?null:MaterialSymbols.icon(row,symbol,new ColorStateList(new int[][]{{-android.R.attr.state_enabled},{}},new int[]{p.disabled,p.primary}),22);
-   android.graphics.drawable.Drawable arrow=Boolean.TRUE.equals(row.getTag(0x7e4d3390))&&!controls?MaterialSymbols.icon(row,"chevron_right",p.secondaryLabels,20):null;
+   android.graphics.drawable.Drawable arrow=navigation&&!controls?MaterialSymbols.icon(row,"chevron_right",p.secondaryLabels,20):null;
    android.graphics.drawable.Drawable inset=new android.graphics.drawable.InsetDrawable(group,0,dp(row,1),0,dp(row,1));
    PreferenceSurface surface=new PreferenceSurface(row,inset,icon,arrow,false,p.outline,p.selected);
    row.setBackground(new RippleDrawable(ColorStateList.valueOf(p.pressed),surface,null));row.setTag(0x7e4d3389,row.getBackground());
@@ -423,7 +452,8 @@ final class SecondarySurfaces {
    int[] padding=(int[])row.getTag(0x7e4d3386);
    row.setPaddingRelative(padding[0]+(icon!=null?dp(row,40):0),row.getPaddingTop(),padding[1]+(arrow!=null?dp(row,20):0),row.getPaddingBottom());
    ViewGroup.LayoutParams raw=row.getLayoutParams();
-   if(raw instanceof ViewGroup.MarginLayoutParams){ViewGroup.MarginLayoutParams lp=(ViewGroup.MarginLayoutParams)raw;lp.setMarginStart(dp(row,12));lp.setMarginEnd(dp(row,12));lp.topMargin=0;lp.bottomMargin=0;row.setLayoutParams(lp);}
+   if(raw instanceof ViewGroup.MarginLayoutParams){ViewGroup.MarginLayoutParams lp=(ViewGroup.MarginLayoutParams)raw;int margin=dp(row,12);
+    if(lp.getMarginStart()!=margin||lp.getMarginEnd()!=margin||lp.topMargin!=0||lp.bottomMargin!=0){lp.setMarginStart(margin);lp.setMarginEnd(margin);lp.topMargin=0;lp.bottomMargin=0;row.setLayoutParams(lp);}}
   }
  }
  /** Native brand icons own their slot; the Theme never tints or duplicates them. */

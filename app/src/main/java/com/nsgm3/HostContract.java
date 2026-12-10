@@ -28,6 +28,8 @@ final class HostContract {
   field(l,"sj0","a",View.class);field(l,"androidx.preference.Preference","n",String.class);
   field(l,"androidx.preference.Preference","m",android.content.Intent.class);
   Class<?> adapter=HostProfile.type(l,"lf0"),pref=HostProfile.type(l,"androidx.preference.Preference");
+  if(!java.util.List.class.isAssignableFrom(adapter.getField("e").getType()))throw new NoSuchFieldException("Preference visible items");
+  if(!pref.isAssignableFrom(HostProfile.type(l,"androidx.preference.PreferenceCategory")))throw new NoSuchMethodException("Preference category");
   if(adapter.getDeclaredMethod(HostProfile.pick("l","k"),int.class).getReturnType()!=pref)throw new NoSuchMethodException("Preference lookup");
   if(adapter.getDeclaredMethod(HostProfile.pick("f","e"),HostProfile.type(l,"sj0"),int.class).getReturnType()!=void.class)throw new NoSuchMethodException("Preference binding");
  }

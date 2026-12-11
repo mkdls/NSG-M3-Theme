@@ -40,12 +40,12 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 - **Expressive dark design** — layered surfaces, segmented settings lists and tonal icons.
 - **Compact network data layouts** — preserve native signal colours and Customize Ranges behaviour.
 - **Refined controls** — switches, outlined text fields, buttons, dialogs and popup menus.
-- **Consistent motion** — horizontal Settings navigation and transitions that respect system animation settings.
+- **Consistent motion** — horizontal Settings and Forcing subpage navigation and transitions that respect system animation settings.
 - **Data Metrics colour options** — choose **Default** or **Match Cell Colors** under Settings → Display.
 
 Choose a scheme under **Settings → Display → Theme / Color scheme**, then **restart NSG**. Restart NSG after changing Android system colours when using System Dynamic. The separate **Default / Match Cell Colors** setting remains available.
 
-Forcing Control styling has been improved, including grouped lists, navigation arrows and multi-select indicators. Its controls retain their native behaviour.
+Forcing Control uses consistent grouped lists, navigation arrows and subpage transitions. Multi-select dialogs use palette-coloured checkboxes without persistent row highlights; native selection and Forcing behaviour are preserved.
 
 ## Requirements
 

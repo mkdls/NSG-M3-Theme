@@ -3,7 +3,7 @@
 ## 2.0.0-beta.4 — build53
 
 - Restore the mapped 4.8.17 throughput chart styling path.
-- Simplify multiple-choice dialog rows while retaining native selection, accessibility and transient feedback; isolate Forcing console styling from choice dialogs.
+- Simplify multiple-choice dialogs with palette-coloured checkboxes, readable unchecked outlines and transient feedback; preserve native selection and keep single-choice styling separate.
 
 - Apply the existing Material 3 Fragment animations to shared Forcing subpage push/pop navigation; preserve native effects and system transition scaling.
 

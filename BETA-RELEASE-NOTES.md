@@ -1,4 +1,4 @@
-**Build 53**
+**Build 53 · December 12, 2026**
 
 More consistent Forcing Control styling across platform-specific interfaces, with refinements to lists, dialogs and Dual Connectivity text.
 
@@ -78,9 +78,9 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 
 **SHA-256**
 ```text
-00621ba77755fdfeb8e8c3b80bfed8935293f03e2869ee250393fd63700ae925
+5da70d91d997edc165a508c73d44009d8905365903e9b9407d421b502d5ee8f9
 ```
 
-[Build source](https://github.com/mkdls/NSG-M3-Theme/tree/276e153f7c2b9ef9407361d6e67ff99913a9c957)
+[Build source](https://github.com/mkdls/NSG-M3-Theme/tree/a663c724185e7af0c933280cde4c2b511304ac75)
 
 NSG-M3-Theme is an unofficial, UI-only project. Original code and artwork are licensed under MIT. Third-party materials retain their respective licences.

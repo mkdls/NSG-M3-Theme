@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0-beta.4 — build53
+
+- Keep Preference group backgrounds, outer margins, corners and navigation arrows consistent after attachment, recycling and subpage return.
+- Improve Shannon Forcing list styling for wrapped contexts and recycled rows.
+- Tint multi-select indicators from the selected palette.
+- Use the NSG 4.8.17 mapped grid type for additional Dual Connectivity text styling.
+- Retain six palettes and native signal/data colours. Qualcomm and Shannon have targeted device checks; MediaTek and HiSilicon remain pending device validation.
+
+
 ## 2.0.0-beta.3 — build52
 
 - Add six selectable colour schemes: Default, Green, AMOLED Black, Ocean Blue, Amber and System Dynamic.

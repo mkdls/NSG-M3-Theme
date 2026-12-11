@@ -16,7 +16,7 @@
 
 NSG-M3-Theme is an unofficial Xposed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
-**2.0.0-beta.3 · build52** — public Beta.
+**2.0.0-beta.4 · build53** — public Beta.
 
 ## Screenshots
 
@@ -44,6 +44,8 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 - **Data Metrics colour options** — choose **Default** or **Match Cell Colors** under Settings → Display.
 
 Choose a scheme under **Settings → Display → Theme / Color scheme**, then **restart NSG**. Restart NSG after changing Android system colours when using System Dynamic. The separate **Default / Match Cell Colors** setting remains available.
+
+Forcing Control styling has been improved, including grouped lists, navigation arrows and multi-select indicators. Its controls retain their native behaviour.
 
 ## Requirements
 
@@ -77,7 +79,7 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 | NSG Tweaks | v12.1 | Basic coexistence tested |
 | NSG CC Repair | 1.1.19 | Basic coexistence tested with a development build |
 
-Tested on Pixel 9 Pro Fold, but full compatibility with all devices, frameworks and third-party modules is not guaranteed.
+Tested on Pixel 9 Pro Fold and Xiaomi 12. Forcing Control UI has been sampled on Shannon and Qualcomm devices. MediaTek and HiSilicon coverage is based on static analysis and isolated UI models; device testing is still pending. Full compatibility with all devices, frameworks and third-party modules is not guaranteed.
 
 For older NSG versions, use the corresponding [previous release](https://github.com/mkdls/NSG-M3-Theme/releases).
 

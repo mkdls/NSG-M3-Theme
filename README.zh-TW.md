@@ -16,7 +16,7 @@
 
 NSG-M3-Theme 是非官方 Xposed 模組，以精緻的深色介面、緊湊的網絡數據排版、重新設計的控制元件及一致的視覺風格，保留 NSG 原有功能。
 
-**2.0.0-beta.3 · build52** — 公開 Beta。
+**2.0.0-beta.4 · build53** — 公開 Beta。
 
 ## 實機展示
 
@@ -44,6 +44,8 @@ Pixel 9 Pro Fold 外屏 · NSG 4.8.15 · Theme build50。由左至右為 Replay 
 - **Data Metrics 配色選項**：可在 Settings → Display 選擇 **Default** 或 **Match Cell Colors**。
 
 在 **Settings → Display → Theme / Color scheme** 選擇配色後，請**重新啟動 NSG**。使用 System Dynamic 時，更改 Android 系統配色後亦需重新啟動 NSG。原有 **Default／Match Cell Colors** 設定仍可獨立使用。
+
+改善 Forcing Control 的分組列表、導覽箭頭及多選圖示樣式，保留控制元件的原生操作行為。
 
 ## 系統需求
 
@@ -77,7 +79,7 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 | NSG Tweaks | v12.1 | 已完成基本共存測試 |
 | NSG CC Repair | 1.1.19 | 已完成開發版本的基本共存測試 |
 
-目前已於 Pixel 9 Pro Fold 進行實機測試，但不保證所有裝置、框架及第三方模組均完全相容。
+目前已於 Pixel 9 Pro Fold 及 Xiaomi 12 進行實機測試，並抽查 Shannon 及 Qualcomm 的 Forcing Control 介面。MediaTek 及 HiSilicon 的覆蓋以靜態分析及隔離介面模型為基礎，仍待實機驗證。不保證所有裝置、框架及第三方模組均完全相容。
 
 舊版 NSG 使用者請使用對應的[歷史版本](https://github.com/mkdls/NSG-M3-Theme/releases)。
 

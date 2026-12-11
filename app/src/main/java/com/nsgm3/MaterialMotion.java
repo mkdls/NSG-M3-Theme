@@ -11,15 +11,18 @@ import android.view.animation.*;
 final class MaterialMotion {
  static java.util.function.Consumer<String> diagnostic=message->{};
  private static final Interpolator EASING=new PathInterpolator(.2f,0,0,1);
- private static final java.util.Set<Context> SETTINGS=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
- static void register(Context context){SETTINGS.add(context);}
+ private static final java.util.Set<Context> NAVIGATION=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+ static boolean preferenceActivity(String name){
+  return "com.qtrun.nsg.SettingsActivity".equals(name)||"com.qtrun.forcing.ForcingActivity".equals(name);
+ }
+ static void register(Context context){NAVIGATION.add(context);}
  static Activity activity(Context context){
   while(context instanceof ContextWrapper&&!(context instanceof Activity)){
    Context next=((ContextWrapper)context).getBaseContext();if(next==context)break;context=next;
   }
   return context instanceof Activity?(Activity)context:null;
  }
- static boolean settings(Context context){Activity a=activity(context);return a!=null&&SETTINGS.contains(a);}
+ static boolean navigation(Context context){Activity a=activity(context);return a!=null&&NAVIGATION.contains(a);}
  static float scale(Context context,String setting){
   // Fragment View animations belong to the transition scale, not the process's
   // ValueAnimator scale. Those channels can differ (observed: 1.0 vs disabled).
@@ -28,7 +31,7 @@ final class MaterialMotion {
   return Float.isFinite(value)?Math.max(0,value):1;
  }
  static Animation fragment(Context context,int resource){
-  if(!settings(context))return null;
+  if(!navigation(context))return null;
   float from,to;boolean foreground;
   if(resource==android.R.anim.slide_in_left){from=1;to=0;foreground=true;}
   else if(resource==android.R.anim.fade_out){from=0;to=-.22f;foreground=false;}
@@ -101,7 +104,7 @@ final class MaterialMotion {
   if(slide!=null)slide.nativeFinished();
  }
  static void destroy(Activity activity){
-  SETTINGS.remove(activity);
+  NAVIGATION.remove(activity);
   for(NavigationSlide slide:EXITS.values()){
    android.view.View view=slide.view();
    if(view!=null&&activity(view.getContext())==activity)slide.release(true);

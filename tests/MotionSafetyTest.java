@@ -18,6 +18,12 @@ public final class MotionSafetyTest {
   try{HostContract.preferences(missing);throw new AssertionError("Missing contract accepted");}catch(ClassNotFoundException expected){checks++;}
   ClassLoader wrong=new ClassLoader(){@Override public Class<?> loadClass(String name)throws ClassNotFoundException{return name.equals("gf0")?WrongDivider.class:super.loadClass(name);}};
   try{HostContract.preferences(wrong);throw new AssertionError("Wrong field type accepted");}catch(NoSuchFieldException expected){checks++;}
+  check(MaterialMotion.preferenceActivity("com.qtrun.nsg.SettingsActivity"),"Settings route excluded");
+  check(MaterialMotion.preferenceActivity("com.qtrun.forcing.ForcingActivity"),"Shared Forcing route excluded");
+  check(!MaterialMotion.preferenceActivity("com.qtrun.nsg.AdvancedActivity"),"Telemetry route animated");
+  check(!MaterialMotion.preferenceActivity("other.ForcingActivity"),"Foreign route animated");
+  check(!MaterialMotion.preferenceActivity(null),"Null route animated");
+  check(MaterialMotion.fragment(new Activity(),android.R.anim.slide_in_left)==null,"Unregistered context animated");
   Activity activity=new Activity();View v=new View(activity);Animation a=slide(activity);
   check(a.getDuration()==260,"Motion duration changed");MaterialMotion.bindFragmentAnimation(a,v);
   check(MaterialMotion.activeExitCount()==1,"Exit not tracked");Object oldWrapper=new Object();MaterialMotion.trackExit(oldWrapper,a);

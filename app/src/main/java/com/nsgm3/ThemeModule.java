@@ -131,7 +131,7 @@ public final class ThemeModule extends XposedModule {
     if(animation!=null)log(Log.INFO,TAG,"Fragment animation substituted "+chain.getArg(1));
     return animation==null?chain.proceed():animation;
    });
-   // Bind only native Settings animation operations, before the controller wraps
+   // Bind only native preference-navigation animation operations, before the controller wraps
    // exits in AnimationSet. No global draw hook or per-frame hierarchy traversal.
    Class<?> effect=HostProfile.type(loader,"androidx.fragment.app.c"),effectOperation=HostProfile.type(loader,"androidx.fragment.app.f"),animationWrapper=HostProfile.type(loader,"lx");
    Field effectOwner=HostProfile.type(loader,"u5").getField("a"),fragment=effectOperation.getField("c");
@@ -139,7 +139,7 @@ public final class ThemeModule extends XposedModule {
    plannedDeoptimize(HostProfile.type(loader,"androidx.fragment.app.d").getDeclaredMethod("b",java.util.ArrayList.class,boolean.class));
    plannedHook(effect.getDeclaredMethod("j",Context.class)).intercept(chain->{
     Object result=chain.proceed();
-    if(result!=null&&MaterialMotion.settings((Context)chain.getArg(0))){
+    if(result!=null&&MaterialMotion.navigation((Context)chain.getArg(0))){
      Object op=effectOwner.get(chain.getThisObject());
      if(!effectOperation.isInstance(op)||!animationWrapper.isInstance(result))return result;
      View target=(View)fragmentView.get(fragment.get(op));
@@ -163,12 +163,18 @@ public final class ThemeModule extends XposedModule {
    Field owner=transaction.getField("q"),attached=manager.getField("u"),context=host.getField(HostProfile.pick("h","d")),operations=transaction.getField("a");
    Field[] animations={operation.getField("d"),operation.getField("e"),operation.getField("f"),operation.getField("g")};
    int[] resources={android.R.anim.slide_in_left,android.R.anim.fade_out,android.R.anim.fade_in,android.R.anim.slide_out_right};
-   for(java.lang.reflect.Method method:HostProfile.type(loader,"com.qtrun.nsg.SettingsActivity").getDeclaredMethods())if(method.getName().equals("c"))plannedDeoptimize(method);
+   // Both activities dispatch preference subpages through the same native back stack.
+   // Resolve both exact callback contracts before any hook plan is committed.
+   for(String name:new String[]{"com.qtrun.nsg.SettingsActivity","com.qtrun.forcing.ForcingActivity"}){
+    java.lang.reflect.Method navigation=HostProfile.type(loader,name).getDeclaredMethod("c",HostProfile.type(loader,"if0"),HostProfile.type(loader,"androidx.preference.Preference"));
+    if(navigation.getReturnType()!=boolean.class||java.lang.reflect.Modifier.isStatic(navigation.getModifiers()))throw new NoSuchMethodException("Preference navigation contract");
+    plannedDeoptimize(navigation);
+   }
    plannedHook(transaction.getDeclaredMethod("e",boolean.class)).intercept(chain->{
     Object controller=attached.get(owner.get(chain.getThisObject()));
     if(controller!=null){Context activity=(Context)context.get(controller);
-     if(activity.getClass().getName().equals("com.qtrun.nsg.SettingsActivity")&&supports(activity)&&added.getBoolean(chain.getThisObject())){
-      MaterialMotion.register(activity);log(Log.INFO,TAG,"Settings native transaction slide registered");
+     if(MaterialMotion.preferenceActivity(activity.getClass().getName())&&supports(activity)&&added.getBoolean(chain.getThisObject())){
+      MaterialMotion.register(activity);log(Log.INFO,TAG,"Preference native transaction slide registered "+activity.getClass().getName());
       for(Object op:(java.util.List<?>)operations.get(chain.getThisObject())){
        boolean nativeEffect=false;for(Field field:animations)nativeEffect|=field.getInt(op)!=0;
        if(!nativeEffect)for(int i=0;i<animations.length;i++)animations[i].setInt(op,resources[i]);

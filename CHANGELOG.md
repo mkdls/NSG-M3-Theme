@@ -2,6 +2,8 @@
 
 ## 2.0.0-beta.4 — build53
 
+- Apply the existing Material 3 Fragment animations to shared Forcing subpage push/pop navigation; preserve native effects and system transition scaling.
+
 - Keep Preference group backgrounds, outer margins, corners and navigation arrows consistent after attachment, recycling and subpage return.
 - Improve Shannon Forcing list styling for wrapped contexts and recycled rows.
 - Tint multi-select indicators from the selected palette.

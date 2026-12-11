@@ -6,6 +6,7 @@ More consistent Forcing Control styling across platform-specific interfaces, wit
 
 - Fixed grouped backgrounds, spacing, rounded corners and navigation arrows after scrolling or returning to a Preference page.
 - Improved Shannon Forcing Control list styling, including wrapped contexts and recycled rows.
+- Added shared Forcing subpage navigation animations, including back navigation.
 - Improved multi-select indicator colours to match the selected theme.
 - Refined additional Dual Connectivity text when using NSG Tweaks v12.1.
 - Retained all six colour schemes and native signal and chart colours.
@@ -41,6 +42,7 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 
 - 修復 Preference 頁面捲動或返回後，分組背景、間距、圓角及導覽箭頭不一致的問題。
 - 改善 Shannon Forcing Control 列表樣式，包括包裝 Context 及列回收的處理。
+- 補齊 Forcing 共用子頁及返回導航動畫。
 - 改善多選圖示配色，使其配合目前主題。
 - 完善使用 NSG Tweaks v12.1 時的 Dual Connectivity 額外文字樣式。
 - 保留全部六種配色，以及原生訊號及圖表色彩。
@@ -52,6 +54,7 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 - **NSG：** 4.8.17（4081730）
 - **框架：** Vector 2.2（推薦），libxposed API 102
 - **裝置：** 已於 Pixel 9 Pro Fold（Shannon）及 Xiaomi 12（Qualcomm）進行針對性 Forcing Control 介面抽查。
+- 補齊 Forcing 共用子頁及返回導航動畫。
 - **選用模組：** 已與 NSG Tweaks v12.1 及 NSG CC Repair 進行基本共存測試。
 
 > [!IMPORTANT]

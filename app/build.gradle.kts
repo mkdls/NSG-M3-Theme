@@ -8,7 +8,7 @@ android {
   minSdk = 29
   targetSdk = 36
   versionCode = 53
-  versionName = "2.0.0-beta.4-dev1"
+  versionName = "2.0.0-beta.4"
  }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
  buildTypes { release { isMinifyEnabled = false } }

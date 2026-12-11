@@ -261,7 +261,9 @@ final class SecondarySurfaces {
     }else choice.setCheckMarkDrawable(radio);
    }else if(multiple){
     // Preserve the native CheckedTextView state and events; only replace its indicator.
-    ControlGlyph checkbox=new ControlGlyph(view,p.primary,p.outline,p.disabled,3,ThemePalette.current().onPrimary);
+    // A legacy palette outline may be too dim for an unchecked control.
+   int checkboxOutline=PaletteSpec.contrast(p.outline,p.surface)>=3?p.outline:p.secondary;
+   ControlGlyph checkbox=new ControlGlyph(view,p.primary,checkboxOutline,p.disabled,3,ThemePalette.current().onPrimary);
     checkbox.setState(view.getDrawableState());
     android.graphics.drawable.Drawable[] existing=choice.getCompoundDrawablesRelative();
     choice.setCompoundDrawableTintList(null);compatTint(view,"setSupportCompoundDrawablesTintList",null);

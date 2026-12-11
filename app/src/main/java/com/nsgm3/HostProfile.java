@@ -99,6 +99,10 @@ final class HostProfile {
    default -> logical;
   };
  }
+ static boolean matchesName(String actual,String logical){
+  String mapped=name(logical);
+  return mapped.equals(actual)||("defpackage."+mapped).equals(actual);
+ }
  static String logicalName(Class<?> type){
   String actual=type.getName();
   if(!modern)return actual;

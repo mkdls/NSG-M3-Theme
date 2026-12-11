@@ -9,6 +9,8 @@ public final class HostProfileTest {
    catch(IllegalArgumentException expected){checks++;}
   }
   HostProfile.select("4.8.17",4081730);
+  check(HostProfile.matchesName("kf0","ah0"));check(HostProfile.matchesName("defpackage.kf0","ah0"));
+  check(!HostProfile.matchesName("ah0","ah0"));check(!HostProfile.matchesName("other.kf0","ah0"));
   check(HostProfile.modern());check(HostProfile.name("a10").equals("d00"));
   check(HostProfile.name("lf0").equals("wd0"));check(HostProfile.pick("l","k").equals("k"));
   check(HostProfile.name("r31").equals("j11"));check(HostProfile.name("bh0").equals("lf0"));

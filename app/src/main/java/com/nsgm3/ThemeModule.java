@@ -205,6 +205,13 @@ public final class ThemeModule extends XposedModule {
     }
     return result;
    });
+   // Shannon's pp uses the framework ArrayAdapter, outside wd0's Preference path.
+   plannedHook(android.widget.ArrayAdapter.class.getDeclaredMethod("getView",int.class,View.class,ViewGroup.class)).intercept(chain->{
+    Object result=chain.proceed();ViewGroup parent=(ViewGroup)chain.getArg(2);
+    if(result instanceof View&&parent!=null&&supports(parent.getContext()))
+     SecondarySurfaces.boundForcingRow((View)result,parent,(Integer)chain.getArg(0));
+    return result;
+   });
    plannedHook(HostProfile.type(loader,"h20").getDeclaredMethod("getView",int.class,View.class,ViewGroup.class)).intercept(chain->{
     Object result=chain.proceed();if(result instanceof View&&supports(((View)result).getContext()))SecondarySurfaces.walk((View)result);return result;
    });

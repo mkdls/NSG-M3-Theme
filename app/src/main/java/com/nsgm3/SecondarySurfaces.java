@@ -160,7 +160,7 @@ final class SecondarySurfaces {
    ViewGroup group=(ViewGroup)view;
    if(type.endsWith("RecyclerView")&&id.equals("recycler_view"))preferenceRows(group,p);
    for(int i=0;i<group.getChildCount();i++)walk(group.getChildAt(i),p,section,bar);
-   if(view instanceof ListView&&view.getContext().getClass().getName().equals("com.qtrun.forcing.ForcingActivity"))forcingRows((ListView)view,p);
+   if(view instanceof ListView&&forcingContext(view.getContext()))forcingRows((ListView)view,p);
   }
  }
  /** A fixed Surface keeps the compact bar and transparent status inset continuous, including while scrolling. */
@@ -357,21 +357,39 @@ final class SecondarySurfaces {
   }
   return context.getClass().getName().equals("com.qtrun.widget.FilterActivity");
  }
- /** The native modem console remains text-identical and keeps its item-index protocol. */
+ /** Unwrap only local Context wrappers; never alter package identity or platform. */
+ static boolean forcingContext(android.content.Context context){
+  for(int depth=0;context!=null&&depth<16;depth++){
+   if(context.getClass().getName().equals("com.qtrun.forcing.ForcingActivity"))return true;
+   if(!(context instanceof android.content.ContextWrapper))return false;
+   android.content.Context next=((android.content.ContextWrapper)context).getBaseContext();
+   if(next==context)return false;context=next;
+  }
+  return false;
+ }
+ /** ArrayAdapter binding can precede attachment, just like Preference binding. */
+ static void boundForcingRow(View row,ViewGroup parent,int position){
+  if(!(parent instanceof ListView)||!forcingContext(parent.getContext()))return;
+  Palette p=palette(parent);forcingRows((ListView)parent,p);
+  if(row instanceof TextView)forcingRow((TextView)row,p,position);
+ }
+ /** Preserve the native console's strings, row order and item-index protocol. */
  private static void forcingRows(ListView list,Palette p){
   if(list.getTag(0x7e4d338a)!=p){
    list.setTag(0x7e4d338a,p);list.setBackground(new ListSurface(list,p.surface,dp(list,10)));
    list.setPaddingRelative(dp(list,8),list.getPaddingTop(),dp(list,8),list.getPaddingBottom());
    list.setDivider(new android.graphics.drawable.ColorDrawable(mix(p.surface,p.outline,.4f)));list.setDividerHeight(Math.max(1,dp(list,.5f)));
   }
-  for(int i=0;i<list.getChildCount();i++){
-   View child=list.getChildAt(i);if(!(child instanceof TextView))continue;TextView text=(TextView)child;
-   String value=text.getText().toString();int marker=31*System.identityHashCode(p)+value.hashCode();
-   if(Integer.valueOf(marker).equals(text.getTag(0x7e4d338b)))continue;
-   text.setTag(0x7e4d338b,marker);boolean separator=value.matches("[=\\s-]+");boolean heading=list.getFirstVisiblePosition()+i==0;
-   text.setTextSize(14);ThemeFonts.apply(text,heading);text.setTextColor(separator?p.outline:heading?p.primary:p.text);
-   text.setBackground(interactive(p,text,0,Color.TRANSPARENT));
-  }
+  for(int i=0;i<list.getChildCount();i++)if(list.getChildAt(i) instanceof TextView)
+   forcingRow((TextView)list.getChildAt(i),p,list.getFirstVisiblePosition()+i);
+ }
+ private static void forcingRow(TextView text,Palette p,int position){
+  String value=text.getText().toString();boolean heading=position==0;
+  int marker=31*(31*System.identityHashCode(p)+value.hashCode())+(heading?1:0);
+  if(Integer.valueOf(marker).equals(text.getTag(0x7e4d338b)))return;
+  text.setTag(0x7e4d338b,marker);boolean separator=value.matches("[=\\s-]+");
+  text.setTextSize(14);ThemeFonts.apply(text,heading);text.setTextColor(separator?p.outline:heading?p.primary:p.text);
+  text.setBackground(interactive(p,text,0,Color.TRANSPARENT));
  }
  private static final int BINDING_TAG=0x7e4d3392,ATTACH_TAG=0x7e4d3393,UPDATE_TAG=0x7e4d3394;
  static void boundPreference(View row,PreferenceGroupBinding binding){

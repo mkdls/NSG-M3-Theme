@@ -186,7 +186,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
    role=toolbarTextRole((TextView)view);
   else if(id.equals("snapshot_header"))role=SUMMARY;
   else if(snapshot&&view instanceof TextView)role=SUMMARY_TEXT;
-  else if(snapshot&&(view instanceof ScrollView||type.equals("ah0")))role=SUMMARY_CONTENT;
+  else if(snapshot&&(view instanceof ScrollView||HostProfile.matchesName(type,"ah0")))role=SUMMARY_CONTENT;
   else if(id.equals("playback_art")&&view instanceof android.widget.ImageView)role=PLAYBACK_ICON;
   else if(id.equals("description")&&view instanceof TextView&&isPlaybackTime(view))role=PLAYBACK_TIME;
   else if(id.equals("playback_control_fragment_id"))role=PLAYBACK_BODY;
@@ -195,7 +195,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   else if(id.equals("testcase_art")||id.equals("testcase_close")||id.equals("start_stop"))role=TEST_ICON;
   else if(table||themedText)role=PLAIN;
   else if(indicator||tabs||id.equals("toolbar")||id.equals("action_bar")||id.equals("action_bar_container"))role=CHROME;
-  else if(dataList||type.equals("ah0")||type.equals("defpackage.ah0")||id.equals("playback_control_fragment_container"))role=PANEL;
+  else if(dataList||HostProfile.matchesName(type,"ah0")||id.equals("playback_control_fragment_container"))role=PANEL;
   else if(id.equals("playback_reward_500ms")||id.equals("playback_forward_500ms"))role=TONAL;
   else if(list||view instanceof ScrollView||view instanceof HorizontalScrollView)role=SCROLLER;
   else if(view.getId()==android.R.id.content&&!dialog)role=CONTENT;

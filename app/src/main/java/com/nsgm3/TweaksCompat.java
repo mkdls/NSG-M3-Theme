@@ -124,7 +124,7 @@ final class TweaksCompat {
   }
   // Tweaks wraps each existing NR dual-connectivity value: PCell / gap / SCell.
   if(group.getOrientation()==LinearLayout.VERTICAL&&group.getChildCount()==3
-      &&group.getParent() instanceof View&&"ah0".equals(group.getParent().getClass().getSimpleName())
+      &&group.getParent() instanceof View&&HostProfile.matchesName(group.getParent().getClass().getName(),"ah0")
       &&group.getChildAt(0) instanceof TextView&&group.getChildAt(1).getClass()==View.class
       &&group.getChildAt(2) instanceof TextView){
    TextView reference=(TextView)group.getChildAt(0),extra=(TextView)group.getChildAt(2);

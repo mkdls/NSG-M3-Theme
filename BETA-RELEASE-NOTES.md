@@ -77,9 +77,9 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 
 **SHA-256**
 ```text
-1d3b7e72bec74e343fc4a66955815061c1e68df71b8a7910c0bc187f5c5d7439
+00621ba77755fdfeb8e8c3b80bfed8935293f03e2869ee250393fd63700ae925
 ```
 
-[Build source](https://github.com/mkdls/NSG-M3-Theme/tree/a06e0b50a9d7f71ea5b940a91b7084a3864764d3)
+[Build source](https://github.com/mkdls/NSG-M3-Theme/tree/276e153f7c2b9ef9407361d6e67ff99913a9c957)
 
 NSG-M3-Theme is an unofficial, UI-only project. Original code and artwork are licensed under MIT. Third-party materials retain their respective licences.

@@ -257,7 +257,12 @@ final class SecondarySurfaces {
      choice.setCompoundDrawableTintList(null);compatTint(view,"setSupportCompoundDrawablesTintList",null);
      choice.setCompoundDrawablesRelative(radio,existing[1],existing[2],existing[3]);choice.setCheckMarkDrawable(null);
     }else choice.setCheckMarkDrawable(radio);
-   }else {choice.setCheckMarkTintList(p.checks);compatTint(view,"setSupportCheckMarkTintList",p.checks);}
+   }else {choice.setCheckMarkTintList(p.checks);compatTint(view,"setSupportCheckMarkTintList",p.checks);
+    // Some multiple-choice layouts put their native indicator in a compound slot.
+    if(!compactPopup&&choice.getParent() instanceof AbsListView&&((AbsListView)choice.getParent()).getChoiceMode()==AbsListView.CHOICE_MODE_MULTIPLE){
+     choice.setCompoundDrawableTintList(p.checks);compatTint(view,"setSupportCompoundDrawablesTintList",p.checks);
+    }
+   }
    choice.setTextSize(14);choice.setTextColor(p.labels);
    choice.setBackground(interactive(p,view,8,Color.TRANSPARENT));
    if(!compactPopup){

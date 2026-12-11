@@ -19,9 +19,11 @@ final class ControlGlyph extends Drawable {
  private int alpha=255;
 
  ControlGlyph(View view,int primary,int outline,int disabled,int kind){
+  this(view,primary,outline,disabled,kind,android.graphics.Color.luminance(primary)>.4f?0xff30272f:0xffffffff);
+ }
+ ControlGlyph(View view,int primary,int outline,int disabled,int kind,int onPrimary){
   density=view.getResources().getDisplayMetrics().density;
-  this.primary=primary;this.outline=outline;this.disabled=disabled;this.kind=kind;
-  onPrimary=android.graphics.Color.luminance(primary)>.4f?0xff30272f:0xffffffff;
+  this.primary=primary;this.outline=outline;this.disabled=disabled;this.kind=kind;this.onPrimary=onPrimary;
  }
  @Override public boolean isStateful(){return true;}
  @Override protected boolean onStateChange(int[] states){
@@ -55,6 +57,18 @@ final class ControlGlyph extends Drawable {
    paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(2*density);
    canvas.drawRoundRect(b.left+density,cy-r+density,b.right-density,cy+r-density,r,r,paint);
    if(progress>0){paint.setStyle(Paint.Style.FILL);paint.setAlpha(Math.round((enabled?alpha:alpha*.4f)*progress));canvas.drawRoundRect(b.left,cy-r,b.right,cy+r,r,r,paint);}
+  }else if(kind==3){
+   float half=9*density,r=2*density;
+   paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(2*density);
+   canvas.drawRoundRect(cx-half,cy-half,cx+half,cy+half,r,r,paint);
+   if(progress>0){
+    paint.setStyle(Paint.Style.FILL);paint.setAlpha(Math.round(alpha*progress));
+    canvas.drawRoundRect(cx-half,cy-half,cx+half,cy+half,r,r,paint);
+    paint.setColor(onPrimary);paint.setStyle(Paint.Style.STROKE);
+    paint.setStrokeWidth(2*density);paint.setStrokeCap(Paint.Cap.ROUND);paint.setStrokeJoin(Paint.Join.ROUND);
+    android.graphics.Path tick=new android.graphics.Path();tick.moveTo(cx-5*density,cy);tick.lineTo(cx-1*density,cy+4*density);tick.lineTo(cx+6*density,cy-4*density);
+    canvas.drawPath(tick,paint);paint.setStrokeCap(Paint.Cap.BUTT);paint.setStrokeJoin(Paint.Join.MITER);
+   }
   }else{
    paint.setColor(!enabled?disabled:blend(outline,onPrimary,progress));paint.setAlpha(alpha);
    canvas.drawCircle(cx,cy,(8+4*progress)*density,paint);

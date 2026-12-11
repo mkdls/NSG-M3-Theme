@@ -2,6 +2,8 @@
 
 ## 2.0.0-beta.4 — build53
 
+- Simplify multiple-choice dialog rows while retaining native selection, accessibility and transient feedback; isolate Forcing console styling from choice dialogs.
+
 - Apply the existing Material 3 Fragment animations to shared Forcing subpage push/pop navigation; preserve native effects and system transition scaling.
 
 - Keep Preference group backgrounds, outer margins, corners and navigation arrows consistent after attachment, recycling and subpage return.

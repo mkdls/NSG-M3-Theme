@@ -150,6 +150,7 @@ final class SecondarySurfaces {
   boolean section=heading||view.isAccessibilityHeading();
 
   int marker=31*(31*(31*System.identityHashCode(p)+(section?1:0))+(bar?1:0))+(inDialog(view)?1:0);
+  if(view instanceof CheckedTextView)marker=31*marker+(view.getParent() instanceof AbsListView?((AbsListView)view.getParent()).getChoiceMode():-1);
   if(view instanceof TextView&&(id.equals("title")||id.equals("summary"))){
    TextView text=(TextView)view;ColorStateList expected=section?p.labels:id.equals("summary")?p.secondaryLabels:p.labels;
    if(section)expected=ColorStateList.valueOf(p.primary);
@@ -248,6 +249,7 @@ final class SecondarySurfaces {
    CheckedTextView choice=(CheckedTextView)view;choice.setCheckMarkTintList(null);compatTint(view,"setSupportCheckMarkTintList",null);
    // Spinner dropdown width is measured before popup attachment. Keep its native glyph and padding.
    boolean compactPopup=inPopup(choice);
+   boolean multiple=!compactPopup&&choice.getParent() instanceof AbsListView&&((AbsListView)choice.getParent()).getChoiceMode()==AbsListView.CHOICE_MODE_MULTIPLE;
    if(!compactPopup&&choice.getParent() instanceof AbsListView&&((AbsListView)choice.getParent()).getChoiceMode()==AbsListView.CHOICE_MODE_SINGLE){
     ControlGlyph radio=new ControlGlyph(view,p.primary,p.secondary,p.disabled,0);
     radio.setState(view.getDrawableState());
@@ -257,14 +259,20 @@ final class SecondarySurfaces {
      choice.setCompoundDrawableTintList(null);compatTint(view,"setSupportCompoundDrawablesTintList",null);
      choice.setCompoundDrawablesRelative(radio,existing[1],existing[2],existing[3]);choice.setCheckMarkDrawable(null);
     }else choice.setCheckMarkDrawable(radio);
-   }else {choice.setCheckMarkTintList(p.checks);compatTint(view,"setSupportCheckMarkTintList",p.checks);
-    // Some multiple-choice layouts put their native indicator in a compound slot.
-    if(!compactPopup&&choice.getParent() instanceof AbsListView&&((AbsListView)choice.getParent()).getChoiceMode()==AbsListView.CHOICE_MODE_MULTIPLE){
-     choice.setCompoundDrawableTintList(p.checks);compatTint(view,"setSupportCompoundDrawablesTintList",p.checks);
-    }
-   }
+   }else if(multiple){
+    // Preserve the native CheckedTextView state and events; only replace its indicator.
+    ControlGlyph checkbox=new ControlGlyph(view,p.primary,p.outline,p.disabled,3,ThemePalette.current().onPrimary);
+    checkbox.setState(view.getDrawableState());
+    android.graphics.drawable.Drawable[] existing=choice.getCompoundDrawablesRelative();
+    choice.setCompoundDrawableTintList(null);compatTint(view,"setSupportCompoundDrawablesTintList",null);
+    if(existing[0]!=null){
+     checkbox.setBounds(0,0,checkbox.getIntrinsicWidth(),checkbox.getIntrinsicHeight());
+     choice.setCompoundDrawablesRelative(checkbox,existing[1],existing[2],existing[3]);choice.setCheckMarkDrawable(null);
+    }else choice.setCheckMarkDrawable(checkbox);
+   }else {choice.setCheckMarkTintList(p.checks);compatTint(view,"setSupportCheckMarkTintList",p.checks);}
    choice.setTextSize(14);choice.setTextColor(p.labels);
-   choice.setBackground(interactive(p,view,8,Color.TRANSPARENT));
+   if(multiple){choice.setBackgroundTintList(null);compatTint(view,"setSupportBackgroundTintList",null);}
+   choice.setBackground(multiple?actionFeedback(p,view):interactive(p,view,8,Color.TRANSPARENT));
    if(!compactPopup){
     choice.setPaddingRelative(dp(view,16),Math.max(choice.getPaddingTop(),dp(view,8)),dp(view,16),Math.max(choice.getPaddingBottom(),dp(view,8)));
     choice.setMinHeight(dp(view,48));
@@ -374,13 +382,17 @@ final class SecondarySurfaces {
  }
  /** ArrayAdapter binding can precede attachment, just like Preference binding. */
  static void boundForcingRow(View row,ViewGroup parent,int position){
-  if(!(parent instanceof ListView)||!forcingContext(parent.getContext()))return;
+  if(!(parent instanceof ListView)||!forcingConsole((ListView)parent))return;
   // Establish the generic style marker before the console-specific final pass.
   walk(row);Palette p=palette(parent);forcingRows((ListView)parent,p);
   if(row instanceof TextView)forcingRow((TextView)row,p,position);
  }
  /** Preserve the native console's strings, row order and item-index protocol. */
+ private static boolean forcingConsole(ListView list){
+  return forcingContext(list.getContext())&&list.getChoiceMode()==AbsListView.CHOICE_MODE_NONE&&!inDialog(list)&&!inPopup(list);
+ }
  private static void forcingRows(ListView list,Palette p){
+  if(!forcingConsole(list))return;
   if(list.getTag(0x7e4d338a)!=p){
    list.setTag(0x7e4d338a,p);list.setBackground(new ListSurface(list,p.surface,dp(list,10)));
    list.setPaddingRelative(dp(list,8),list.getPaddingTop(),dp(list,8),list.getPaddingBottom());

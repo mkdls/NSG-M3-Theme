@@ -7,7 +7,7 @@ More consistent Forcing Control styling across platform-specific interfaces, wit
 - Fixed grouped backgrounds, spacing, rounded corners and navigation arrows after scrolling or returning to a Preference page.
 - Improved Shannon Forcing Control list styling, including wrapped contexts and recycled rows.
 - Added shared Forcing subpage navigation animations, including back navigation.
-- Improved multi-select indicator colours to match the selected theme.
+- Simplified multi-select dialogs: checkboxes show selection without persistent row highlights, with theme-aware colours and touch feedback.
 - Refined additional Dual Connectivity text when using NSG Tweaks v12.1.
 - Retained all six colour schemes and native signal and chart colours.
 
@@ -43,7 +43,7 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 - 修復 Preference 頁面捲動或返回後，分組背景、間距、圓角及導覽箭頭不一致的問題。
 - 改善 Shannon Forcing Control 列表樣式，包括包裝 Context 及列回收的處理。
 - 補齊 Forcing 共用子頁及返回導航動畫。
-- 改善多選圖示配色，使其配合目前主題。
+- 簡化多選對話框：以勾選框表達選取狀態，移除持續列高亮，保留主題配色及觸控回饋。
 - 完善使用 NSG Tweaks v12.1 時的 Dual Connectivity 額外文字樣式。
 - 保留全部六種配色，以及原生訊號及圖表色彩。
 

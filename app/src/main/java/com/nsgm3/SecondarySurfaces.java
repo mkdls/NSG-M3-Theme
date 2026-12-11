@@ -375,7 +375,8 @@ final class SecondarySurfaces {
  /** ArrayAdapter binding can precede attachment, just like Preference binding. */
  static void boundForcingRow(View row,ViewGroup parent,int position){
   if(!(parent instanceof ListView)||!forcingContext(parent.getContext()))return;
-  Palette p=palette(parent);forcingRows((ListView)parent,p);
+  // Establish the generic style marker before the console-specific final pass.
+  walk(row);Palette p=palette(parent);forcingRows((ListView)parent,p);
   if(row instanceof TextView)forcingRow((TextView)row,p,position);
  }
  /** Preserve the native console's strings, row order and item-index protocol. */

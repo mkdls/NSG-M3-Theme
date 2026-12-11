@@ -9,6 +9,7 @@ More consistent Forcing Control styling across platform-specific interfaces, wit
 - Added shared Forcing subpage navigation animations, including back navigation.
 - Simplified multi-select dialogs: checkboxes show selection without persistent row highlights, with theme-aware colours and touch feedback.
 - Refined additional Dual Connectivity text when using NSG Tweaks v12.1.
+- Restored the mapped throughput chart styling path.
 - Retained all six colour schemes and native signal and chart colours.
 
 These changes affect appearance only; native Forcing actions and modem behaviour are unchanged.
@@ -45,6 +46,7 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 - 補齊 Forcing 共用子頁及返回導航動畫。
 - 簡化多選對話框：以勾選框表達選取狀態，移除持續列高亮，保留主題配色及觸控回饋。
 - 完善使用 NSG Tweaks v12.1 時的 Dual Connectivity 額外文字樣式。
+- 修復吞吐量圖表樣式的版本映射。
 - 保留全部六種配色，以及原生訊號及圖表色彩。
 
 本次只調整外觀，保留原生 Forcing 操作及基帶行為。
@@ -54,7 +56,6 @@ This remains a Beta release. See the [README](https://github.com/mkdls/NSG-M3-Th
 - **NSG：** 4.8.17（4081730）
 - **框架：** Vector 2.2（推薦），libxposed API 102
 - **裝置：** 已於 Pixel 9 Pro Fold（Shannon）及 Xiaomi 12（Qualcomm）進行針對性 Forcing Control 介面抽查。
-- 補齊 Forcing 共用子頁及返回導航動畫。
 - **選用模組：** 已與 NSG Tweaks v12.1 及 NSG CC Repair 進行基本共存測試。
 
 > [!IMPORTANT]

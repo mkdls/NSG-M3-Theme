@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/** Presentation contracts audited against NSG qtrun 4.8.14. */
+/** Presentation contracts selected through the exact NSG HostProfile. */
 final class TelemetryLayouts {
  static final int TEXT_TAG=0x7e4d3320;
  private static final int GRID_TAG=0x7e4d3321,CONFIG_VALUE_TAG=0x7e4d3325;
@@ -425,7 +425,7 @@ final class TelemetryLayouts {
     row.setFloat(position,0);
     place(position,1,26);
     typography((TextView)view,TypeScale.LABEL,ThemePalette.current().primary,Gravity.START,true);
-   }else if(view!=null&&view.getClass().getName().equals("sv")){
+   }else if(view!=null&&HostProfile.matchesName(view.getClass().getName(),"sv")){
     place(position,0,100);
     DataMetricsLayout.chart(view,profile);
    }

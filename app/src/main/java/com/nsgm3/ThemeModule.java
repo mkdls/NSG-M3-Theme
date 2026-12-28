@@ -329,6 +329,21 @@ public final class ThemeModule extends XposedModule {
  private void installAppSurfaces(ClassLoader loader)throws ReflectiveOperationException{
   Class<?> signaling=HostProfile.type(loader,"x80");
   Field details=signaling.getField("e0");
+  Class<?> adapter=HostProfile.type(loader,"messageAdapter"),base=HostProfile.type(loader,"messageAdapterBase");
+  if(adapter.getSuperclass()!=base||!android.widget.BaseAdapter.class.isAssignableFrom(base)
+      ||adapter.getDeclaredField("h").getType()!=byte.class
+      ||adapter.getDeclaredField("i").getType()!=HostProfile.type(loader,"id0"))
+   throw new NoSuchFieldException("Message adapter contract");
+  java.lang.reflect.Method bind=adapter.getDeclaredMethod("getView",int.class,View.class,ViewGroup.class);
+  if(bind.getReturnType()!=View.class)throw new NoSuchMethodException("Message row return type");
+  plannedHook(bind).intercept(chain->{
+   Object result=chain.proceed();
+   if(result instanceof View&&chain.getArg(2) instanceof ViewGroup parent){
+    try{M3ThemeHelper.bindMessageRow((View)result,parent,(Integer)chain.getArg(0));}
+    catch(RuntimeException error){Log.w(TAG,"Message row styling unavailable",error);}
+   }
+   return result;
+  });
   for(Class<?> fragment:new Class<?>[]{signaling,HostProfile.type(loader,"tp")}){
    plannedHook(fragment.getDeclaredMethod("E",android.view.LayoutInflater.class,ViewGroup.class,android.os.Bundle.class))
       .intercept(chain->{

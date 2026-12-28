@@ -24,7 +24,7 @@ final class SecondarySurfaces {
  private static int cachedRevision=-1;
  private static Palette palette(View view){if(cached==null||cachedRevision!=ThemePalette.revision()){cached=new Palette(ThemePalette.current().primary);cachedRevision=ThemePalette.revision();}return cached;}
  static int background(View view){return palette(view).background;}
- static void popup(View root){Palette p=palette(root);root.setBackgroundColor(Color.TRANSPARENT);root.setClipToOutline(false);walk(root,p,false,false);}
+ static void popup(View root){Palette p=palette(root);root.setBackgroundColor(Color.TRANSPARENT);root.setClipToOutline(false);walk(root,p,false,false);TweaksCompat.walkExtras(root);}
  private static final int WINDOW_PALETTE_TAG=0x7e4d3385,DIALOG_TAG=0x7e4d33a0;
  static void updateWindow(Window window,boolean dialog){
   if(window==null)return;
@@ -123,7 +123,7 @@ final class SecondarySurfaces {
   }
   if(view instanceof ViewGroup){ViewGroup group=(ViewGroup)view;for(int i=0;i<group.getChildCount();i++)drawer(group.getChildAt(i),p,false);}
  }
- static void walk(View root){Palette p=palette(root);walk(root,p,false,false);signalingPopup(root,p);}
+ static void walk(View root){Palette p=palette(root);walk(root,p,false,false);signalingPopup(root,p);TweaksCompat.walkExtras(root);}
  /** Decorate only the existing decoder popup; keep search, spans, offsets and actions native. */
  private static void signalingPopup(View root,Palette p){
   if(!root.getClass().getName().equals("android.widget.PopupWindow$PopupDecorView"))return;
@@ -177,6 +177,8 @@ final class SecondarySurfaces {
  private static boolean inDialog(View view){return Boolean.TRUE.equals(view.getRootView().getTag(DIALOG_TAG));}
  private static void style(View view,Palette p,boolean heading,boolean toolbar,String id){
   boolean dialog=inDialog(view);
+  // Fixed compact search actions must not inherit generic 16dp button insets.
+  if(SignalingSearchChrome.control(view))return;
   if(view.getClass().getName().equals("com.google.android.material.textfield.TextInputLayout"))outlinedHost(view,p);
 
   if(view.getClass().getName().equals("android.widget.PopupWindow$PopupBackgroundView")){

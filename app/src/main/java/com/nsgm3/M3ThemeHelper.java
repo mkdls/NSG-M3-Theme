@@ -396,6 +396,13 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   }
  }
 
+ /** Bind before ListView measures scrap rows; post-layout typography is too late for wrap_content. */
+ static void bindMessageRow(View row,ViewGroup parent,int position){
+  if(!(parent instanceof android.widget.ListView)||!Boolean.TRUE.equals(parent.getTag(MESSAGES_TAG)))return;
+  // One synchronous pass only: no listeners, retained owners, selection or height overrides.
+  new M3ThemeHelper(row,false,false).walk(row,position%2==0?ROW:ALT_ROW,true,false,false);
+ }
+
  static void markMessagePage(View page){
   View list=page.findViewById(android.R.id.list);
   if(list instanceof android.widget.ListView)list.setTag(MESSAGES_TAG,Boolean.TRUE);

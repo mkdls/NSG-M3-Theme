@@ -16,7 +16,7 @@
 
 NSG-M3-Theme is an unofficial Xposed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
-**2.0.0-beta.4 · build53** — public Beta.
+**2.0.0-beta.5-dev2 · build55** — public Beta preview.
 
 ## Screenshots
 
@@ -47,10 +47,12 @@ Choose a scheme under **Settings → Display → Theme / Color scheme**, then **
 
 Forcing Control uses consistent grouped lists, navigation arrows and subpage transitions. Multi-select dialogs use palette-coloured checkboxes without persistent row highlights; native selection and Forcing behaviour are preserved.
 
+The Signaling search bar added by NSG Tweaks v12.1 keeps Search, Aa, match counts and navigation controls readable, including when another module rearranges the detail panel.
+
 ## Requirements
 
 - Android 10 or later.
-- Network Signal Guru **4.8.17 (4081730)**.
+- Network Signal Guru **4.8.18 (4081830)**.
 - An Xposed framework supporting **libxposed API 102**.
 - **Vector 2.2 is recommended.**
 
@@ -73,13 +75,13 @@ To restore NSG’s original appearance, disable Theme and reopen NSG. No data cl
 
 | Item | Version | Status |
 | --- | --- | --- |
-| Network Signal Guru | 4.8.17 | Supported |
+| Network Signal Guru | 4.8.18 | Supported |
 | Vector | 2.2 | Tested · Recommended |
 | Other API 102 frameworks | — | Not verified |
-| NSG Tweaks | v12.1 | Basic coexistence tested |
-| NSG CC Repair | 1.1.19 | Basic coexistence tested with a development build |
+| NSG Tweaks | v12.1 | Signaling search controls tested |
+| NSG CC Repair | — | Optional; coexistence not fully revalidated on NSG 4.8.18 |
 
-Tested on Pixel 9 Pro Fold and Xiaomi 12. Forcing Control UI has been sampled on Shannon and Qualcomm devices. MediaTek and HiSilicon coverage is based on static analysis and isolated UI models; device testing is still pending. Full compatibility with all devices, frameworks and third-party modules is not guaranteed.
+This preview has targeted Signaling UI checks on Pixel 9 Pro Fold, including the inner display and simulated outer display. Qualcomm and Shannon Forcing UI checks from earlier releases used NSG 4.8.17; they have not been repeated on 4.8.18. MediaTek and HiSilicon remain pending device testing. Full compatibility with all devices, frameworks and third-party modules is not guaranteed.
 
 For older NSG versions, use the corresponding [previous release](https://github.com/mkdls/NSG-M3-Theme/releases).
 
@@ -87,7 +89,7 @@ For older NSG versions, use the corresponding [previous release](https://github.
 ## Known limitations
 
 - Restart NSG after changing the colour scheme or Android system colours.
-- Native NSG 4.8.17 may lose Replay data after display configuration changes. Reload the same log to continue.
+- Replay data loss after display configuration changes was observed in native NSG 4.8.17. Reload the same log if affected; this behaviour has not been revalidated on 4.8.18.
 
 - Interface layouts on some devices, fold transitions and accessibility still need further testing.
 - Long-term stability and memory usage have not been fully verified.
@@ -96,7 +98,7 @@ For older NSG versions, use the corresponding [previous release](https://github.
 
 This project is currently in public Beta. Feedback and bug reports are welcome.
 
-See the [release audit](RELEASE-AUDIT.md) for detailed verification results.
+See the [build record](BUILD-RECORD.md) for the current preview checks and the [release audit](RELEASE-AUDIT.md) for historical verification.
 
 
 ## Related projects

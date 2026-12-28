@@ -16,7 +16,7 @@
 
 NSG-M3-Theme 是非官方 Xposed 模組，以精緻的深色介面、緊湊的網絡數據排版、重新設計的控制元件及一致的視覺風格，保留 NSG 原有功能。
 
-**2.0.0-beta.4 · build53** — 公開 Beta。
+**2.0.0-beta.5-dev2 · build55** — 公開 Beta 預覽版。
 
 ## 實機展示
 
@@ -47,10 +47,12 @@ Pixel 9 Pro Fold 外屏 · NSG 4.8.15 · Theme build50。由左至右為 Replay 
 
 Forcing Control 採用一致的分組清單、導航箭頭及子頁轉場。多選對話框以主題色勾選框表達狀態，不再使用持續列高亮，並保留原生選取及 Forcing 行為。
 
+NSG Tweaks v12.1 新增的 Signaling 搜尋列可清晰顯示 Search、Aa、結果計數及前後切換控制元件，亦能處理其他模組重排詳情面板的情況。
+
 ## 系統需求
 
 - Android 10 或以上。
-- Network Signal Guru **4.8.17（4081730）**。
+- Network Signal Guru **4.8.18（4081830）**。
 - 支援 **libxposed API 102** 的 Xposed 框架。
 - **推薦使用 Vector 2.2。**
 
@@ -73,13 +75,13 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 
 | 項目 | 版本 | 狀態 |
 | --- | --- | --- |
-| Network Signal Guru | 4.8.17 | 支援 |
+| Network Signal Guru | 4.8.18 | 支援 |
 | Vector | 2.2 | 已測試 · 推薦 |
 | 其他 API 102 框架 | — | 尚未驗證 |
-| NSG Tweaks | v12.1 | 已完成基本共存測試 |
-| NSG CC Repair | 1.1.19 | 已完成開發版本的基本共存測試 |
+| NSG Tweaks | v12.1 | 已測試 Signaling 搜尋控制元件 |
+| NSG CC Repair | — | 選用；尚未完整複驗 NSG 4.8.18 共存情況 |
 
-目前已於 Pixel 9 Pro Fold 及 Xiaomi 12 進行實機測試，並抽查 Shannon 及 Qualcomm 的 Forcing Control 介面。MediaTek 及 HiSilicon 的覆蓋以靜態分析及隔離介面模型為基礎，仍待實機驗證。不保證所有裝置、框架及第三方模組均完全相容。
+本預覽版已於 Pixel 9 Pro Fold 進行針對性 Signaling 介面驗收，包括內屏及模擬外屏。早前版本的 Qualcomm 及 Shannon Forcing 介面測試使用 NSG 4.8.17，尚未於 4.8.18 重複驗收。MediaTek 及 HiSilicon 仍待實機測試。不保證所有裝置、框架及第三方模組均完全相容。
 
 舊版 NSG 使用者請使用對應的[歷史版本](https://github.com/mkdls/NSG-M3-Theme/releases)。
 
@@ -87,7 +89,7 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 ## 已知限制
 
 - 更換主題或 Android 系統配色後，需要重新啟動 NSG。
-- 原生 NSG 4.8.17 在顯示配置切換後可能失去 Replay 資料，重新載入相同 Log 即可繼續。
+- 曾於原生 NSG 4.8.17 觀察到顯示配置切換後失去 Replay 資料；如遇到此情況，請重新載入相同 Log。此行為尚未於 4.8.18 複驗。
 
 - 部分裝置的介面排版、摺疊屏切換及無障礙操作仍需進一步測試。
 - 長時間穩定性及記憶體使用情況尚未完整驗證。
@@ -96,7 +98,7 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 
 本專案目前處於公開 Beta 階段，歡迎提供使用意見及問題回報。
 
-詳細驗證結果請參閱[發佈審查](RELEASE-AUDIT.md)。
+本預覽版的驗證範圍請參閱[構建紀錄](BUILD-RECORD.md)，歷史驗證結果保留於[發佈審查](RELEASE-AUDIT.md)。
 
 
 ## 相關專案

@@ -5,7 +5,7 @@ final class HostProfile {
  private static volatile boolean modern;
  static synchronized void select(String name,long code){
   if(!HostVersion.accepts(name,code))throw new IllegalArgumentException("Unsupported NSG build");
-  modern="4.8.17".equals(name);
+  modern="4.8.18".equals(name);
  }
  static boolean modern(){return modern;}
  static String pick(String previous,String current){return modern?current:previous;}
@@ -15,6 +15,8 @@ final class HostProfile {
  static String name(String logical){
   if(!modern)return logical;
   return switch(logical){
+   case "messageAdapter" -> "yo";
+   case "messageAdapterBase" -> "k70";
    case "a10" -> "d00";
    case "ab0" -> "o90";
    case "ah0" -> "kf0";

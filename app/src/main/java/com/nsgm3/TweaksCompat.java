@@ -92,23 +92,7 @@ final class TweaksCompat {
   if(!(view instanceof LinearLayout))return;
   LinearLayout group=(LinearLayout)view;
   if(group.getTag(CHILD_STYLE)!=null)return;
-  // The search bar is a direct child of the exact frame tagged by Tweaks.
-  if(group.getParent() instanceof View && "nsg_search_bar_added".equals(
-      ((View)group.getParent()).getTag("nsg_search_bar_added".hashCode()))
-      &&group.getChildCount()==5&&group.getChildAt(0) instanceof android.widget.EditText){
-   for(int i=0;i<5;i++){
-    if(!(group.getChildAt(i) instanceof TextView))return;
-   }
-   for(int i=0;i<5;i++){
-    TextView text=(TextView)group.getChildAt(i);
-    text.setFontFeatureSettings("tnum");ThemeFonts.apply(text,i>=2);
-    text.setTextSize(i==0?TypeScale.METRICS_VALUE:TypeScale.LABEL);
-    text.setTag(TelemetryLayouts.TEXT_TAG,Boolean.TRUE);
-    // Aa's yellow case-sensitive state remains owned by Tweaks.
-    if(i!=2)role(text,i==1?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface);
-   }
-   group.setTag(CHILD_STYLE,Boolean.TRUE);
-  }
+  SignalingSearchChrome.style(group);
   if(group.getParent() instanceof View&&Boolean.TRUE.equals(((View)group.getParent()).getTag(0x7f010004))
       &&group.getChildCount()==2&&group.getChildAt(0) instanceof android.widget.Button
       &&group.getChildAt(1) instanceof android.widget.Button){

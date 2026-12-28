@@ -1,5 +1,20 @@
 # Beta build and signing record
 
+## 2.0.0-beta.5-dev2 / build55 public preview
+
+- Unchanged, previously signed rc2 APK: `NSG-M3-Theme-2.0.0-beta.5-dev2.apk`. No publication rebuild or re-signing.
+- SHA-256: `5619bec20585c6927d8ec5db256def62c21851986b429fef96565fa7e67f9497`.
+- APK source revision: `41eb4a101cdd4d5097f7c4d9e5712619adf824e7`; its application tree is `910dc572c689e8d00a7c3447cc257ee431c83a73`. The public release commit contains the same app and Gradle build inputs. Documentation is updated separately; the original private development history is not published.
+- Source runtime inputs retain the exact 4.8.18 / 4081830 gate, preflight and hook rollback. The public source contains complete Theme implementation, build configuration, wrapper and required notices.
+- JDK21 / existing Gradle cache / offline / strict dependency verification build passed. This is not an empty dependency-cache test or a full APK reproducible-build claim.
+- APK v3 verification and installed-pull hash passed; existing signer SHA-256 `1ba80fdded93d2885cf37fa4ed143f9d9aeb4acc88a537405ca2a07900968429` and upgrade lineage retained.
+- Targeted Pixel Signaling UI checks: complete search outline and action bounds, match navigation/wrap, case-sensitive state/count and native detail previous/next on the inner and simulated outer displays. No long-duration or complete six-palette retest.
+- Wider 4.8.18 pages/devices, very large search-result counts and standalone coexistence combinations remain pending. Earlier 4.8.17 results retain their original host/platform scope. No full new audit is claimed.
+- Release source is consolidated from Theme-only changes so unrelated private module notes are not included in public history. No private replay, diagnostics, test images, host APK/source or signing material is uploaded.
+
+---
+
+
 Final review: **2026-12-08 (Asia/Hong_Kong)**. Candidate **2.0.0-beta.1, versionCode 50**. The distributed APK is the previously signed build50, unchanged; verification builds are not new releases and are not signed or uploaded as replacement APKs.
 
 ## Independent source rebuild

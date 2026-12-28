@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-beta.5-dev2 — build55 (public preview)
+
+- Target NSG 4.8.18 / 4081830 with exact version and structural checks.
+- Fix clipped Search…, Aa, match count and search navigation controls, including reparented detail panels.
+- Style Signaling rows before wrap-content measurement; retain native rows if optional styling fails.
+- Preserve six palettes, data colours and native actions. Pixel inner/simulated-outer Signaling checks passed; broader device/page coverage remains pending.
+
 ## 2.0.0-beta.4 — build53
 
 - Restore the mapped 4.8.17 throughput chart styling path.

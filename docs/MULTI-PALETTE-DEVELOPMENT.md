@@ -1,5 +1,7 @@
 # Multi-palette development and acceptance record
 
+Current dev3 behavior supersedes the historical restart-on-selection implementation below. Module scheme selection now refreshes existing views in place. Android system-colour overlay changes still follow the restart workflow. Targeted dev3 inner-display acceptance covers Default to Ocean Blue and back with the same NSG process and Settings Activity. Replay-state preservation and outer-display acceptance remain pending for this change.
+
 Current preparation: `2.0.0-beta.3`, build52, based on the accepted palettes rc2 implementation. The formal version-only rebuild preserves the rc2 DEX. See [BUILD-RECORD.md](../BUILD-RECORD.md) for build correspondence. No public tag, release or upload has been made.
 
 The earlier development states and test failures below are retained as historical evidence; later dated acceptance entries supersede their pending status.

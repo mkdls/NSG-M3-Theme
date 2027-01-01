@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0-beta.5-dev3
+
+- Apply a selected theme colour scheme to existing views immediately.
+- Refresh palette-dependent backgrounds, text, icons and controls.
+- Add card-edge spacing to supported CA Matrix grids.
+- Keep versionCode 55 and distribute the verified dev3 candidate.
+- Targeted validation covers Pixel 9 Pro Fold inner-display colour selection and LTE CA Matrix DL/UL. Broader rendering and Replay acceptance remain pending.
+
+
 ## 2.0.0-beta.5-dev2 — build55 (public preview)
 
 - Target NSG 4.8.18 / 4081830 with exact version and structural checks.

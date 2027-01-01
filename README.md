@@ -16,7 +16,7 @@
 
 NSG-M3-Theme is an unofficial Xposed module featuring a refined dark interface, compact network data layouts, redesigned controls and consistent visual styling, while preserving NSG’s original functionality.
 
-**2.0.0-beta.5-dev2 · build55** — public Beta preview.
+**2.0.0-beta.5-dev3 · build55** — public Beta preview.
 
 ## Screenshots
 

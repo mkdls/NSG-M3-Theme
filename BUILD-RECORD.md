@@ -1,5 +1,14 @@
 # Beta build and signing record
 
+## 2.0.0-beta.5-dev3 / build55 public preview
+
+- Released APK is the signed, device-tested dev3 rc1 candidate with SHA-256 bf941412adef822a170e04eeefc1e795db620e3c6cd7cc2fcc60ff42817b30f3.
+- Package com.nsgm3, versionName 2.0.0-beta.5-dev3, versionCode 55.
+- Application and Gradle build inputs are from commit 0fe1b66. Publication adds release documentation and the source manifest.
+- Existing signing identity and lineage were retained. The published APK is copied from the verified candidate.
+- Offline strict-dependency build and palette regressions passed. Targeted inner-display testing covered Default to Ocean Blue and back within one process, settings-summary refresh, the existing main Activity, and LTE CA Matrix DL/UL bottom rows.
+- Outer display, comprehensive six-scheme coverage, Replay-state preservation during colour selection and long-term stability remain pending. Android system-colour overlay changes retain the documented restart workflow.
+
 ## 2.0.0-beta.5-dev2 / build55 public preview
 
 - Unchanged, previously signed rc2 APK: `NSG-M3-Theme-2.0.0-beta.5-dev2.apk`. No publication rebuild or re-signing.

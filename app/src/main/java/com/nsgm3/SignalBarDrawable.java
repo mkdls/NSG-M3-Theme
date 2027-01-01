@@ -15,6 +15,7 @@ final class SignalBarDrawable extends Drawable {
  private final float radius;
  private LinearGradient gradient;
  private int color;
+ private int paletteRevision=-1;
  private float peakLuminance;
  private float fraction;
  private int opacity=255;
@@ -47,7 +48,8 @@ final class SignalBarDrawable extends Drawable {
   canvas.drawRoundRect(bounds.left,bounds.top,bounds.right,bounds.bottom,corner,corner,paint);
   float filled=bounds.width()*fraction;
   if(filled<=0)return;
-  if(gradient==null){
+  if(gradient==null||paletteRevision!=ThemePalette.revision()){
+   paletteRevision=ThemePalette.revision();
    GradientColorFactory.Stops stops=GradientColorFactory.from(color);
    gradient=new LinearGradient(0,0,1,0,stops.start,stops.end,Shader.TileMode.CLAMP);
    peakLuminance=stops.peakLuminance;

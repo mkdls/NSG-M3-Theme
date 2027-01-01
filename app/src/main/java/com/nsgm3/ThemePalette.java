@@ -3,7 +3,7 @@ import android.app.Application;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Build;
-/** Process-scoped selection and system colours; restart NSG to apply changes safely. */
+/** Process-scoped palette, refreshed when the user selects a scheme. */
 final class ThemePalette {
  static final String KEY="color_scheme";
  private static volatile PaletteSpec.Colors current=PaletteSpec.DEFAULT;
@@ -18,13 +18,24 @@ final class ThemePalette {
   Context app=context.getApplicationContext();if(!(app instanceof Application))return;
   try{selected=PaletteSpec.parse(MetricsColors.preferences(app).getString(KEY,"DEFAULT"));}
   catch(RuntimeException error){selected=PaletteSpec.Scheme.DEFAULT;android.util.Log.w("NSGM3","Palette preference unavailable; using Default",error);}
-  current=resolve(app);revision++;initialized=true;
+  apply(app,selected);initialized=true;
   // Resource overlay changes may already recreate the native Activity. A second
   // recreation here loses Replay state and can duplicate host playback controls.
-  // Keep one immutable palette for this process; a normal restart reads fresh resources.
  }
- private static PaletteSpec.Colors resolve(Context context){
-  if(selected!=PaletteSpec.Scheme.SYSTEM_DYNAMIC)return PaletteSpec.preset(selected);
+ static synchronized boolean select(Context context,PaletteSpec.Scheme scheme){
+  initialize(context);
+  if(selected==scheme)return false;
+  apply(context,scheme);
+  return true;
+ }
+ private static void apply(Context context,PaletteSpec.Scheme scheme){
+  PaletteSpec.Colors colors=resolve(context,scheme);
+  selected=scheme;
+  current=colors;
+  revision++;
+ }
+ private static PaletteSpec.Colors resolve(Context context,PaletteSpec.Scheme scheme){
+  if(scheme!=PaletteSpec.Scheme.SYSTEM_DYNAMIC)return PaletteSpec.preset(scheme);
   if(Build.VERSION.SDK_INT<31)return PaletteSpec.DEFAULT;
   Resources resources=context.getResources();
   return PaletteSpec.dynamic(name->{int id=resources.getIdentifier(name,"color","android");if(id==0)throw new Resources.NotFoundException(name);return resources.getColor(id,null);});

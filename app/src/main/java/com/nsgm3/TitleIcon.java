@@ -16,7 +16,6 @@ final class TitleIcon extends Drawable {
 
  private TitleIcon(Kind kind){
   this.kind=kind;
-  paint.setColor(ThemePalette.current().primary);
   paint.setStyle(Paint.Style.STROKE);
   paint.setStrokeWidth(1.75f);
   paint.setStrokeCap(Paint.Cap.ROUND);
@@ -33,6 +32,7 @@ final class TitleIcon extends Drawable {
  }
 
  @Override public void draw(Canvas canvas){
+  paint.setColor(ThemePalette.current().primary);
   Rect b=getBounds();
   int count=canvas.save();
   canvas.translate(b.left,b.top);

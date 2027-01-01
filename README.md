@@ -43,7 +43,7 @@ NSG Tweaks 12.0 and CC Repair 1.1.18 were also enabled. These are real device ca
 - **Consistent motion** — horizontal Settings and Forcing subpage navigation and transitions that respect system animation settings.
 - **Data Metrics colour options** — choose **Default** or **Match Cell Colors** under Settings → Display.
 
-Choose a scheme under **Settings → Display → Theme / Color scheme**, then **restart NSG**. Restart NSG after changing Android system colours when using System Dynamic. The separate **Default / Match Cell Colors** setting remains available.
+Choose a scheme under **Settings → Display → Theme / Color scheme** to apply it immediately. Restart NSG after changing Android system colours when using System Dynamic. The separate **Default / Match Cell Colors** setting remains available.
 
 Forcing Control uses consistent grouped lists, navigation arrows and subpage transitions. Multi-select dialogs use palette-coloured checkboxes without persistent row highlights; native selection and Forcing behaviour are preserved.
 
@@ -88,7 +88,7 @@ For older NSG versions, use the corresponding [previous release](https://github.
 
 ## Known limitations
 
-- Restart NSG after changing the colour scheme or Android system colours.
+- Restart NSG after changing Android system colours when using System Dynamic.
 - Replay data loss after display configuration changes was observed in native NSG 4.8.17. Reload the same log if affected; this behaviour has not been revalidated on 4.8.18.
 
 - Interface layouts on some devices, fold transitions and accessibility still need further testing.

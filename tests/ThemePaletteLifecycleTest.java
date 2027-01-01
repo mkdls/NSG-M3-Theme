@@ -32,6 +32,12 @@ public final class ThemePaletteLifecycleTest {
    check(ThemePalette.revision()==first,"no mid-session revision or mixed resources");
    check(oldStops==GradientColorFactory.from(0x8033aa55),"session gradient cache remains stable");
   }
+  PaletteSpec.Scheme target=mode.equals("GREEN")?PaletteSpec.Scheme.DEFAULT:PaletteSpec.Scheme.GREEN;
+  check(ThemePalette.select(app,target),"explicit selection changes the live palette");
+  check(ThemePalette.revision()==first+1,"selection advances revision once");
+  check(ThemePalette.current().primary==PaletteSpec.preset(target).primary,"live preset uses the selected colors");
+  check(!ThemePalette.select(app,target)&&ThemePalette.revision()==first+1,"reselecting is a no-op");
+  check(app.callbacks==null,"live selection leaves Activity lifecycle untouched");
   System.out.println("PASS: palette lifecycle "+mode);
  }
 }

@@ -29,15 +29,20 @@ final class ThemeSettings {
   if(scheme)title=language.equals("zh")?"主題配色":"Theme / Color scheme";
   final String dialogTitle=title;
   pref.getField("h").set(item,title);
-  pref.getField("i").set(item,scheme?PaletteSpec.NAMES[PaletteSpec.parse(MetricsColors.preferences(context).getString(ThemePalette.KEY,"DEFAULT")).ordinal()]+" · "+(language.equals("zh")?"重新啟動 NSG 後生效":"Restart NSG to apply"):"Default / Match Cell Colors · NSG M3 Theme");
+  pref.getField("i").set(item,scheme?PaletteSpec.NAMES[PaletteSpec.parse(MetricsColors.preferences(context).getString(ThemePalette.KEY,"DEFAULT")).ordinal()]:"Default / Match Cell Colors · NSG M3 Theme");
+  Method setSummary=scheme?pref.getMethod("x",CharSequence.class):null;
   Class<?> click=HostProfile.type(loader,"bf0");
   pref.getField("f").set(item,Proxy.newProxyInstance(loader,new Class<?>[]{click},(proxy,m,args)->{
    if(m.getName().equals(HostProfile.pick("d","c"))){
     if(scheme){
      int selected=PaletteSpec.parse(MetricsColors.preferences(context).getString(ThemePalette.KEY,"DEFAULT")).ordinal();
      new AlertDialog.Builder(context).setTitle(dialogTitle).setSingleChoiceItems(PaletteSpec.NAMES,selected,(dialog,which)->{
-      MetricsColors.preferences(context).edit().putString(ThemePalette.KEY,PaletteSpec.Scheme.values()[which].name()).apply();
-      dialog.dismiss();android.widget.Toast.makeText(context,language.equals("zh")?"重新啟動 NSG 以套用配色":"Restart NSG to apply the colour scheme",android.widget.Toast.LENGTH_LONG).show();
+      PaletteSpec.Scheme selection=PaletteSpec.Scheme.values()[which];
+      MetricsColors.preferences(context).edit().putString(ThemePalette.KEY,selection.name()).apply();
+      dialog.dismiss();
+      if(ThemePalette.select(context,selection))M3ThemeHelper.paletteChanged();
+      try{setSummary.invoke(item,PaletteSpec.NAMES[which]);}
+      catch(ReflectiveOperationException error){android.util.Log.w("NSGM3","Unable to update the scheme summary",error);}
      }).setNegativeButton(android.R.string.cancel,null).show();return null;
     }
     boolean enabled=MetricsColors.preferences(context).getBoolean(MetricsColors.KEY,false);

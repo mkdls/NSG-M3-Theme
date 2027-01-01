@@ -16,6 +16,15 @@ final class MetricsColors {
   Label label=new Label(v,nr,(name.equals("Uplink")||name.equals("Thput UL")),true);v.setTag(TAG,label);labels.add(label);label.apply();
  }
  static void bindValue(TextView v,boolean nr,boolean up){preferences(v.getContext());if(v.getTag(TAG)!=null)return;Label label=new Label(v,nr,up,false);v.setTag(TAG,label);labels.add(label);label.apply();}
+ static void themeTextColor(TextView view,int color){
+  if(view.getTag(TAG) instanceof Label label){label.text=ColorStateList.valueOf(color);label.apply();}
+  else view.setTextColor(color);
+ }
+ static void themeBackground(TextView view,Drawable background){
+  if(view.getTag(TAG) instanceof Label label){label.original=background;label.apply();}
+  else view.setBackground(background);
+ }
+ static void paletteChanged(){refresh();}
  private static void refresh(){
   if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()){
    new android.os.Handler(android.os.Looper.getMainLooper()).post(MetricsColors::refresh);return;
@@ -24,9 +33,10 @@ final class MetricsColors {
  }
  static int registeredLabelCount(){return labels.size();}
  private static final class Label {
-  final TextView v;final boolean nr,up,pill;final Drawable original;final ColorStateList text;final GradientDrawable match;
-  Label(TextView v,boolean nr,boolean up,boolean pill){this.pill=pill;this.v=v;this.nr=nr;this.up=up;original=v.getBackground();text=v.getTextColors();match=new GradientDrawable();match.setCornerRadius(8*v.getResources().getDisplayMetrics().density);int color=DataMetricsLayout.cellColor(up,nr);int r=blend(color>>16&255,ThemePalette.current().surfaceContainerHigh>>16&255),g=blend(color>>8&255,ThemePalette.current().surfaceContainerHigh>>8&255),b=blend(color&255,ThemePalette.current().surfaceContainerHigh&255);match.setColor(0xff000000|r<<16|g<<8|b);}
+  final TextView v;final boolean nr,up,pill;Drawable original;ColorStateList text;final GradientDrawable match;
+  Label(TextView v,boolean nr,boolean up,boolean pill){this.pill=pill;this.v=v;this.nr=nr;this.up=up;original=v.getBackground();text=v.getTextColors();match=new GradientDrawable();match.setCornerRadius(8*v.getResources().getDisplayMetrics().density);}
+  private void updateMatchColor(){int color=DataMetricsLayout.cellColor(up,nr);int r=blend(color>>16&255,ThemePalette.current().surfaceContainerHigh>>16&255),g=blend(color>>8&255,ThemePalette.current().surfaceContainerHigh>>8&255),b=blend(color&255,ThemePalette.current().surfaceContainerHigh&255);match.setColor(0xff000000|r<<16|g<<8|b);}
   int blend(int accent,int base){return Math.round(accent*.16f+base*.84f);}
-  void apply(){boolean enabled=prefs.getBoolean(KEY,false);v.setTextColor(enabled?ColorStateList.valueOf(DataMetricsLayout.cellColor(up,nr)):text);if(pill)v.setBackground(enabled?match:original);}
+  void apply(){updateMatchColor();boolean enabled=prefs.getBoolean(KEY,false);v.setTextColor(enabled?ColorStateList.valueOf(DataMetricsLayout.cellColor(up,nr)):text);if(pill)v.setBackground(enabled?match:original);}
  }
 }

@@ -43,7 +43,7 @@ Pixel 9 Pro Fold 外屏 · NSG 4.8.15 · Theme build50。由左至右為 Replay 
 - **一致的動態效果**：設定及 Forcing 子頁水平側滑，轉場遵循系統動畫設定。
 - **Data Metrics 配色選項**：可在 Settings → Display 選擇 **Default** 或 **Match Cell Colors**。
 
-在 **Settings → Display → Theme / Color scheme** 選擇配色後，請**重新啟動 NSG**。使用 System Dynamic 時，更改 Android 系統配色後亦需重新啟動 NSG。原有 **Default／Match Cell Colors** 設定仍可獨立使用。
+在 **Settings → Display → Theme / Color scheme** 選擇配色後會立即套用。使用 System Dynamic 時，更改 Android 系統配色後仍需重新啟動 NSG。原有 **Default／Match Cell Colors** 設定仍可獨立使用。
 
 Forcing Control 採用一致的分組清單、導航箭頭及子頁轉場。多選對話框以主題色勾選框表達狀態，不再使用持續列高亮，並保留原生選取及 Forcing 行為。
 
@@ -88,7 +88,7 @@ NSG Tweaks 及 CC Repair 均為選用模組。
 
 ## 已知限制
 
-- 更換主題或 Android 系統配色後，需要重新啟動 NSG。
+- 使用 System Dynamic 時，更改 Android 系統配色後需重新啟動 NSG。
 - 曾於原生 NSG 4.8.17 觀察到顯示配置切換後失去 Replay 資料；如遇到此情況，請重新載入相同 Log。此行為尚未於 4.8.18 複驗。
 
 - 部分裝置的介面排版、摺疊屏切換及無障礙操作仍需進一步測試。

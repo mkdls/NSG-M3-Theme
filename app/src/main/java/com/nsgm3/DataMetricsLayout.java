@@ -56,8 +56,7 @@ final class DataMetricsLayout {
   if(pair&&parent.indexOfChild(last)!=index+1)return;
   LinearLayout card=new LinearLayout(parent.getContext());
   card.setOrientation(LinearLayout.VERTICAL);
-  android.graphics.drawable.GradientDrawable surface=M3ThemeHelper.cardSurface(card.getResources().getDisplayMetrics().density);
-  card.setBackground(surface);
+  PaletteBinding.decoration(card,()->M3ThemeHelper.background(card,M3ThemeHelper.cardSurface(card.getResources().getDisplayMetrics().density)));
   card.setPaddingRelative(dp(card,10),dp(card,4),dp(card,10),dp(card,5));
   LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);
   params.setMargins(dp(card,6),dp(card,4),dp(card,6),dp(card,4));
@@ -78,7 +77,7 @@ final class DataMetricsLayout {
    if(lteOnly)list.setTag(LTE_LIST_TAG,Boolean.TRUE);
    list.setBackground(null);
    list.setPadding(0,0,0,0);
-   list.setDivider(new android.graphics.drawable.ColorDrawable(ThemePalette.color(0x662e2d38)));
+   PaletteBinding.decoration(list,()->list.setDivider(new android.graphics.drawable.ColorDrawable(ThemePalette.color(0x662e2d38))));
    list.setDividerHeight(dp(list,1));
   }
  }
@@ -105,8 +104,8 @@ final class DataMetricsLayout {
    text.setPadding(0,0,0,0);
    boolean heading=header&&i==1;
    if(heading)text.setBackground(null);
-   int color=header?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface;
-   TelemetryLayouts.typography(text,header&&i!=1||i==0?TypeScale.LABEL:TypeScale.METRICS_VALUE,color,
+   TelemetryLayouts.typography(text,header&&i!=1||i==0?TypeScale.LABEL:TypeScale.METRICS_VALUE,
+      ()->header?ThemePalette.current().onSurfaceVariant:ThemePalette.current().onSurface,
       heading||i==1?Gravity.START:Gravity.CENTER_HORIZONTAL,heading||i==0);
    if(!header&&i==4){ SignalRenderer.markMetric(text,"BLER"); SignalRenderer.useCompactPill(text); }
   }
@@ -182,7 +181,6 @@ final class DataMetricsLayout {
  static void chart(View chart,ChartCanvas.Profile profile){
   Paint caption=new Paint(Paint.ANTI_ALIAS_FLAG);
   caption.setTextAlign(Paint.Align.CENTER);
-  caption.setColor(ThemePalette.current().onSurfaceVariant);
   caption.setTextSize(TypeScale.sp(chart.getResources(),TypeScale.LABEL));
   chart.setTag(CHART_TAG,new ChartPresentation(caption,profile,TypeScale.sp(chart.getResources(),TypeScale.CHART_LEGEND)));
  }
@@ -209,6 +207,7 @@ final class DataMetricsLayout {
      return false;
    }
   }
+  chart.caption.setColor(ThemePalette.current().onSurfaceVariant);
   canvas.drawText("Waiting for throughput samples",view.getWidth()/2f,view.getHeight()/2f,chart.caption);
   return true;
  }

@@ -23,6 +23,7 @@ import android.widget.TextView;
 final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
     ViewTreeObserver.OnScrollChangedListener,View.OnAttachStateChangeListener {
  // Private keyed tags leave the host's ordinary row and fragment tags intact.
+ private static final int STYLE_PALETTE_TAG=0x7e4d33d1,WARNING_TAG=0x7e4d33d2;
  private static final int WATCHER_TAG=0x7e4d3301,STYLE_TAG=0x7e4d3302,ROW_DRAWABLES_TAG=0x7e4d3303,LABEL_TAG=0x7e4d3304;
  private static final int PLAIN=1,CONTENT=2,CHROME=3,SCROLLER=4,ROW=5,ALT_ROW=6,BADGE=7,HEADER=8,PANEL=9,TONAL=10,SECTION=11,SUMMARY=12,SUMMARY_CONTENT=13,SUMMARY_TEXT=14,PLAYBACK_ICON=15,PLAYBACK_TIME=16,PLAYBACK_BODY=17,TOOLBAR_TITLE=18,TOOLBAR_SUBTITLE=19,TOOLBAR_ICON=20,EDGE_HEADER=21,EDGE_DRAWER=22,DRAWER_SURFACE=23,MESSAGE_LIST=24,APP_SECTION=25,TEST_SURFACE=26,TEST_ICON=27;
  private static final int MESSAGES_TAG=0x7e4d3330;
@@ -44,11 +45,27 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   return true; // Never suppress a frame or hide a native view.
  };
  private ViewTreeObserver.OnPreDrawListener beforeDrawListener(){return beforeDraw;}
+ private static final WeakRegistry<M3ThemeHelper> WINDOWS=new WeakRegistry<>();
+ private int paletteRevision=-1;
  private final Runnable restyle=this::refresh;
+ static void paletteChanged(){
+  for(M3ThemeHelper window:WINDOWS.live())window.refresh();
+  MetricsColors.paletteChanged();
+ }
  private void refresh(){
   queued=false;
   if(root.isAttachedToWindow())try{
-   if(auxiliary){SecondarySurfaces.updateWindow(secondaryWindow,dialog);SecondarySurfaces.walk(root);return;}
+   boolean changed=paletteRevision!=ThemePalette.revision();
+   paletteRevision=ThemePalette.revision();
+   if(auxiliary){
+    if(secondaryWindow!=null)SecondarySurfaces.updateWindow(secondaryWindow,dialog);
+    SecondarySurfaces.walk(root);
+    return;
+   }
+   if(changed&&ownerWindow!=null&&windowChrome==null){
+    ownerWindow.setBackgroundDrawable(new ColorDrawable(ThemePalette.current().surface));
+    ownerWindow.setStatusBarColor(ThemePalette.current().surfaceContainer);
+   }
    if(detailOnly)TweaksCompat.walkExtras(root);else walk(root,0,false,false,false);
    int drawerId=root.getResources().getIdentifier("navigation_drawer","id",root.getContext().getPackageName());
    View drawer=drawerId==0?null:root.findViewById(drawerId);
@@ -62,6 +79,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   if(root.getTag(WATCHER_TAG)!=null)return;
   M3ThemeHelper watcher=new M3ThemeHelper(root,true,false);
   root.setTag(WATCHER_TAG,watcher);root.addOnAttachStateChangeListener(watcher);
+  WINDOWS.add(watcher);
   SecondarySurfaces.popup(root);
   if(root.isAttachedToWindow())watcher.onViewAttachedToWindow(root);
  }
@@ -74,6 +92,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   }
   M3ThemeHelper watcher=new M3ThemeHelper(decor,dialog,advanced);
   decor.setTag(WATCHER_TAG,watcher);watcher.ownerWindow=window;
+  WINDOWS.add(watcher);
   decor.addOnAttachStateChangeListener(watcher);
   window.setBackgroundDrawable(dialog?watcher.rounded(ThemePalette.current().surfaceContainer,20):
     watcher.windowChrome!=null?watcher.windowChrome:new ColorDrawable(ThemePalette.current().surface));
@@ -164,6 +183,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
 
  private void walk(View view,int rowStyle,boolean technical,boolean snapshot,boolean toolbar){
   if(view.getVisibility()!=View.VISIBLE)return;
+  PaletteBinding.refresh(view);
   TweaksCompat.style(view);
   String id=name(view);
   String type=view.getClass().getName();
@@ -207,9 +227,12 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   if(role==DRAWER_SURFACE){SecondarySurfaces.drawer(view);return;}
   if(role==TOOLBAR_TITLE||role==TOOLBAR_SUBTITLE)toneToolbarStatus((TextView)view);
   Object last=view.getTag(STYLE_TAG);
-  if(!(last instanceof Integer)||((Integer)last)!=role){
-   apply(view,role,id,technical,last==null);
+  int revision=ThemePalette.revision();
+  boolean recolor=!Integer.valueOf(revision).equals(view.getTag(STYLE_PALETTE_TAG));
+  if(!(last instanceof Integer)||((Integer)last)!=role||recolor){
+   apply(view,role,id,technical,last==null,recolor&&last!=null);
    view.setTag(STYLE_TAG,role);
+   view.setTag(STYLE_PALETTE_TAG,revision);
    if(role==CHROME&&(indicator||tabs)){
     if(indicator)background(view,new ColorDrawable(ThemePalette.current().surface));
     styleIndicator(view,indicator);
@@ -243,7 +266,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
    text.setTextColor(ThemePalette.color(0xffffb4ab));
  }
 
- private void apply(View view,int role,String id,boolean technical,boolean first){
+ private void apply(View view,int role,String id,boolean technical,boolean first,boolean recolor){
   switch(role){
    case EDGE_DRAWER:
     try{
@@ -377,7 +400,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
    default:
     break;
   }
-  if(view instanceof TextView&&first&&!Boolean.TRUE.equals(view.getTag(TelemetryLayouts.TEXT_TAG))){
+  if(view instanceof TextView&&(first||recolor)&&!Boolean.TRUE.equals(view.getTag(TelemetryLayouts.TEXT_TAG))){
    TextView text=(TextView)view;
    if(role==TOOLBAR_TITLE||role==TOOLBAR_SUBTITLE)return;
    if(technical||role==HEADER||role==SECTION)ThemeFonts.apply(text,role==HEADER||role==SECTION);
@@ -385,7 +408,8 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
    if(text instanceof EditText)return;
    int old=text.getCurrentTextColor();
    int red=Color.red(old),green=Color.green(old),blue=Color.blue(old);
-   boolean warning=red>150&&red>green+55&&red>blue+35;
+   if(first)view.setTag(WARNING_TAG,red>150&&red>green+55&&red>blue+35);
+   boolean warning=Boolean.TRUE.equals(view.getTag(WARNING_TAG));
    int color;
    if(role==TONAL)color=ThemePalette.current().onPrimary;
    else if(role==HEADER||role==SECTION||id.equals("tvBand")||id.equals("tvRowBand")||id.equals("tv_bandwidth")||id.equals("action_bar_title")||id.equals("header_title"))color=ThemePalette.current().primary;
@@ -495,7 +519,7 @@ final class M3ThemeHelper implements ViewTreeObserver.OnGlobalLayoutListener,
   return shape;
  }
 
- private static void background(View view,Drawable replacement){
+ static void background(View view,Drawable replacement){
   int start=view.getPaddingStart(),top=view.getPaddingTop(),end=view.getPaddingEnd(),bottom=view.getPaddingBottom();
   view.setBackground(replacement);
   view.setPaddingRelative(start,top,end,bottom);
